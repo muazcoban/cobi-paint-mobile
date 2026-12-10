@@ -82,7 +82,8 @@ anahtar `word_<kelime>` (küçük harf, boşluk ve tire `_`; ör. `word_ice_crea
 klibi paylaşır. Kayıt gelene kadar cihazın çevrimdışı sesi okur; bu yüzden ikinci aşama acil değildir.
 Önce telaffuzu belirsiz kelimeler kaydedilir. Kelime klipleri kısmi olabilir: `process_clips.py`
 yalnız `raw/en/word_*` dosyalarını alır, `--check` hangi kelimelerin kaydı olduğunu sayar ve hiçbir
-sayfaya uymayan (sayfası yeniden adlandırılmış) klipte durur.
+sayfaya uymayan (sayfası yeniden adlandırılmış) klipte durur. Yukarıdaki listeden hiç klip yoksa
+`--check` bunu hata saymaz; liste başladıysa eksik her klip hatadır.
 
 ## Manzara kelimeleri (kurul P7, yalnız Manzara modu)
 

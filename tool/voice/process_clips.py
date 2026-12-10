@@ -450,9 +450,13 @@ def check(args, ffmpeg, ffprobe):
               % (lang, len(present & set(keys)), len(keys), len(missing), len(extra), relative(folder)))
         if lang_words:
             print("%s: %d of %d word clips present (optional)" % (lang, len(present & lang_words), len(lang_words)))
-        if missing:
+        if missing and present & set(keys):
             failed = True
             print("  missing: " + ", ".join(missing))
+        elif missing:
+            # Same rule as test/voice_clips_test.dart: word clips may come
+            # before the README set; a set that has not started is no failure.
+            print("  README set not started (%d clips), not a failure" % len(keys))
         if orphans:
             failed = True
             if lang == WORD_LANG:
