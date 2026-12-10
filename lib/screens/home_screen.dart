@@ -14,6 +14,7 @@ import '../services/voice_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/kid_button.dart';
 import '../widgets/one_line_label.dart';
+import '../widgets/grown_up_area_guard.dart';
 import '../widgets/parental_gate.dart';
 import 'category_screen.dart';
 import 'coloring_screen.dart';
@@ -99,7 +100,7 @@ class HomeScreen extends StatelessWidget {
 
   Future<void> _openParents(BuildContext context) async {
     if (!await showParentalGate(context) || !context.mounted) return;
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => const ParentsScreen()));
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const GrownUpAreaGuard(child: ParentsScreen())));
   }
 }
 
