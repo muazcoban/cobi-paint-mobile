@@ -1,13 +1,18 @@
 package com.cobi.paint.cobi_paint_mobile
 
 import android.content.ContentValues
+import android.content.Context
 import android.graphics.BitmapFactory
+import android.media.AudioAttributes
 import android.os.Build
 import android.provider.MediaStore
+import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import androidx.print.PrintHelper
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.util.Locale
 
 /**
  * The grown-up exports Android's share sheet does not offer: saving a picture
@@ -16,8 +21,23 @@ import io.flutter.plugin.common.MethodChannel
  * gate on the Dart side; iOS has both in its share sheet and no channel.
  */
 class MainActivity : FlutterActivity() {
+    private var wordSpeaker: WordSpeaker? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val speaker = WordSpeaker(applicationContext).also { wordSpeaker = it }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SPEECH_CHANNEL).setMethodCallHandler { call, result ->
+            val language = call.argument<String>("language") ?: "en-US"
+            when (call.method) {
+                "canSpeak" -> speaker.canSpeak(language) { result.success(it) }
+                "speak" -> speaker.speak(call.argument<String>("text") ?: "", language) { result.success(it) }
+                "stop" -> {
+                    speaker.stop()
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "capabilities" -> result.success(
@@ -99,7 +119,112 @@ class MainActivity : FlutterActivity() {
         }.printBitmap(name, bitmap)
     }
 
+    override fun onDestroy() {
+        wordSpeaker?.shutdown()
+        wordSpeaker = null
+        super.onDestroy()
+    }
+
     private companion object {
         const val CHANNEL = "cobi.paint/export"
+        const val SPEECH_CHANNEL = "cobi.paint/speech"
+    }
+}
+
+/**
+ * The word card's English word (lib/services/speech_service.dart), spoken by
+ * the device's own TextToSpeech. Only an installed voice that needs no
+ * network is used; without one the card shows the word and stays silent.
+ * The engine starts on the first request, not with the app.
+ */
+private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitListener {
+    private var engine: TextToSpeech? = null
+    private var ready = false
+    private var failed = false
+    private val waiting = mutableListOf<() -> Unit>()
+
+    fun canSpeak(language: String, answer: (Boolean) -> Unit) = whenReady {
+        answer(offlineVoice(language) != null)
+    }
+
+    fun speak(text: String, language: String, answer: (Boolean) -> Unit) = whenReady {
+        val tts = engine
+        val voice = offlineVoice(language)
+        if (tts == null || voice == null || text.isBlank()) {
+            answer(false)
+            return@whenReady
+        }
+        tts.setVoice(voice)
+        // A little slower and brighter than the default, for a small child.
+        tts.setSpeechRate(0.85f)
+        tts.setPitch(1.1f)
+        answer(tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, UTTERANCE) == TextToSpeech.SUCCESS)
+    }
+
+    fun stop() {
+        if (ready) engine?.stop()
+    }
+
+    fun shutdown() {
+        engine?.shutdown()
+        engine = null
+        ready = false
+    }
+
+    private fun whenReady(action: () -> Unit) {
+        if (ready || failed) {
+            action()
+            return
+        }
+        waiting.add(action)
+        if (engine == null) {
+            engine = try {
+                TextToSpeech(context, this)
+            } catch (e: Exception) {
+                null
+            }
+            if (engine == null) onInit(TextToSpeech.ERROR)
+        }
+    }
+
+    /** Called on the main thread once the engine is up (or could not start). */
+    override fun onInit(status: Int) {
+        ready = status == TextToSpeech.SUCCESS && engine != null
+        failed = !ready
+        if (ready) {
+            // Like the sound effects: a game sound that never takes audio focus.
+            engine?.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            )
+        }
+        val actions = waiting.toList()
+        waiting.clear()
+        actions.forEach { it() }
+    }
+
+    /** An installed, offline voice for the language, the exact country first, then the best quality. */
+    private fun offlineVoice(language: String): Voice? {
+        if (!ready) return null
+        val wanted = Locale.forLanguageTag(language)
+        val voices: Set<Voice> = try {
+            engine?.voices
+        } catch (e: Exception) {
+            null
+        } ?: return null
+        val usable = voices.filter { voice ->
+            voice.locale.language == wanted.language &&
+                !voice.isNetworkConnectionRequired &&
+                !voice.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+        }
+        return usable.sortedWith(
+            compareByDescending<Voice> { it.locale.country == wanted.country }.thenByDescending { it.quality }
+        ).firstOrNull()
+    }
+
+    private companion object {
+        const val UTTERANCE = "cobi-word"
     }
 }
