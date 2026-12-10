@@ -91,6 +91,12 @@ class _LivelinessState extends State<Liveliness> with SingleTickerProviderStateM
   // The still ring of Reduce Motion is running instead of the motion.
   bool _ring = false;
 
+  // The card moves in and out of a Transform (and the ring's Stack) as the
+  // motion starts and ends. The key carries the card's state along: without
+  // it the canvas below was built anew when a page was finished, which lost
+  // its zoom (bug sweep E3, 10 Dec 2026).
+  final GlobalKey _childKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -169,7 +175,7 @@ class _LivelinessState extends State<Liveliness> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _animation,
-      child: widget.child,
+      child: KeyedSubtree(key: _childKey, child: widget.child),
       builder: (context, child) {
         if (_ring && _animation.isAnimating) {
           // Opacity rises and falls once over the ring's 600 ms: a fade, not a blink.
