@@ -23,6 +23,10 @@ dependencies:
   audioplayers: ^6.1.0
   in_app_purchase: ^3.3.1
   in_app_purchase_platform_interface: ^1.4.1
+  # Already in the app through in_app_purchase; named here, pinned to the
+  # locked version, only to read a Play purchase's payment state (a restore
+  # reports an unpaid purchase as restored, lib/services/purchase_service.dart).
+  in_app_purchase_android: 0.5.0
   # The system's own rating sheet (App Review 5.6.1): asked only behind the
   # parental gate, see lib/services/rating_prompt.dart.
   in_app_review: ^2.0.12

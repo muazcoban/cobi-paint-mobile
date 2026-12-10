@@ -37,7 +37,13 @@ class _FullVersionScreenState extends State<FullVersionScreen> {
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final product = await _purchases.loadProduct();
+    ProductDetails? product;
+    try {
+      product = await _purchases.loadProduct();
+    } catch (e) {
+      // Shown as "store unavailable" with Try again, never a spinner for ever.
+      debugPrint('Product load failed: $e');
+    }
     if (mounted) {
       setState(() {
         _product = product;
