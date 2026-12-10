@@ -402,6 +402,9 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   }
 
   void _selectPaletteItem(int index, List<Color> colors) {
+    // VoiceOver's double tap is no touch outside the word card, so the
+    // controls close it themselves.
+    _closeWord();
     if (index < colors.length) {
       unawaited(_sound.playColorSelectSound());
       _say('color_$index');
@@ -424,12 +427,14 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   }
 
   void _undo() {
+    _closeWord();
     if (_document?.canUndo != true) return;
     unawaited(_sound.playUndoSound());
     _document!.undo();
   }
 
   void _redo() {
+    _closeWord();
     if (_document?.canRedo != true) return;
     unawaited(_sound.playUndoSound());
     _document!.redo();

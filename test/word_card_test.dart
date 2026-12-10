@@ -304,4 +304,43 @@ void main() {
       await tester.pumpAndSettle();
     }
   });
+
+  testWidgets('with VoiceOver on the device voice stays quiet and VoiceOver\'s undo closes the card', (tester) async {
+    withVoice();
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+      accessibleNavigation: true,
+    );
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final handle = tester.ensureSemantics();
+    final app = provider();
+    await openFirstPage(tester, app);
+    await finishPage(tester);
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(WordCard), findsOneWidget);
+    expect(spoken, isEmpty, reason: 'VoiceOver reads the word; the two never talk at once');
+
+    // A VoiceOver double tap is a semantics action, not a touch outside the card.
+    tester.semantics.tap(find.semantics.byLabel('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.byType(WordCard), findsNothing);
+    handle.dispose();
+  });
+
+  testWidgets('with the sound off the card shows the word without the speaker and says nothing', (tester) async {
+    withVoice();
+    final app = provider();
+    await openFirstPage(tester, app);
+    SoundService().setSoundEnabled(false);
+    addTearDown(() => SoundService().setSoundEnabled(true));
+    final shown = page(tester);
+    await finishPage(tester);
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text(shown.nameEn), findsOneWidget);
+    expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
+    await tester.tap(find.text(shown.nameEn));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(spoken, isEmpty);
+  });
 }
