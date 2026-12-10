@@ -4,6 +4,11 @@ Uygulama, okuma bilmeyen çocuk için kategori, renk ve kapı cümlesini sesle s
 bu klasördeki listeye göre insan sesiyle kaydedilir; cihazın konuşma motoru kullanılmaz (kurul
 kararı: her cihazda aynı, sıcak ve lisansı temiz bir ses).
 
+Tek istisna kelime şerididir (sahip kararı, 10 Aralık 2026): çocuk bir sayfayı bitirince sayfanın
+İngilizce kelimesi yazılı görünür ve söylenir. Kelimenin kaydı paketteyse kayıt çalar; yoksa cihazın
+çevrimdışı İngilizce sesi okur (`lib/services/word_voice.dart`); o da yoksa kelime yalnız yazılı
+kalır. Ağ isteyen ses hiç kullanılmaz.
+
 ## Kurallar
 
 - Biçim: MP3, mono, 44,1 kHz, 96 kbps; her klip 0,5–1,5 sn; başında ve sonunda 50 ms sessizlik.
@@ -23,6 +28,7 @@ kararı: her cihazda aynı, sıcak ve lisansı temiz bir ses).
 | gate | Burayı bir büyüğün açması gerekiyor. | Ask a grown-up to open this. |
 | draw | Çiz! | Draw! |
 | artworks | Resimlerim | My pictures |
+| words | Kelimelerim | My words |
 | category_animals | Hayvanlar | Animals |
 | category_plants | Bitkiler | Plants |
 | category_food | Yiyecekler | Food |
@@ -69,8 +75,11 @@ Renk sırası `lib/screens/coloring_screen.dart` içindeki `littlePalette` ve `b
 `color_9`–`color_17` yalnız Büyük modda duyulur. Renk adları `lib/l10n/app_*.arb` dosyasındaki
 `colorNames` listesiyle aynı olmalıdır.
 
-Sayfa adları (323 sayfa × 2 dil) ikinci aşamadır: anahtar `page_<kod>` (ör. `page_1f34e`),
-metin `tool/pages/catalog.json` içindeki `nameTr` ve `nameEn`.
+Kelime şeridinin İngilizce kelimeleri ikinci aşamadır: yalnız İngilizce (`assets/voice/en/`),
+anahtar `word_<kelime>` (küçük harf, boşluk ve tire `_`; ör. `word_ice_cream`, `word_t_rex`), metin
+`tool/pages/catalog.json` içindeki `nameEn`. 336 sayfada 323 ayrı kelime var; aynı kelimeyi kullanan
+sayfalar ve Manzara modu (`word_tree`) aynı klibi paylaşır. Kayıt gelene kadar cihazın çevrimdışı
+sesi okur; bu yüzden ikinci aşama acil değildir. Önce telaffuzu belirsiz kelimeler kaydedilir.
 
 ## Manzara kelimeleri (kurul P7, yalnız Manzara modu)
 

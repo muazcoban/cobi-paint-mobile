@@ -28,7 +28,10 @@ class WordVoice {
     return 'word_${word.replaceAll(RegExp(r'^_+|_+$'), '')}';
   }
 
-  static String _clipPath(ColoringImage page) => 'assets/voice/en/${clipKey(page)}.mp3';
+  /// Word clips are English only, whatever the app's language.
+  static const _clipLanguage = 'en';
+
+  static String _clipPath(ColoringImage page) => 'assets/voice/$_clipLanguage/${clipKey(page)}.mp3';
 
   /// The spoken-names switch only shows once clips are bundled, so the
   /// sound switch, which every parent sees, silences the word too.
@@ -45,7 +48,7 @@ class WordVoice {
   Future<void> say(ColoringImage page) async {
     if (!_enabled || !page.hasWord) return;
     if (await _clips.hasAll([_clipPath(page)])) {
-      await _clips.say(clipKey(page), languageCode: 'en');
+      await _clips.say(clipKey(page), languageCode: _clipLanguage);
       return;
     }
     await _speech.speak(page.nameEn, language: language);

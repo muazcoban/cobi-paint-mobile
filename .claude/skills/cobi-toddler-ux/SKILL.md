@@ -130,7 +130,26 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   no motion and no confetti, instead a still 6 pt amber ring (`Liveliness.ringKey`) fades in and out
   once in 600 ms; sound stays. VoiceOver hears `pageFinished` once. No parents switch, no new haptic,
   no new saved field. Store text says "kıpırdar" / "wiggles", never "canlanır" or "comes alive".
-  The spoken page name at the finish (2c) waits for the `page_<kod>` clips and its own vote.
+  The spoken page name at the finish (2c) became the word strip below (owner decision, 10 Dec 2026).
+- Word strip and My Words (owner decision, 10 Dec 2026; the owner's request, not a council vote, so
+  it overrides "no written word", "recorded human voice only" and "nothing counted at the finish"
+  for this one feature): 1.1 s after the confetti of a finished bundled page, a white strip on the
+  bottom edge of the picture (88 pt phone, 128 pt tablet, `lib/widgets/word_card.dart`) shows the
+  page's English word big (`nameEn`, title case as in the owner's "Elephant") and, in a Turkish app,
+  the Turkish name under it. The device's offline English voice says it once (`WordVoice`: a
+  bundled `word_<word>` clip first, then `SpeechService` on the `cobi.paint/speech` channel, iOS
+  AVSpeechSynthesizer, Android TextToSpeech with installed offline voices only; no voice: the word
+  only). The whole strip says it again; no close button, no timer; the first touch anywhere else
+  closes it and still does what it came for (`TapRegion`), so undo, home and the palette never wait.
+  An undo before it shows means no strip. VoiceOver hears the word in an English voice
+  (`LocaleStringAttribute`), never the device voice at the same time. The word joins My Words
+  (`learned_words`, page ids, newest first; an update starts it from finished artworks): a white
+  card after the last category, only once a word exists, one tile per English word on the child's
+  own picture, a tap says it. No total, no empty slot, no "words left", no badge, no quiz, no
+  locked-page word. A Parents switch (`wordCard`, on by default) turns off both. Page names are
+  short everyday words, checked one by one (`plan/olgunlasma-2026-12-10.html`, test in
+  `test/builtin_images_test.dart`). Store text says the child "sees and hears the English name",
+  never "teaches English".
 - Bucket patterns (council P9, 8 Nov 2026, 5/5 with conditions): the bucket cycles like the brush,
   the first tap only picks it. Minik toggles plain ↔ dots (the mirror pattern); Büyük cycles plain →
   dots → stripes → rainbow (`_tapFill`, `_patternFor` falls back to plain when the mode drops to
