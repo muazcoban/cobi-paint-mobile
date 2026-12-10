@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenme turu 2</title>
+<style>
+:root {
+  --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f3f1ec; --text: #1f2328; --muted: #5d6470;
+  --border: #e2ded6; --accent: #d9480f; --accent-soft: #fff1e8; --link: #0b62c4;
+  --p0: #c92a2a; --p0-soft: #ffe9e9; --p1: #b35c00; --p1-soft: #fff3e0; --p2: #2f6f3e; --p2-soft: #e8f5ec;
+  --info: #1864ab; --info-soft: #e7f1fb; --code-bg: #f1efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --surface: #1d2024; --surface-2: #24282d; --text: #e8e6e3; --muted: #a3a9b3;
+    --border: #343a41; --accent: #ff8a4c; --accent-soft: #3a2418; --link: #6cb4ff;
+    --p0: #ff8787; --p0-soft: #3b1f1f; --p1: #ffb84d; --p1-soft: #3a2c16; --p2: #8ce99a; --p2-soft: #1d3324;
+    --info: #74c0fc; --info-soft: #182a3b; --code-bg: #26292e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+header.top h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+.meta { color: var(--muted); font-size: .92rem; }
+a { color: var(--link); }
+h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+p { margin: 8px 0 12px; }
+.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.callout.info { background: var(--info-soft); border-left-color: var(--info); }
+.callout ul { margin: 6px 0; padding-left: 20px; }
+.table-wrap { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font: .86em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-p0 { background: var(--p0-soft); color: var(--p0); }
+.b-p1 { background: var(--p1-soft); color: var(--p1); }
+.b-p2 { background: var(--p2-soft); color: var(--p2); }
+.b-ok { background: var(--p2-soft); color: var(--p2); }
+.b-info { background: var(--info-soft); color: var(--info); }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 16px 0 20px; }
+.flow .step { flex: 1 1 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+.flow .step strong { display: block; margin-bottom: 4px; }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 1.3rem; }
+details { margin: 8px 0 16px; }
+summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Öğrenme turu 2: kelimeleri tekrar duymak, bulmak ve birlikte söylemek</h1>
+<p class="meta">10 Aralık 2026 · Cobi Paint · temel <code>e6ec23d</code> (master, PR #21 birleştikten sonra) · dal <code>feat/ogrenme-2</code> · inceleme dört Fable ajanıyla, geliştirme Opus ile, onay bağımsız bir inceleme ajanıyla · önceki rapor <code>plan/olgunlasma-2026-12-10.html</code></p>
+</header>
+
+<div class="callout">
+<p id="sonuc"><strong>Sonuç.</strong> SONUC_YER</p>
+</div>
+
+<h2>1. Yöntem</h2>
+<p>Dört ajan, <code>e6ec23d</code>'nin salt okunur kopyasında paralel çalıştı. Raporlar oturumun geçici klasöründe; bu belge onların özeti ve benim kararlarım.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ajan</th><th>Alan</th><th>Kaynak</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Okul öncesinde ikinci dil kelime öğrenimi: tekrar, aralıklı tekrar, geri çağırma, ekrandan öğrenme, ebeveynle birlikte kullanım, yazı, ödül</td><td>71 kaynak; hakemli makaleler ve meta-analizler, her iddia bağlantılı, kanıt gücü işaretli</td></tr>
+<tr><td>B</td><td>Apple Kids, Play Families, Öğretmen Onaylı, HIG ve uygulamanın kurul kuralları</td><td>App Review Guidelines (16 Ekim 2026), Play Console Yardım, HIG JSON sayfaları, <code>SKILL.md</code>, kurul JSON'ları</td></tr>
+<tr><td>C</td><td>Her aday için kod planı: dosya, satır, efor, risk, test</td><td>Kod tabanı; <code>build_pages.py --names-only</code> çıktısı depodakiyle bayt bayt aynı</td></tr>
+<tr><td>D</td><td>336 sayfa adının 3–5 yaşa uygunluğu, cihaz sesinin okunuşu, renk adları</td><td>Cambridge Young Learners Starters listesi, MacArthur-Bates CDI, çizimler; Mac'te iOS'un aynı sesiyle (Samantha) okunuş ölçümü</td></tr>
+</tbody></table></div>
+
+<h2>2. Bulguların özü</h2>
+<h3>Araştırma (A)</h3>
+<ul>
+<li><strong>Bir kez duymak yetmiyor.</strong> 24 aylık çocuklar yeni adı doğru nesneye bağladı ama 5 dakika sonra hatırlamadı (Horst ve Samuelson 2008). 2–3 yaşta aralıklı tekrar, toplu tekrarı iki deneyde geçti (Vlach ve ark. 2008, 2014). Kanıt: güçlü–orta.</li>
+<li><strong>Hatırlamaya çağırmak yeniden dinletmekten çok öğretiyor.</strong> 2,5–6 yaşta üç çalışma (Leonard ve ark. 2019; Haebig ve ark. 2019; Kliegl ve ark. 2018). Doğru resim her denemeden sonra gösterilince etki büyüdü. Çıkartma ödülü vaadi öğrenmeyi artırmadı. Kanıt: orta.</li>
+<li><strong>Ekrandan öğrenme canlı öğrenmenin gerisinde kalıyor</strong> (0–6 yaş, 122 karşılaştırma; Strouse ve Samson 2021). Kanıtı olan telafi ebeveynin birlikte kullanması ve soru sormasıdır (Strouse ve ark. 2013). Kanıt: güçlü.</li>
+<li><strong>Dokunmak tek başına öğretmiyor;</strong> dokunuş hedefe yönelik olunca işe yarıyor (Russo-Johnson ve ark. 2017).</li>
+<li><strong>3 yaşındaki çocuk yazıya neredeyse hiç bakmıyor</strong> (Evans ve Saint-Aubin 2005). Harf kararı 6–8 yaşı ve ebeveyni etkiliyor; okul öncesinde küçük harf bilgisi büyük harften sonra ve onunla birlikte gelişiyor (Pence Turnbull ve ark. 2010).</li>
+<li><strong>Ödül ve sayaç ilgiyi düşürüyor</strong> (128 çalışma; Deci, Koestner ve Ryan 1999). Uygulamanın yasağı kanıtla uyumlu.</li>
+</ul>
+<h3>Kurallar (B)</h3>
+<ul>
+<li>Altı adayın hiçbiri Apple ya da Google çocuk kuralını tek başına çiğnemiyor.</li>
+<li><strong>Öğretmen Onaylı programı dil öğrenme uygulamalarını desteklemiyor</strong> (Play Console Yardım, answer/10075896). Mağaza metni uygulamayı "İngilizce öğreten uygulama" sınıfına itmemeli; önceki turdaki "İngilizce adını görür ve duyar" ilkesi geçerli.</li>
+<li><strong>Kelime şeridi istisnası renk adlarını kapsamıyor.</strong> İstisnanın gerekçesi (322 kelimenin kaydı alınamıyor) 18 renk için geçerli değil.</li>
+<li><strong>"Dinle ve bul" kurulun veto çizgisine yakın:</strong> Manzara kararı "Hangisi flower?" sorusunu yasaklıyor, iki üye veto yazdı. Şartlarla yapılabilir: soruyu çocuk başlatır, her dokunuş kendi kelimesini söyler, eşleşmeyen dokunuşta başka bir şey olmaz, eşleşmede tek küçük onay, puan ve tur yok; çatışmayı azaltmak için önce Büyük kip.</li>
+<li>Gizlilik metni kelime listesini anmıyor.</li>
+</ul>
+<h3>Kod (C) ve içerik (D)</h3>
+<ul>
+<li>Kayıtlı ses çalma kodu hazır, araçlar hazır değil: işleme betiği <code>word_</code> kliplerini atlıyor, test ilk kelime klibiyle kırılıyor, altı kelime Manzara anahtarıyla çakışıyor.</li>
+<li>Öğrenme tarihi saklanmıyor; aralıklı tekrar yeni bir yerel kayıt ister.</li>
+<li>Cihaz sesi iki kelimeyi yanlış okuyor: <strong>Dove</strong> ("cove" ile kafiyeli) ve <strong>Moped</strong> (tek hece). Desert, T-Rex, Yo-yo doğru.</li>
+<li>8 sayfa adı düzeltilmeli; ana oturumun gözlemi doğru: portakal çizimi mandalinadan ayırt edilmiyor.</li>
+</ul>
+
+<h2>3. Bu turda yapılacaklar</h2>
+<p>Seçim ölçütü: kanıtı en güçlü olan ve kurallarla çatışmayan işler önce. Her kalemin altında ne yaptığım ve testi; sonuçlar 5. bölümde.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Kalem</th><th>Neden</th><th>Sınır</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Aralıklı tekrar.</strong> Her kelimenin en son ne zaman duyulduğu ve kaçıncı tekrarda olduğu cihazda tutulur. Tekrar zamanı gelen kelimeler "dinle ve bul"da ve ebeveyn listesinde önce gelir. Aralıklar: 1, 3, 7, 14, 30 gün.</td><td>A: kanıtı en güçlü aday.</td><td>Görünür hiçbir şey yok: sayaç, takvim, "bugün 3 kelime" yok. Kayıt cihazdan çıkmaz; gizlilik metnine bir cümle.</td></tr>
+<tr><td>2</td><td><strong>Dinle ve bul</strong> (Kelimelerim). Kulak düğmesi kelimelerden birini söyler ve resmini ekrana kaydırır. Minik kipte o kart hemen sarı halkayla gösterilir (hatasız öğrenme). Büyük kipte halka ilk seferde çıkmaz; bu sırada kulak düğmesi seçili görünür, çocuk düğmeye bir kez daha basınca halka gelir (geri çağırma). 800 ms içindeki ikinci basış bir şey yapmaz. Her kart dokununca kendi kelimesini söyler; aranan karta dokununca kart bir kez hafifçe büyür.</td><td>A: geri çağırma ve hedefe yönelik dokunuş. Öneri listesindeydi.</td><td>B'nin şartları: çocuk başlatır, yanlış yok, puan, tur, süre, otomatik sonraki soru, övgü sesi ve konfeti yok. Minik'te soru sorulmaz, gösterilir; kurulun "sınav yok" çizgisi korunur. Büyük'te seçim var ama ceza ve sayı yok; gerekçe 6. bölümde.</td></tr>
+<tr><td>3</td><td><strong>Birlikte tekrar</strong> (Ebeveyn alanı, kapının arkasında). Çocuğun bitirdiği resimlerin kelimeleri; "Bugün söylemek için" başlığı altında tekrar zamanı gelen en çok beş kelime, gerisi "Diğer kelimeler"de; her satırda dinle düğmesi; üstte ebeveyne kısa bir öneri.</td><td>A: ekrandan öğrenmenin kanıtı olan telafisi ebeveynle birlikte kullanım.</td><td>Toplam, yüzde, seri, grafik, bildirim, dışa aktarma ve Tam Sürüm yönlendirmesi yok.</td></tr>
+<tr><td>4</td><td><strong>Küçük harf.</strong> Şeritte, Kelimelerim'de ve ebeveyn listesinde "elephant", altında "fil". Özel adlar büyük kalır (T-Rex, Christmas tree, Earth).</td><td>Erken okuma malzemesi kelimeyi küçük harfle verir. Türkçe okuyan "Ice"daki büyük I'yı ı okuyabilir. "Turkey" (hindi) ülke adı gibi okunmaz.</td><td>Dart'ın küçültmesi cihazın diline bakmaz, yani İngilizce "Ice" her cihazda "ice" olur; Türkçe satır kendi iki büyük harfini (İ → i, I → ı) ayrıca çevirir. Bir test 336 sayfanın hepsini kataloğa karşı denetler. Sahibin örneği "Elephant"tı; geri dönmek tek satır.</td></tr>
+<tr><td>5</td><td><strong>8 sayfa adı:</strong> Tangerine → Orange, Dove → Pigeon, Moped → Scooter, Tennis ball → Tennis, Locomotive → Train, Speedboat → Boat, Off-road car → Car, Hibiscus → Flower (Türkçeleriyle).</td><td>D: çizim ve erken kelime listeleri; Dove ve Moped cihaz sesinde yanlış.</td><td>Ayrı kelime sayısı 322'den 318'e iner. "Tennis ball" önceki turda benim değişikliğimdi; çizimin büyük parçası raket.</td></tr>
+<tr><td>6</td><td><strong>Kayıtlı ses altyapısı.</strong> İşleme betiği <code>word_</code> kliplerini katalogdan tanır, Manzara çakışmasında durmaz; test kısmi kelime kliplerine izin verir, bilinmeyen <code>word_</code> dosyasını reddeder; "Sesli adlar" anahtarı kelime kliplerini saymaz; klibin cihaz sesinden önce geldiği test edilir.</td><td>A ve B: kurulun asıl kuralı kayıtlı insan sesi; kayıt gelince hiçbir şey kırılmamalı.</td><td>Kayıt yok; çocuğun gördüğü bir şey değişmez.</td></tr>
+</tbody></table></div>
+
+<h2>4. Bu turda yapılmayacaklar</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Aday</th><th>Neden bu turda değil</th></tr></thead>
+<tbody>
+<tr><td>Renk seçilince İngilizce adı</td><td>Kelime şeridi istisnası renkleri kapsamıyor (B). İstisnasız yol 18 renk × 2 dil kayıt ve Türkçe uygulamada ikinci dilin duyulması için kurul oyu. Kanıt zayıf (A). Hazırlık önerisi: <code>navy → dark blue</code>, <code>grey → gray</code>, <code>caramel → light brown</code>, <code>cocoa → dark brown</code> (D).</td></tr>
+<tr><td>Dinle ve bul'un Minik'te seçimli biçimi</td><td>Kurul çizgisi; 3–5 yaş çocuklarla gözlem ve sahip kararı gerekir (B).</td></tr>
+<tr><td>Yazdırmada kelime</td><td>iOS'ta ayrı yazdırma yolu yok; kelimeli görsel paylaşım hedeflerine de gider. Sahip kararı gerekir (B, C).</td></tr>
+<tr><td>Yalnız sprey, sim, neon ya da gökkuşağıyla boyanan sayfanın bitmesi</td><td>Bitiş ölçütü kurul kararı (C).</td></tr>
+<tr><td>Kayıt rehberine 318 kelimelik tablo</td><td>Altyapı bu turda hazır; tablo kayıt planı netleşince.</td></tr>
+<tr><td>D'nin 16 isteğe bağlı ad önerisi</td><td>Doğru adları daha temel kelimeye indiriyorlar; sahip görsün. Liste 7. bölümde.</td></tr>
+</tbody></table></div>
+
+<h2>5. Yapılanlar</h2>
+<p id="yapilanlar">YAPILANLAR_YER</p>
+
+<h2>6. Kural esnemesinin gerekçesi</h2>
+<div class="gerekce">
+<p>Ana oturumun kuralı: yazılı kelime ve sentetik ses istisnası yalnız kelime özelliğine aittir; yeni özellik için kural esnetilirse gerekçesi PR'a yazılır. Bu turda üç yerde kurala dokundum.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kural</th><th>Ne yaptım</th><th>Gerekçe</th></tr></thead>
+<tbody>
+<tr><td><strong>"Sınav yok"</strong> (kurul; Manzara kararı "Hangisi flower?" sorusunu iki vetoyla yasakladı; sahibin 10 Aralık kararı bu kuralı değiştirmedi)</td>
+<td>Minik'te kural esnemiyor: kulak düğmesi kelimeyi söyler ve resmi aynı anda halkayla gösterir. Bu bir adlandırmadır, soru değil. Büyük'te halka ikinci basışa kadar bekler; kuralın esnediği tek yer budur.</td>
+<td>Hatırlamaya çağırmak 2,5–6 yaşta yeniden dinletmekten çok öğretiyor (Leonard ve ark. 2019; Haebig ve ark. 2019; Kliegl ve ark. 2018). Vetonun gerekçesi baskı ve başarısızlık hissiydi. Sınavı baskı yapan parçaları burada yok: yanlış cevaba tepki, puan, süre, tur, kendiliğinden gelen sonraki soru, övgü sesi. Çocuk başlatır, istediği an bırakır. Aranmayan bir resme dokunmak da o resmin kelimesini söyler, yani her dokunuş doğru bir adlandırmadır. Bu sınırların hepsi testle bağlı.</td></tr>
+<tr><td><strong>Yazılı kelime ve sentetik ses yalnız kelime özelliğinde</strong></td>
+<td>Dinle ve bul ile Birlikte tekrar yalnız kelime şeridinin kelimelerini ve şeridin ses yolunu kullanır (önce kayıtlı klip, yoksa cihazın çevrimdışı sesi). Çocuk ekranına yeni bir yazı eklemedim; kulak düğmesi simgedir. Ebeveyn ekranındaki yazı ebeveyn içindir ve kapının arkasındadır.</td>
+<td>İki ekran kelime özelliğinin bir parçasıdır: aynı kelimeler, aynı ses, aynı Ebeveyn anahtarı (<code>wordCard</code> kapalıysa Birlikte tekrar satırı da görünmez). Renk adlarının İngilizcesi bu yüzden bu turda yok: o yeni bir kelime kümesi olurdu.</td></tr>
+<tr><td><strong>Veri toplama yok</strong> (Apple 5.1.4, Play Families)</td>
+<td>Aralıklı tekrar her kelime için iki küçük değer tutar: son duyulduğu gün ve kaçıncı aralıkta olduğu (<code>word_reviews</code>).</td>
+<td>Değer cihazdan çıkmaz; ağ, analitik ve kimlik yok. Apple'ın tanımında veri toplama, verinin cihazdan iletilmesidir. Gizlilik metnine (uygulama içi ve <code>docs/privacy_policy.html</code>) ne tutulduğunu ve neden tutulduğunu yazdım.</td></tr>
+</tbody></table></div>
+<p>Küçük harf bir kurul kuralı değil, sahibin örneğinden ("Elephant") bir sapma. Geri dönmek <code>WordCard.wordOf</code> içinde tek satır.</p>
+</div>
+
+<h2>7. Sonraki tur</h2>
+<ul>
+<li><strong>3–5 yaşla gözlem.</strong> Büyük kipte ikinci basışın halkayı getirdiği çocuğa anlaşılıyor mu; Minik'te halka yeterince belirgin mi. Bu tur yalnız testle ve simülatörde doğrulandı.</li>
+<li><strong>Renk adlarının İngilizcesi.</strong> 18 renk × 2 dil kayıt ve Türkçe uygulamada ikinci dilin duyulması için kurul oyu. Hazırlık: <code>navy → dark blue</code>, <code>grey → gray</code>, <code>caramel → light brown</code>, <code>cocoa → dark brown</code>.</li>
+<li><strong>Kayıt.</strong> Altyapı hazır; önce cihaz sesinin zayıf okuduğu kelimeler, sonra rehbere 318 kelimelik tablo.</li>
+<li><strong>Kelime başına soru önerisi.</strong> Birlikte tekrar şimdilik tek genel öneri veriyor ("Bu ne?"); araştırma kelime başına bir soruyu öneriyor (Strouse ve ark. 2013). 318 soru yazmak ayrı bir içerik işi.</li>
+<li><strong>İsteğe bağlı 16 ad</strong> (sahip görsün): Nesting dolls → Doll, Bullet train → Fast train, Trolleybus → Bus, Rugby ball → Ball, Tropical fish → Fish, Top hat → Hat, Poodle → Dog, Snowy mountain → Mountain, Seashell → Shell, Ice cube → Ice, Water drop → Water, Musical notes → Music, Milky Way → Stars, Flying saucer → Spaceship, Palette → Paint, Sailboat/Yelkenli tekne → Yelkenli.</li>
+<li><strong>Yazdırmada kelime</strong> ve <strong>Minik'te seçimli dinle ve bul</strong>: sahip kararı.</li>
+<li><strong>Mağaza metni.</strong> Yeni özellikler "İngilizce adını görür ve duyar, birlikte tekrar eder" diye anlatılmalı; "İngilizce öğretir" denmemeli, "english" anahtar kelimesi eklenmemeli.</li>
+</ul>
+
+<h2>8. Test, inceleme ve simülatör</h2>
+<p id="test">TEST_YER</p>
+
+<h2>9. Doğrulanmayanlar</h2>
+<p id="dogrulanmayan">DOGRULANMAYAN_YER</p>
+</div>
+</body>
+</html>
