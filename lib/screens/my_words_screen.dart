@@ -30,6 +30,13 @@ class MyWordsScreen extends StatefulWidget {
 class _MyWordsScreenState extends State<MyWordsScreen> {
   final WordVoice _voice = WordVoice();
 
+  /// Whether each word can be heard, asked once per visit. A word that
+  /// cannot (no offline English voice, sound off) is a picture, not a
+  /// button: a tap that answers with nothing would teach "broken" (Ç8).
+  final Map<String, Future<bool>> _canSay = {};
+
+  Future<bool> _canSayFor(ColoringImage page) => _canSay[page.id] ??= _voice.canSay(page);
+
   @override
   void dispose() {
     unawaited(_voice.stop());
@@ -39,7 +46,7 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
   /// A tap says the word; with VoiceOver on, a double tap says it in the
   /// device's speaking voice after VoiceOver has read the card.
   Future<void> _say(ColoringImage page) async {
-    if (await _voice.canSay(page)) await _voice.say(page);
+    if (await _canSayFor(page)) await _voice.say(page);
   }
 
   @override
@@ -107,11 +114,14 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
                       itemCount: words.length,
                       itemBuilder: (context, index) {
                         final page = words[index];
-                        return _WordTile(
-                          page: page,
-                          artwork: latestArtworkFor(app.savedArtworks, page),
-                          languageCode: languageCode,
-                          onTap: () => unawaited(_say(page)),
+                        return FutureBuilder<bool>(
+                          future: _canSayFor(page),
+                          builder: (context, canSay) => _WordTile(
+                            page: page,
+                            artwork: latestArtworkFor(app.savedArtworks, page),
+                            languageCode: languageCode,
+                            onTap: canSay.data == true ? () => unawaited(_say(page)) : null,
+                          ),
                         );
                       },
                     ),
@@ -150,7 +160,9 @@ class _WordTile extends StatelessWidget {
   final ColoringImage page;
   final SavedArtwork? artwork;
   final String languageCode;
-  final VoidCallback onTap;
+
+  /// Null when the word cannot be heard: the tile is then not a button.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -161,51 +173,48 @@ class _WordTile extends StatelessWidget {
         : storage.resolveArtworkFile(picture.thumbnailPath.isNotEmpty ? picture.thumbnailPath : picture.savedImagePath);
     final translation = WordCard.translationOf(page, languageCode);
     final word = page.nameEn;
+    final tap = onTap;
+    final card = Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 10, offset: const Offset(0, 4))],
+      ),
+      padding: const EdgeInsets.all(10),
+      child: Column(
+        children: [
+          Expanded(
+            child: file != null
+                ? Image.file(
+                    file,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) =>
+                        Image.asset(page.imagePath, fit: BoxFit.contain, cacheWidth: pageThumbnailWidth),
+                  )
+                : Image.asset(page.imagePath, fit: BoxFit.contain, cacheWidth: pageThumbnailWidth),
+          ),
+          const SizedBox(height: 6),
+          OneLineLabel(
+            word,
+            center: true,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF2D3142)),
+          ),
+          if (translation != null)
+            OneLineLabel(
+              translation,
+              center: true,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF5D6470)),
+            ),
+        ],
+      ),
+    );
     return Semantics(
-      button: true,
+      button: tap != null,
       attributedLabel: WordCard.englishLabel(word),
       value: translation,
-      onTap: onTap,
+      onTap: tap,
       excludeSemantics: true,
-      child: PressableCard(
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 10, offset: const Offset(0, 4)),
-            ],
-          ),
-          padding: const EdgeInsets.all(10),
-          child: Column(
-            children: [
-              Expanded(
-                child: file != null
-                    ? Image.file(
-                        file,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Image.asset(page.imagePath, fit: BoxFit.contain, cacheWidth: pageThumbnailWidth),
-                      )
-                    : Image.asset(page.imagePath, fit: BoxFit.contain, cacheWidth: pageThumbnailWidth),
-              ),
-              const SizedBox(height: 6),
-              OneLineLabel(
-                word,
-                center: true,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF2D3142)),
-              ),
-              if (translation != null)
-                OneLineLabel(
-                  translation,
-                  center: true,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF5D6470)),
-                ),
-            ],
-          ),
-        ),
-      ),
+      child: tap == null ? card : PressableCard(onTap: tap, child: card),
     );
   }
 }

@@ -343,4 +343,35 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     expect(spoken, isEmpty);
   });
+
+  testWidgets('My Words without an English voice: the tiles are pictures, not buttons', (tester) async {
+    final first = builtInImages.firstWhere((p) => p.hasWord);
+    SharedPreferences.setMockInitialValues({
+      'learned_words': [first.id],
+    });
+    final asked = <String>[];
+    messenger.setMockMethodCallHandler(speechChannel, (call) async {
+      asked.add(call.method);
+      return false;
+    });
+    final handle = tester.ensureSemantics();
+    final app = provider();
+    await tester.pumpWidget(CobiPaintApp(app: app));
+    await settle(tester, () => app.isInitialized, reason: 'the provider read its folders');
+    await settle(tester, () => find.text('Animals').evaluate().isNotEmpty, reason: 'the home screen');
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('My Words'), 300);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('My Words'));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getSemantics(find.text(first.nameEn)),
+      containsSemantics(label: first.nameEn, isButton: false, hasTapAction: false),
+    );
+    await tester.tap(find.text(first.nameEn));
+    await tester.pumpAndSettle();
+    expect(asked, isNot(contains('speak')));
+    handle.dispose();
+  });
 }
