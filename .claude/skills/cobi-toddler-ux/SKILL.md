@@ -149,12 +149,13 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   never with the device voice at the same time. The word joins My Words
   (`learned_words`, page ids, newest first; an update starts it from finished artworks): a white
   card after the last category, only once a word exists, one tile per English word on the child's
-  own picture, a tap says it. No total, no empty slot, no "words left", no badge, no quiz, no
-  locked-page word. A Parents switch (`wordCard`, on by default) turns off both. Page names are
+  own picture, a tap says it. No total, no empty slot, no "words left", no badge, no quiz (the one
+  bounded exception is Büyük's listen and find, below), no locked-page word. A Parents switch (`wordCard`, on by default) turns off both. Page names are
   short everyday words, checked one by one (`plan/olgunlasma-2026-12-10.html`, test in
   `test/builtin_images_test.dart`). Store text says the child "sees and hears the English name",
-  never "teaches English". Google's Teacher Approved program does not take language-learning apps:
-  no "learn English" positioning and no "english" store keyword.
+  never "teaches English". Google's Teacher Approved program takes neither language-learning apps nor
+  apps designed to be used with an adult: no "learn English" positioning, no "english" store keyword,
+  and the store text does not sell the parents' list as "use it together with your child".
 - Learning, second round (10 Dec 2026; the plan with sources is `plan/ogrenme-2026-12-10.html`):
   - Spaced repetition: each word keeps, on the device only, the day it was last heard on time and
     its step (`word_reviews`, `lib/models/word_review.dart`); it is due 1, 3, 7, 14, then every 30
@@ -162,12 +163,17 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
     streak or "words left". It only orders the ear button's pick and the parents' list.
   - Listen and find (My Words): the child starts it with the ear button (top right, 82 pt, shown
     only when a word can be heard); nothing plays on opening. The button says one word, a due one
-    first, never the same twice in a row, and scrolls its picture into view. Minik: the picture is
-    ringed at once (errorless). Büyük: the ring waits for a second press of the ear, so the child
-    can look first (retrieval). Every picture still says its own word; the asked one grows once
-    (not with Reduce Motion). A picture that is not the asked one gets no sound, no text, no mark:
-    there is no wrong answer, no score, no round, no timer and no next question by itself. A
-    "which one is X?" question with a reaction to a wrong pick stays on the council's veto line.
+    first, never the same twice in a row, and scrolls its picture into view; a press within 800 ms
+    of the last one does nothing. Minik never asks a word without showing its picture: the picture
+    is ringed at once (naming, errorless). Büyük: the ring waits for a second press of the ear, so
+    the child can look first (retrieval); meanwhile the ear button shows a selected state, so the
+    press is visible with the Silent switch on. That wait is the only place the council's "no
+    quiz" rule bends (the Scene decision vetoed the question itself, "Which one is flower?"): it is
+    not a council vote, it holds for this feature only, the reason is section 6 of the plan, and it
+    waits for the owner's answer in the PR (if no, Büyük rings at once like Minik, one line in
+    `_listen`). Every picture says only its own word; the asked one grows once (with Reduce Motion
+    the ring shows briefly instead). A picture that is not the asked one gets nothing but its own
+    word: no extra sound, text or mark, no score, no round, no timer, no next question by itself.
   - Say Together (Parents, behind the gate): the words to say with the child, due ones first, a
     play button each, one suggestion for the parent. No number, date, chart, export or "learned".
 - Bucket patterns (council P9, 8 Nov 2026, 5/5 with conditions): the bucket cycles like the brush,
