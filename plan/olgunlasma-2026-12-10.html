@@ -94,7 +94,7 @@ summary { cursor: pointer; font-weight: 600; }
 <div class="arrow">→</div>
 <div class="step"><strong>1,1 sn sonra</strong>Sayfa hâlâ bitmişse (arada geri alma yoksa) şerit gelir. Ebeveyn anahtarı kapalıysa gelmez.</div>
 <div class="arrow">→</div>
-<div class="step"><strong>Ses</strong>Paketteki <code>word_&lt;kelime&gt;</code> kaydı → cihazın internetsiz İngilizce sesi → ses yoksa yalnız yazı. VoiceOver açıksa VoiceOver İngilizce sesle okur.</div>
+<div class="step"><strong>Ses</strong>Paketteki <code>word_&lt;kelime&gt;</code> kaydı → cihazın internetsiz İngilizce sesi → ses yoksa yalnız yazı. VoiceOver açıksa cihaz sesi susar: şerit gelince duyuru yapılır (duyurunun dil bilgisi yok, VoiceOver'ın kendi dili okur), şeride odaklanınca kelime İngilizce sesle okunur.</div>
 <div class="arrow">→</div>
 <div class="step"><strong>Kelimelerim</strong>Kelime listenin başına geçer. Ana ekranda son kategoriden sonra bir kart çıkar.</div>
 </div>
@@ -122,7 +122,7 @@ summary { cursor: pointer; font-weight: 600; }
 <tr><td>Renk kontrastı</td><td><span class="badge b-ok">uyumlu</span></td><td><code>#2D3142</code> beyaz üstünde yaklaşık 12:1; testte <code>textContrastGuideline</code> geçiyor.</td></tr>
 <tr><td>Dynamic Type</td><td><span class="badge b-info">gerekçeli sapma</span></td><td>Şerit sabit yükseklikte; en büyük boyda yazı alanına sığacak kadar küçülür, hiç kesilmez. Gerekçe: şerit büyürse resmi örter. Test: 375×667 pt ve 13 inç iPad, %100 ve %200.</td></tr>
 <tr><td>Reduce Motion</td><td><span class="badge b-ok">uyumlu</span></td><td>Kayma yerine 150 ms solma.</td></tr>
-<tr><td>VoiceOver</td><td><span class="badge b-ok">uyumlu</span></td><td>Tek düğüm; İngilizce kelime <code>LocaleStringAttribute(en-US)</code> ile İngilizce sesle; Türkçe ad değer, "Tekrar dinle" ipucu. Şerit gelince duyuru yapılır, cihaz sesi aynı anda konuşmaz.</td></tr>
+<tr><td>VoiceOver</td><td><span class="badge b-ok">uyumlu</span></td><td>Tek düğüm; İngilizce kelime <code>LocaleStringAttribute(en-US)</code> ile İngilizce sesle; Türkçe ad değer, "Tekrar dinle" ipucu. Şerit gelince duyuru yapılır, cihaz sesi aynı anda konuşmaz. Duyurunun dil bilgisi yok: Türkçe VoiceOver "Elephant"ı duyuruda Türkçe okur; şeride odaklanınca İngilizce okur. VoiceOver ile geri al, yinele ve palet şeridi kapatır.</td></tr>
 <tr><td>Standart jestler</td><td><span class="badge b-ok">uyumlu</span></td><td>Yalnız dokunma; yeni jest yok.</td></tr>
 <tr><td>Ses ve haptik</td><td><span class="badge b-info">gerekçeli sapma</span></td><td>Uygulamanın ses oturumu ambient: iOS'ta Sessiz anahtarı açıkken kelime de duyulmaz, uygulamanın öbür sesleri gibi. Efekt sesi anahtarı kelimeyi de susturur. Yeni haptik yok. Cihazda dinlenmedi.</td></tr>
 <tr><td>iPad, yön, çoklu pencere</td><td><span class="badge b-ok">uyumlu</span></td><td>iPad'de 128 pt; dört yön ve dar Split View bölmesi mevcut testlerde. Pencereli kip (A4) sonraki tura kaldı.</td></tr>

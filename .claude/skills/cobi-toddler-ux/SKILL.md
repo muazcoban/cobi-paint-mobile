@@ -141,8 +141,10 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   AVSpeechSynthesizer, Android TextToSpeech with installed offline voices only; no voice: the word
   only). The whole strip says it again; no close button, no timer; the first touch anywhere else
   closes it and still does what it came for (`TapRegion`), so undo, home and the palette never wait.
-  An undo before it shows means no strip. VoiceOver hears the word in an English voice
-  (`LocaleStringAttribute`), never the device voice at the same time. The word joins My Words
+  An undo before it shows means no strip; VoiceOver's undo, redo and palette close it too.
+  With VoiceOver on the strip is announced (in VoiceOver's own language: an announcement carries no
+  language) and the strip itself reads the word in an English voice (`LocaleStringAttribute`),
+  never with the device voice at the same time. The word joins My Words
   (`learned_words`, page ids, newest first; an update starts it from finished artworks): a white
   card after the last category, only once a word exists, one tile per English word on the child's
   own picture, a tap says it. No total, no empty slot, no "words left", no badge, no quiz, no
