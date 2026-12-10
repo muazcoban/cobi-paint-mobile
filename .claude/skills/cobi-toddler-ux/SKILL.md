@@ -153,7 +153,23 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   locked-page word. A Parents switch (`wordCard`, on by default) turns off both. Page names are
   short everyday words, checked one by one (`plan/olgunlasma-2026-12-10.html`, test in
   `test/builtin_images_test.dart`). Store text says the child "sees and hears the English name",
-  never "teaches English".
+  never "teaches English". Google's Teacher Approved program does not take language-learning apps:
+  no "learn English" positioning and no "english" store keyword.
+- Learning, second round (10 Dec 2026; the plan with sources is `plan/ogrenme-2026-12-10.html`):
+  - Spaced repetition: each word keeps, on the device only, the day it was last heard on time and
+    its step (`word_reviews`, `lib/models/word_review.dart`); it is due 1, 3, 7, 14, then every 30
+    days later, and an early hearing changes nothing. The child never sees it: no count, calendar,
+    streak or "words left". It only orders the ear button's pick and the parents' list.
+  - Listen and find (My Words): the child starts it with the ear button (top right, 82 pt, shown
+    only when a word can be heard); nothing plays on opening. The button says one word, a due one
+    first, never the same twice in a row, and scrolls its picture into view. Minik: the picture is
+    ringed at once (errorless). Büyük: the ring waits for a second press of the ear, so the child
+    can look first (retrieval). Every picture still says its own word; the asked one grows once
+    (not with Reduce Motion). A picture that is not the asked one gets no sound, no text, no mark:
+    there is no wrong answer, no score, no round, no timer and no next question by itself. A
+    "which one is X?" question with a reaction to a wrong pick stays on the council's veto line.
+  - Say Together (Parents, behind the gate): the words to say with the child, due ones first, a
+    play button each, one suggestion for the parent. No number, date, chart, export or "learned".
 - Bucket patterns (council P9, 8 Nov 2026, 5/5 with conditions): the bucket cycles like the brush,
   the first tap only picks it. Minik toggles plain ↔ dots (the mirror pattern); Büyük cycles plain →
   dots → stripes → rainbow (`_tapFill`, `_patternFor` falls back to plain when the mode drops to
