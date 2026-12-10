@@ -318,7 +318,7 @@ Future<void> _maybeAskForRating(BuildContext context) {
 /// A page's line art for printing: from the bundle, or from the app's files
 /// for a composed scene.
 Future<Uint8List> _pageBytes(AppProvider app, String path) async {
-  if (isScenePage(path)) return app.storageService.resolveScenePage(path).readAsBytes();
+  if (isFilePage(path)) return app.storageService.resolvePageFile(path).readAsBytes();
   final data = await rootBundle.load(path);
   return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 }
@@ -340,7 +340,7 @@ void openArtwork(BuildContext context, SavedArtwork artwork) {
         id: artwork.originalImageId,
         name: artwork.name,
         category: '',
-        imagePath: isScenePage(path) ? app.storageService.resolveScenePage(path).path : path,
+        imagePath: isFilePage(path) ? app.storageService.resolvePageFile(path).path : path,
         isImported: isFilePage(path),
       );
   Navigator.push(

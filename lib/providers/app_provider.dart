@@ -87,7 +87,12 @@ class AppProvider extends ChangeNotifier {
 
       // Photo import is frozen until it is rebuilt on the new coloring engine.
       // Pages imported before the freeze stay reachable through the import category.
-      _importedImages = await _storageService.getImportedImages();
+      // Their stored paths name the documents folder of the version that
+      // imported them, which an iOS update moves.
+      _importedImages = [
+        for (final page in await _storageService.getImportedImages())
+          page.copyWith(imagePath: _storageService.resolvePageFile(page.imagePath).path),
+      ];
 
       // Only categories that have pages: the import category once photos
       // were imported, and no category whose pages left the bundle.

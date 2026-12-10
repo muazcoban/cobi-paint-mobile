@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:cobi_paint_mobile/models/saved_artwork.dart';
 import 'package:cobi_paint_mobile/models/user_settings.dart';
+import 'package:cobi_paint_mobile/providers/app_provider.dart';
 import 'package:cobi_paint_mobile/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -74,6 +75,36 @@ void main() {
     File('${docs.path}/artworks/a1/doc.json').writeAsStringSync('{not json');
 
     expect(await storage.readArtworkDocument('a1'), isNull);
+  });
+
+  test('an imported page or a scene from an old app container is found by name (E4)', () async {
+    Directory('${docs.path}/imported').createSync();
+    File('${docs.path}/imported/p1.png').writeAsBytesSync(png);
+    const old = '/var/mobile/Containers/Data/Application/OLD/Documents';
+    expect(storage.resolvePageFile('$old/imported/p1.png').path, '${docs.path}/imported/p1.png');
+    expect(storage.resolvePageFile('$old/scenes/s1.png').path, '${docs.path}/scenes/s1.png');
+    final today = '${docs.path}/imported/p1.png';
+    expect(storage.resolvePageFile(today).path, today, reason: 'a path that still works is kept');
+  });
+
+  test('the app reads imported pages at today\'s path after an iOS update moved the folder (E4)', () async {
+    Directory('${docs.path}/imported').createSync();
+    File('${docs.path}/imported/p1.png').writeAsBytesSync(png);
+    SharedPreferences.setMockInitialValues({
+      'imported_images': jsonEncode([
+        {
+          'id': 'imported_p1',
+          'name': 'Fotoğraf',
+          'category': 'imported',
+          'imagePath': '/var/mobile/Containers/Data/Application/OLD/Documents/imported/p1.png',
+          'isImported': true,
+        },
+      ]),
+    });
+    final app = AppProvider(storage: StorageService(documentsDirectory: () async => docs), cacheDirectory: () async => docs);
+    await app.init();
+    expect(app.importedImages.single.imagePath, '${docs.path}/imported/p1.png');
+    expect(File(app.pagesById['imported_p1']!.imagePath).existsSync(), isTrue);
   });
 
   group('a stored value that cannot be read (D4)', () {

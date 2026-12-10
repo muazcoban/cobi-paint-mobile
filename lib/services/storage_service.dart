@@ -233,13 +233,15 @@ class StorageService {
     return file;
   }
 
-  /// Finds a composed scene page. An app update moves the documents folder
-  /// on iOS, so a stale absolute path is looked up by file name in today's
-  /// scenes folder.
-  File resolveScenePage(String storedPath) {
+  /// Finds a page kept in the app's files: a composed scene (`scenes/`) or
+  /// a photo imported before the freeze (`imported/`). An app update moves
+  /// the documents folder on iOS, so a stale absolute path is looked up by
+  /// file name in today's folder (for imported pages: bug sweep E4).
+  File resolvePageFile(String storedPath) {
     final file = File(storedPath);
     if (file.existsSync()) return file;
-    return File('${_appDir.path}/scenes/${storedPath.split('/').last}');
+    final folder = isScenePage(storedPath) ? 'scenes' : 'imported';
+    return File('${_appDir.path}/$folder/${storedPath.split('/').last}');
   }
 
   Future<void> _writeAtomically(File target, List<int> bytes) async {
