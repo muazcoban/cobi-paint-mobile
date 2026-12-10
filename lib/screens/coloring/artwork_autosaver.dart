@@ -31,12 +31,19 @@ class ArtworkAutosaver {
 
   SavedArtwork? _artwork;
 
+  /// The artwork's id from the first save on, also when that save fails
+  /// half way, so a retry writes into the same folder.
+  late final String _id = _artwork?.id ?? const Uuid().v4();
+
   /// Set once every finger-sized area has paint; kept on every save.
   bool completed = false;
   Timer? _timer;
   bool _saving = false;
   bool _again = false;
   bool _dirty = false;
+
+  /// Completes when the save in progress, and the one it queued, are done.
+  Completer<void>? _done;
 
   SavedArtwork? get artwork => _artwork;
 
@@ -52,14 +59,17 @@ class ArtworkAutosaver {
     _timer = Timer(delay, () => unawaited(flush()));
   }
 
-  /// Writes now if anything changed since the last save.
+  /// Writes now if anything changed since the last save. While a save is
+  /// in progress it waits for that save, and for one more if something
+  /// changed meanwhile: leaving the page lets go of the page image only
+  /// after the last save has used it (bug sweep E5, 10 Dec 2026).
   Future<void> flush() async {
     _timer?.cancel();
-    if (!_dirty) return;
     if (_saving) {
-      _again = true;
-      return;
+      if (_dirty) _again = true;
+      return _done!.future;
     }
+    if (!_dirty) return;
     // An untouched page is not worth a gallery entry.
     if (document.isEmpty && _artwork == null) {
       _dirty = false;
@@ -67,20 +77,17 @@ class ArtworkAutosaver {
     }
     _saving = true;
     _dirty = false;
+    final done = _done = Completer<void>();
     try {
-      final pngs = await renderArtworkPngs(document, page);
-      final id = _artwork?.id ?? const Uuid().v4();
+      final id = _id;
       final storage = app.storageService;
-      final files = await storage.writeArtworkFiles(
-        id,
-        document: {
-          ...document.toJson(),
-          'pageId': image.id,
-          'pagePath': image.imagePath,
-        },
-        imagePng: pngs.image,
-        thumbnailPng: pngs.thumbnail,
-      );
+      await storage.writeArtworkDocument(id, {
+        ...document.toJson(),
+        'pageId': image.id,
+        'pagePath': image.imagePath,
+      });
+      final pngs = await renderArtworkPngs(document, page);
+      final files = await storage.writeArtworkFiles(id, imagePng: pngs.image, thumbnailPng: pngs.thumbnail);
       // The gallery shows the new thumbnail instead of a cached old one.
       await FileImage(storage.resolveArtworkFile(files.thumbnail)).evict();
       await FileImage(storage.resolveArtworkFile(files.image)).evict();
@@ -106,9 +113,13 @@ class ArtworkAutosaver {
       rethrow;
     } finally {
       _saving = false;
-      if (_again) {
-        _again = false;
-        await flush();
+      try {
+        if (_again) {
+          _again = false;
+          await flush();
+        }
+      } finally {
+        done.complete();
       }
     }
   }

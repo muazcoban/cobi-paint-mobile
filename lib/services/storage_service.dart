@@ -144,17 +144,27 @@ class StorageService {
   // Version 2 artwork files: artworks/<id>/{doc.json,image.png,thumb.png}
   Directory _artworkFolder(String id) => Directory('${_artworksDir.path}/$id');
 
-  /// Writes the drawing and its pictures; returns the paths to store in
-  /// [SavedArtwork], relative to the documents folder.
+  /// Writes the drawing alone, before its pictures are drawn: if drawing
+  /// them fails (the app sent to the background mid-save), the strokes and
+  /// fills are already on disk (bug sweep E5, 10 Dec 2026).
+  Future<void> writeArtworkDocument(String id, Map<String, Object?> document) async {
+    final folder = _artworkFolder(id);
+    await folder.create(recursive: true);
+    await _writeAtomically(File('${folder.path}/doc.json'), utf8.encode(jsonEncode(document)));
+  }
+
+  /// Writes the drawing (unless [writeArtworkDocument] already did) and its
+  /// pictures; returns the paths to store in [SavedArtwork], relative to the
+  /// documents folder.
   Future<ArtworkFiles> writeArtworkFiles(
     String id, {
-    required Map<String, Object?> document,
+    Map<String, Object?>? document,
     required Uint8List imagePng,
     required Uint8List thumbnailPng,
   }) async {
     final folder = _artworkFolder(id);
     await folder.create(recursive: true);
-    await _writeAtomically(File('${folder.path}/doc.json'), utf8.encode(jsonEncode(document)));
+    if (document != null) await _writeAtomically(File('${folder.path}/doc.json'), utf8.encode(jsonEncode(document)));
     await _writeAtomically(File('${folder.path}/image.png'), imagePng);
     await _writeAtomically(File('${folder.path}/thumb.png'), thumbnailPng);
     // A migrated version 1 artwork no longer needs its old flat files.
