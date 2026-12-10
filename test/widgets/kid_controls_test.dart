@@ -6,6 +6,7 @@ import 'package:cobi_paint_mobile/widgets/kid_button.dart';
 import 'package:cobi_paint_mobile/widgets/kid_palette.dart';
 import 'package:cobi_paint_mobile/widgets/parental_gate.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _app(Widget child) => MaterialApp(
@@ -18,6 +19,22 @@ Widget _app(Widget child) => MaterialApp(
     );
 
 void main() {
+  testWidgets('a labelled card is read once, with its tap and its grown-up long press (A6)', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_app(PressableCard(
+      semanticLabel: 'Animals',
+      onTap: () {},
+      onLongPress: () {},
+      child: const SizedBox(width: 120, height: 120, child: Text('Animals')),
+    )));
+    expect(find.bySemanticsLabel('Animals'), findsOneWidget);
+    final data = tester.getSemantics(find.bySemanticsLabel('Animals')).getSemanticsData();
+    expect(data.label, 'Animals', reason: 'not "Animals, Animals"');
+    expect(data.hasAction(SemanticsAction.tap), isTrue);
+    expect(data.hasAction(SemanticsAction.longPress), isTrue);
+    handle.dispose();
+  });
+
   group('forgiving tap', () {
     testWidgets('a finger that wanders and lifts near the button still taps', (tester) async {
       var taps = 0;
