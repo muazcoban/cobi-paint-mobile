@@ -5,6 +5,8 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.speech.tts.TextToSpeech
@@ -138,13 +140,18 @@ class MainActivity : FlutterActivity() {
  * network is used; without one the card shows the word and stays silent.
  * The engine starts on the first request, not with the app (the colouring
  * screen asks early, so it is up by the time a page is finished). An engine
- * that could not start is tried again on the next request.
+ * that could not start, or did not say so within 10 s, is tried again on the
+ * next request.
  */
-private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitListener {
+private class WordSpeaker(private val context: Context) {
     private var engine: TextToSpeech? = null
     private var ready = false
     private var starting = false
     private val waiting = mutableListOf<() -> Unit>()
+    private val main = Handler(Looper.getMainLooper())
+
+    /** Each start has its own number, so a late answer from an engine given up on is ignored. */
+    private var attempt = 0
 
     /** Moves on with every stop, so a word still waiting for the engine is dropped. */
     private var speechTurn = 0
@@ -185,6 +192,8 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
     }
 
     fun shutdown() {
+        attempt++
+        main.removeCallbacksAndMessages(null)
         engine?.shutdown()
         engine = null
         ready = false
@@ -199,21 +208,28 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
         waiting.add(action)
         if (starting) return
         starting = true
+        val thisAttempt = ++attempt
         val created = try {
-            TextToSpeech(context, this)
+            TextToSpeech(context) { status -> started(thisAttempt, status) }
         } catch (e: Exception) {
             null
         }
         when {
-            created == null -> onInit(TextToSpeech.ERROR)
+            created == null -> started(thisAttempt, TextToSpeech.ERROR)
             // An engine that cannot bind says so from inside the constructor.
             !starting -> created.shutdown()
-            else -> engine = created
+            else -> {
+                engine = created
+                // An engine that binds but never says it is ready is given up on.
+                main.postDelayed({ started(thisAttempt, TextToSpeech.ERROR) }, START_TIMEOUT_MS)
+            }
         }
     }
 
     /** Called on the main thread once the engine is up (or could not start). */
-    override fun onInit(status: Int) {
+    private fun started(thisAttempt: Int, status: Int) {
+        if (thisAttempt != attempt || !starting) return
+        main.removeCallbacksAndMessages(null)
         starting = false
         ready = status == TextToSpeech.SUCCESS && engine != null
         if (ready) {
@@ -257,5 +273,6 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
     private companion object {
         const val UTTERANCE = "cobi-word"
         const val STALE_MS = 3000L
+        const val START_TIMEOUT_MS = 10_000L
     }
 }
