@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -97,25 +98,35 @@ void main() {
     return app;
   }
 
+  /// Opens My Words; [pushed] puts it on top of another screen, as the
+  /// child comes to it from the home screen, so its home button goes back.
   Future<void> open(
     WidgetTester tester,
     AppProvider app, {
     int seed = 1,
     bool ear = true,
     Locale locale = const Locale('en'),
+    bool pushed = false,
   }) async {
+    final screen = MyWordsScreen(key: ValueKey('words-$seed'), random: math.Random(seed));
+    final navigator = GlobalKey<NavigatorState>();
     await tester.pumpWidget(
       ChangeNotifierProvider<AppProvider>.value(
         value: app,
         child: MaterialApp(
+          navigatorKey: navigator,
           theme: AppTheme.lightTheme,
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: MyWordsScreen(key: ValueKey('words-$seed'), random: math.Random(seed)),
+          home: pushed ? const Scaffold() : screen,
         ),
       ),
     );
+    if (pushed) {
+      unawaited(navigator.currentState!.push(MaterialPageRoute<void>(builder: (_) => screen)));
+      await tester.pumpAndSettle();
+    }
     // The bundled clip list and the device voice answer asynchronously.
     bool ready() => find.byKey(MyWordsScreen.listenKey).evaluate().isNotEmpty;
     for (var i = 0; i < (ear ? 60 : 10) && !(ear && ready()); i++) {
@@ -143,6 +154,9 @@ void main() {
 
   /// Whether the ear button shows that a word is waiting to be found.
   bool earWaiting(WidgetTester tester) => tester.widget<KidButton>(find.byKey(MyWordsScreen.listenKey)).selected;
+
+  /// The ear button's VoiceOver hint; empty when it has none.
+  String earHint(WidgetTester tester) => tester.getSemantics(find.byKey(MyWordsScreen.listenKey)).hint;
 
   Future<void> tapWord(WidgetTester tester, ColoringImage page) async {
     await tester.tap(find.text(WordCard.wordOf(page)));
@@ -334,6 +348,51 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('big: while a word waits the ear button tells VoiceOver what a press does, in one stop; not otherwise',
+      (tester) async {
+    final handle = tester.ensureSemantics();
+    withVoice();
+    const hint = 'Press again to see its picture.';
+    final app = await provider(tester, pages.take(3).toList(), mode: AgeMode.big);
+    await open(tester, app);
+    expect(earHint(tester), isEmpty, reason: 'nothing asked yet');
+
+    await press(tester);
+    expect(
+      tester.getSemantics(find.byKey(MyWordsScreen.listenKey)),
+      containsSemantics(label: 'Hear a word', hint: hint, isSelected: true, isButton: true, hasTapAction: true),
+      reason: 'selected alone does not say what to do',
+    );
+    expect(find.semantics.byLabel('Hear a word'), findsOne);
+    expect(find.semantics.byPredicate((node) => node.hint == hint), findsOne, reason: 'the hint is on the button');
+
+    await press(tester);
+    expect(earHint(tester), isEmpty, reason: 'the ring shows the word: nothing waits');
+
+    await press(tester);
+    expect(earHint(tester), hint, reason: 'a new word waits');
+    await tapWord(tester, pageOf(spoken().last));
+    expect(earHint(tester), isEmpty, reason: 'found: nothing waits');
+    handle.dispose();
+  });
+
+  testWidgets('the waiting hint in Turkish; little has no hint, the ring comes at once', (tester) async {
+    final handle = tester.ensureSemantics();
+    withVoice();
+    final words = pages.take(3).toList();
+    var app = await provider(tester, words, mode: AgeMode.big);
+    await open(tester, app, locale: const Locale('tr'));
+    await press(tester);
+    expect(earHint(tester), 'Resmini görmek için yine basın.');
+
+    app = await provider(tester, words);
+    await open(tester, app, seed: 2);
+    await press(tester);
+    expect(ringed(tester), hasLength(1));
+    expect(earHint(tester), isEmpty);
+    handle.dispose();
+  });
+
   testWidgets('big: finding the word before the ring means the next press asks a new word', (tester) async {
     withVoice();
     final words = pages.take(3).toList();
@@ -482,10 +541,10 @@ void main() {
       due = words[25];
     });
 
-    Future<AppProvider> fortyWords(WidgetTester tester, {AgeMode mode = AgeMode.little}) async {
+    Future<AppProvider> fortyWords(WidgetTester tester, {AgeMode mode = AgeMode.little, bool pushed = false}) async {
       withVoice();
       final app = await provider(tester, words, reviews: metToday(words.where((p) => p.id != due.id)), mode: mode);
-      await open(tester, app);
+      await open(tester, app, pushed: pushed);
       expect(find.text(WordCard.wordOf(due)), findsNothing, reason: 'far down the grid, not built yet');
       return app;
     }
@@ -630,6 +689,46 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       expect(speeches, isEmpty);
+    });
+
+    for (final mode in AgeMode.values) {
+      testWidgets('${mode.name}: leaving with the home button during the scroll says nothing and records nothing',
+          (tester) async {
+        final app = await fortyWords(tester, mode: mode, pushed: true);
+        await pressAndScrollHalfWay(tester);
+        await tester.tap(find.byIcon(Icons.home_rounded));
+        await tester.pump();
+        // The scroll (350 ms) ends while the screen is still on its way out.
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(find.byType(MyWordsScreen), findsOneWidget, reason: 'the case under test: leaving, not gone yet');
+        await tester.pumpAndSettle();
+
+        expect(find.byType(MyWordsScreen), findsNothing, reason: 'back on the screen before');
+        expect(methods, isNot(contains('speak')), reason: 'a child who left hears no word');
+        expect(app.isWordDue(due), isTrue, reason: 'not heard, so still due');
+      });
+    }
+
+    testWidgets('big: leaving during the scroll of the second press does not say the word again', (tester) async {
+      await fortyWords(tester, mode: AgeMode.big, pushed: true);
+      await press(tester);
+      expect(spoken(), [due.nameEn]);
+      // The child scrolled back to the top before pressing again.
+      tester.widget<GridView>(find.byType(GridView)).controller!.jumpTo(0);
+      await tester.pump();
+
+      await tester.tap(find.byKey(MyWordsScreen.listenKey));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(offset(tester), greaterThan(0), reason: 'the grid is moving back to the word');
+      await tester.tap(find.byIcon(Icons.home_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(MyWordsScreen), findsOneWidget, reason: 'the case under test: leaving, not gone yet');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MyWordsScreen), findsNothing);
+      expect(spoken(), [due.nameEn], reason: 'a child who left hears no word');
     });
   });
 

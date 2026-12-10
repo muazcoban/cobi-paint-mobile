@@ -379,6 +379,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hearAWord => 'Hear a word';
 
   @override
+  String get hearAWordWaiting => 'Press again to see its picture.';
+
+  @override
   String get sayTogether => 'Say them together';
 
   @override

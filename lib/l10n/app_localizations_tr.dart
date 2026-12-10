@@ -380,6 +380,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hearAWord => 'Bir kelime dinle';
 
   @override
+  String get hearAWordWaiting => 'Resmini görmek için yine basın.';
+
+  @override
   String get sayTogether => 'Birlikte tekrar';
 
   @override

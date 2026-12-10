@@ -31,8 +31,9 @@ import 'home_screen.dart' show gridColumns;
 /// second press, so the child can first look for it; recalling a word
 /// teaches more than hearing it again (Leonard et al. 2019). Until then the
 /// ear button shows that a word is waiting (its selected look, which
-/// VoiceOver reads as selected) without telling which one, so a press is
-/// never silent on screen, also with the Silent switch on. A press within
+/// VoiceOver reads as selected, with a hint that a press shows the picture)
+/// without telling which one, so a press is never silent on screen, also
+/// with the Silent switch on. A press within
 /// 800 ms of the last one only squishes and ticks: a double or mashed press
 /// of a three-year-old asks no new word and does not show the ring.
 /// Every picture still says its own word when touched; touching the asked
@@ -86,8 +87,9 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
   Timer? _cooldown;
   static const _cooldownFor = Duration(milliseconds: 800);
 
-  /// Counts the ear button's presses. A press whose scroll was cut short by
-  /// a newer press, or by leaving the screen, says nothing: the word heard
+  /// Counts the ear button's presses that act. The scroll (350 ms) ends
+  /// inside the cooldown (800 ms), so a newer press no longer cuts a scroll
+  /// short; the check after each wait stays as a defence, so the word heard
   /// is always the one asked now, never an older one under a new ring.
   int _presses = 0;
 
@@ -97,6 +99,12 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
   int _columns = 2;
   static const _tileAspect = 0.78;
   static const _gap = 16.0;
+
+  /// Whether [press] is still the latest press and the child is still on
+  /// this screen. A screen on its way out (the home button, a swipe back)
+  /// stays mounted for its transition, so `mounted` alone would still say
+  /// the word to a child who left, and record it as heard.
+  bool _stillAsked(int press) => mounted && press == _presses && (ModalRoute.of(context)?.isCurrent ?? true);
 
   Future<bool> _canSayFor(ColoringImage page) =>
       _canSay[page.id] ??= _voice.canSay(page, deviceVoice: _deviceVoice);
@@ -156,14 +164,14 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
     if (asked != null && !_ringed) {
       setState(() => _ringed = true);
       await _bringIntoView(words.indexOf(asked), press);
-      if (!mounted || press != _presses) return;
+      if (!_stillAsked(press)) return;
       // The first press may have been cut short before it was recorded.
       unawaited(app.hearWord(asked));
       await _voice.say(asked);
       return;
     }
     final sayable = await _sayableNow(words);
-    if (sayable.isEmpty || !mounted || press != _presses) return;
+    if (sayable.isEmpty || !_stillAsked(press)) return;
     // Never the same word twice in a row, when there is another.
     final fresh = sayable.length > 1 ? [for (final p in sayable) if (p.id != _lastAsked) p] : sayable;
     final due = [for (final p in fresh) if (app.isWordDue(p)) p];
@@ -180,7 +188,7 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
     });
     _lastAsked = pick.id;
     await _bringIntoView(words.indexOf(pick), press);
-    if (!mounted || press != _presses) return;
+    if (!_stillAsked(press)) return;
     unawaited(app.hearWord(pick));
     await _voice.say(pick);
   }
@@ -223,6 +231,9 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final app = context.watch<AppProvider>();
     final words = app.learnedWords;
+    // Big: a word is waiting to be found. Which one stays hidden, so recall
+    // is not spoiled.
+    final waiting = _asked != null && !_ringed;
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
@@ -251,15 +262,21 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
                       builder: (context, sayable) => (sayable.data?.isNotEmpty ?? false)
                           ? Padding(
                               padding: const EdgeInsets.only(left: 16),
-                              child: KidButton(
-                                key: MyWordsScreen.listenKey,
-                                icon: Icons.hearing_rounded,
-                                color: const Color(0xFF4FC3F7),
-                                // Big: a word is waiting to be found. Which
-                                // one stays hidden, so recall is not spoiled.
-                                selected: _asked != null && !_ringed,
-                                semanticLabel: l10n.hearAWord,
-                                onTap: () => unawaited(_listen(app, words)),
+                              // While a word waits VoiceOver reads the button
+                              // as selected; the hint says what that means.
+                              // The hint joins the button's own node, and the
+                              // wrapper stays when it goes, so the button
+                              // keeps its state.
+                              child: Semantics(
+                                hint: waiting ? l10n.hearAWordWaiting : null,
+                                child: KidButton(
+                                  key: MyWordsScreen.listenKey,
+                                  icon: Icons.hearing_rounded,
+                                  color: const Color(0xFF4FC3F7),
+                                  selected: waiting,
+                                  semanticLabel: l10n.hearAWord,
+                                  onTap: () => unawaited(_listen(app, words)),
+                                ),
                               ),
                             )
                           : const SizedBox.shrink(),

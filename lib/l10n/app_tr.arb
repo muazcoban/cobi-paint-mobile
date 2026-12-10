@@ -298,6 +298,8 @@
   "@wordInEnglish": {"description": "Screen reader announcement when the word card appears", "placeholders": {"word": {"type": "String", "example": "elephant"}}},
   "hearAWord": "Bir kelime dinle",
   "@hearAWord": {"description": "Screen reader label of the ear button in My Words: says one of the words, the child looks for its picture"},
+  "hearAWordWaiting": "Resmini görmek için yine basın.",
+  "@hearAWordWaiting": {"description": "Screen reader hint of the ear button in My Words while a word waits to be found (Big age mode, after the first press): a second press rings the word's picture"},
   "sayTogether": "Birlikte tekrar",
   "@sayTogether": {"description": "Parents area: title of the list of English words of the pictures the child finished, to say together"},
   "sayTogetherDesc": "Çocuğunuzun bitirdiği resimlerin İngilizce adları",

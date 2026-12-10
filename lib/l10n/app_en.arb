@@ -133,6 +133,7 @@
   "wordCardDesc": "When a picture is finished, its English name appears in big letters. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.",
   "wordInEnglish": "In English: {word}",
   "hearAWord": "Hear a word",
+  "hearAWordWaiting": "Press again to see its picture.",
   "sayTogether": "Say them together",
   "sayTogetherDesc": "The English names of the pictures your child has finished",
   "sayTogetherIntro": "These are the English names of the pictures your child has finished. Pick a word and say it together. Then point at the picture and ask: “What is it?”",

@@ -806,6 +806,12 @@ abstract class AppLocalizations {
   /// **'Bir kelime dinle'**
   String get hearAWord;
 
+  /// Screen reader hint of the ear button in My Words while a word waits to be found (Big age mode, after the first press): a second press rings the word's picture
+  ///
+  /// In tr, this message translates to:
+  /// **'Resmini görmek için yine basın.'**
+  String get hearAWordWaiting;
+
   /// Parents area: title of the list of English words of the pictures the child finished, to say together
   ///
   /// In tr, this message translates to:
