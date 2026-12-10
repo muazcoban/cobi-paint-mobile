@@ -282,9 +282,9 @@ void main() {
       expect(dueHeading, findsOneWidget);
       expect(othersHeading, findsOneWidget);
       final word = [for (final p in pages.take(3)) find.text(WordCard.wordOf(p))];
-      expect(top(dueHeading), lessThan(top(word[2])), reason: 'no record: due, the longest waiting');
-      expect(top(word[2]), lessThan(top(word[1])), reason: 'due since the 4th');
-      expect(top(word[1]), lessThan(top(othersHeading)));
+      expect(top(dueHeading), lessThan(top(word[1])), reason: 'the calendar wants it since the 4th');
+      expect(top(word[1]), lessThan(top(word[2])), reason: 'no record: due, after the calendar words');
+      expect(top(word[2]), lessThan(top(othersHeading)));
       expect(top(othersHeading), lessThan(top(word[0])), reason: 'met today');
     });
 
@@ -407,7 +407,7 @@ void main() {
 
       List<double> order() => [
             top(find.text('Bugün söylemek için')),
-            for (final i in [2, 1]) top(find.text(WordCard.wordOf(pages[i]))),
+            for (final i in [1, 2]) top(find.text(WordCard.wordOf(pages[i]))),
             top(find.text('Diğer kelimeler')),
             top(find.text(WordCard.wordOf(pages[0]))),
           ];

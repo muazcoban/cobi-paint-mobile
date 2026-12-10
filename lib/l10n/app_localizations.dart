@@ -806,7 +806,7 @@ abstract class AppLocalizations {
   /// **'Bir kelime dinle'**
   String get hearAWord;
 
-  /// Parents area: title of the list of English words the child has seen, to say together
+  /// Parents area: title of the list of English words of the pictures the child finished, to say together
   ///
   /// In tr, this message translates to:
   /// **'Birlikte tekrar'**
@@ -842,7 +842,7 @@ abstract class AppLocalizations {
   /// **'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.'**
   String get sayTogetherNoVoice;
 
-  /// Say Together: shown instead of the play buttons when the app's sound (or spoken names) is switched off
+  /// Say Together: shown instead of the play buttons when the app's Sound Effects are switched off
   ///
   /// In tr, this message translates to:
   /// **'Ses Efektleri kapalı; kelimeleri siz okuyun.'**

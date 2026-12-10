@@ -200,21 +200,25 @@ class AppProvider extends ChangeNotifier {
     await _storageService.saveWordReviews(_wordReviews);
   }
 
-  /// [learnedWords] with the words due to come back first, the longest
-  /// waiting first, then the rest as they are (the newest first).
+  /// [learnedWords] with the words due to come back first: those the
+  /// calendar brought back (the longest waiting first), then due words
+  /// with no record yet (words from before the record, newest first), then
+  /// the rest as they are (the newest first). An update's backlog of words
+  /// with no record so never pushes a word the calendar asks for today
+  /// below the parents' first five.
   List<ColoringImage> get learnedWordsDueFirst {
     final words = learnedWords;
     final isDue = [for (final page in words) isWordDue(page)];
-    DateTime dueOf(ColoringImage page) => _wordReviews[_wordKey(page)]?.due ?? DateTime(0);
-    // List.sort is not stable, and ties are common (every word with no
-    // record waits since DateTime(0)): a tie keeps its place in
-    // [learnedWords], the newest first, so the list never shuffles.
+    // List.sort is not stable, and ties are common: a tie keeps its place
+    // in [learnedWords], the newest first, so the list never shuffles.
     final due = [
       for (var i = 0; i < words.length; i++)
-        if (isDue[i]) (index: i, page: words[i], due: dueOf(words[i])),
+        if (isDue[i]) (index: i, page: words[i], due: _wordReviews[_wordKey(words[i])]?.due),
     ]..sort((a, b) {
-        final byDue = a.due.compareTo(b.due);
-        return byDue != 0 ? byDue : a.index.compareTo(b.index);
+        final ad = a.due, bd = b.due;
+        if (ad != null && bd != null && ad != bd) return ad.compareTo(bd);
+        if ((ad == null) != (bd == null)) return ad == null ? 1 : -1;
+        return a.index.compareTo(b.index);
       });
     return [
       for (final entry in due) entry.page,

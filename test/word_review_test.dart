@@ -120,7 +120,7 @@ void main() {
       expect(again.isWordDue(pages[0]), isTrue);
     });
 
-    test('the words due come first, the longest waiting first; a word met before the record is due', () async {
+    test('the words the calendar brings back come first, then words met before the record, then the rest', () async {
       SharedPreferences.setMockInitialValues({
         'learned_words': [pages[0].id, pages[1].id, pages[2].id],
         'word_reviews': jsonEncode({
@@ -130,7 +130,21 @@ void main() {
       });
       final app = await provider();
       expect(app.learnedWords.map((p) => p.id), [pages[0].id, pages[1].id, pages[2].id], reason: 'My Words keeps its order');
-      expect(app.learnedWordsDueFirst.map((p) => p.id), [pages[2].id, pages[1].id, pages[0].id]);
+      expect(app.learnedWordsDueFirst.map((p) => p.id), [pages[1].id, pages[2].id, pages[0].id]);
+    });
+
+    test('an update backlog of words with no record never pushes a calendar word down', () async {
+      final many = builtInImages.where((p) => p.hasWord).take(9).toList();
+      SharedPreferences.setMockInitialValues({
+        // The newest first: eight words from before the record, then one
+        // word the calendar has wanted since the 4th.
+        'learned_words': [for (final page in many) page.id],
+        'word_reviews': jsonEncode({
+          many[8].nameEn.toLowerCase(): {'step': 1, 'day': '2026-12-01'},
+        }),
+      });
+      final app = await provider();
+      expect(app.learnedWordsDueFirst.map((p) => p.id).toList(), [many[8].id, for (final page in many.take(8)) page.id]);
     });
 
     test('nothing is stored but the word and two small values', () async {
