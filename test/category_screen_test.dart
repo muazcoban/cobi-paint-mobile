@@ -36,6 +36,17 @@ void main() {
     expect(find.byType(KidButton), findsOneWidget, reason: 'one big home button');
   });
 
+  testWidgets('page pictures are decoded at card size, not at 1024 px (D6)', (tester) async {
+    await pumpCategory(tester);
+    final pictures = tester.widgetList<Image>(find.byType(Image)).where((i) => i.image is ResizeImage);
+    expect(pictures, isNotEmpty);
+    for (final picture in pictures) {
+      expect((picture.image as ResizeImage).width, pageThumbnailWidth);
+    }
+    expect(tester.widgetList<Image>(find.byType(Image)).where((i) => i.image is AssetImage), isEmpty,
+        reason: 'no page picture at full size');
+  });
+
   testWidgets('a page tile is read out in the app language', (tester) async {
     final handle = tester.ensureSemantics();
     // The first animal page is the mouse: level 1 comes first for a new child.

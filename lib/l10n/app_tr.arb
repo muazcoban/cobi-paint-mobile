@@ -287,5 +287,13 @@
   "sceneLabel": "Manzara: parçaları resme koy",
   "@sceneLabel": {
     "description": "Screen reader label of the scene canvas"
-  }
+  },
+  "myWords": "Kelimelerim",
+  "@myWords": {"description": "Screen and home card with the English words of finished pictures"},
+  "listenAgain": "Tekrar dinle",
+  "@listenAgain": {"description": "Screen reader hint of the word strip: a tap says the English word again"},
+  "wordCard": "İngilizce kelime kartı",
+  "wordCardDesc": "Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim'de durur.",
+  "wordInEnglish": "İngilizcesi: {word}",
+  "@wordInEnglish": {"description": "Screen reader announcement when the word card appears", "placeholders": {"word": {"type": "String", "example": "Elephant"}}}
 }

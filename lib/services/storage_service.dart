@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/saved_artwork.dart';
@@ -20,10 +21,12 @@ class StorageService {
       : _documentsDirectory = documentsDirectory ?? getApplicationDocumentsDirectory;
 
   static const String _artworksKey = 'saved_artworks';
+  static const String _artworksBackupKey = 'saved_artworks_unreadable';
   static const String _settingsKey = 'user_settings';
   static const String _importedImagesKey = 'imported_images';
   static const String _firstLaunchKey = 'first_launch_at';
   static const String _ratingAskedKey = 'rating_asked_at';
+  static const String _learnedWordsKey = 'learned_words';
 
   final Future<Directory> Function() _documentsDirectory;
   late SharedPreferences _prefs;
@@ -42,12 +45,17 @@ class StorageService {
   }
 
   // User Settings
+  /// Settings that cannot be read (a value of the wrong type from another
+  /// version) give the defaults instead of an app that never starts.
   Future<UserSettings> getUserSettings() async {
     final data = _prefs.getString(_settingsKey);
-    if (data != null) {
-      return UserSettings.fromJson(jsonDecode(data));
+    if (data == null) return UserSettings();
+    try {
+      return UserSettings.fromJson(jsonDecode(data) as Map<String, dynamic>);
+    } catch (e) {
+      debugPrint('Settings unreadable, using the defaults: $e');
+      return UserSettings();
     }
-    return UserSettings();
   }
 
   Future<void> saveUserSettings(UserSettings settings) async {
@@ -70,30 +78,61 @@ class StorageService {
 
   Future<void> saveRatingAskedAt(DateTime at) => _prefs.setString(_ratingAskedKey, at.toIso8601String());
 
+  // Word card (lib/widgets/word_card.dart)
+
+  /// Ids of the pages whose word the child has met, the newest first; null
+  /// before the first word was kept (an update from 2.4.0 or older). A value
+  /// of the wrong type reads as empty instead of stopping the app's start.
+  List<String>? getLearnedWords() {
+    try {
+      return _prefs.getStringList(_learnedWordsKey);
+    } catch (e) {
+      debugPrint('Learned words unreadable: $e');
+      return const [];
+    }
+  }
+
+  Future<void> saveLearnedWords(List<String> pageIds) => _prefs.setStringList(_learnedWordsKey, pageIds);
+
   DateTime? _readTime(String key) {
     final raw = _prefs.getString(key);
     return raw == null ? null : DateTime.tryParse(raw);
   }
 
   // Saved Artworks
+  /// The gallery, newest first. One entry that cannot be read is skipped
+  /// instead of emptying the gallery, and a list that cannot be read at
+  /// all reads as empty instead of failing every later save (D4, 10 Dec
+  /// 2026). The unread text is kept once under [_artworksBackupKey], so
+  /// the next save, which writes the readable entries back, loses nothing
+  /// that could still be recovered by hand.
   Future<List<SavedArtwork>> getSavedArtworks() async {
     final data = _prefs.getString(_artworksKey);
-    if (data != null) {
-      final List<dynamic> jsonList = jsonDecode(data);
-      return jsonList.map((json) => SavedArtwork.fromJson(json)).toList();
+    if (data == null) return [];
+    final artworks = <SavedArtwork>[];
+    var skipped = false;
+    try {
+      for (final json in jsonDecode(data) as List<dynamic>) {
+        try {
+          artworks.add(SavedArtwork.fromJson(json as Map<String, dynamic>));
+        } catch (e) {
+          skipped = true;
+          debugPrint('Artwork entry unreadable, skipped: $e');
+        }
+      }
+    } catch (e) {
+      skipped = true;
+      debugPrint('Artwork list unreadable: $e');
     }
-    return [];
+    if (skipped && !_prefs.containsKey(_artworksBackupKey)) await _prefs.setString(_artworksBackupKey, data);
+    return artworks;
   }
 
+  /// Stores [artwork] first: the list is kept newest painted first.
   Future<void> saveArtwork(SavedArtwork artwork) async {
-    final artworks = await getSavedArtworks();
-    final index = artworks.indexWhere((a) => a.id == artwork.id);
-
-    if (index >= 0) {
-      artworks[index] = artwork;
-    } else {
-      artworks.insert(0, artwork);
-    }
+    final artworks = await getSavedArtworks()
+      ..removeWhere((a) => a.id == artwork.id)
+      ..insert(0, artwork);
 
     await _prefs.setString(
       _artworksKey,
@@ -126,17 +165,27 @@ class StorageService {
   // Version 2 artwork files: artworks/<id>/{doc.json,image.png,thumb.png}
   Directory _artworkFolder(String id) => Directory('${_artworksDir.path}/$id');
 
-  /// Writes the drawing and its pictures; returns the paths to store in
-  /// [SavedArtwork], relative to the documents folder.
+  /// Writes the drawing alone, before its pictures are drawn: if drawing
+  /// them fails (the app sent to the background mid-save), the strokes and
+  /// fills are already on disk (bug sweep E5, 10 Dec 2026).
+  Future<void> writeArtworkDocument(String id, Map<String, Object?> document) async {
+    final folder = _artworkFolder(id);
+    await folder.create(recursive: true);
+    await _writeAtomically(File('${folder.path}/doc.json'), utf8.encode(jsonEncode(document)));
+  }
+
+  /// Writes the drawing (unless [writeArtworkDocument] already did) and its
+  /// pictures; returns the paths to store in [SavedArtwork], relative to the
+  /// documents folder.
   Future<ArtworkFiles> writeArtworkFiles(
     String id, {
-    required Map<String, Object?> document,
+    Map<String, Object?>? document,
     required Uint8List imagePng,
     required Uint8List thumbnailPng,
   }) async {
     final folder = _artworkFolder(id);
     await folder.create(recursive: true);
-    await _writeAtomically(File('${folder.path}/doc.json'), utf8.encode(jsonEncode(document)));
+    if (document != null) await _writeAtomically(File('${folder.path}/doc.json'), utf8.encode(jsonEncode(document)));
     await _writeAtomically(File('${folder.path}/image.png'), imagePng);
     await _writeAtomically(File('${folder.path}/thumb.png'), thumbnailPng);
     // A migrated version 1 artwork no longer needs its old flat files.
@@ -180,13 +229,15 @@ class StorageService {
     return file;
   }
 
-  /// Finds a composed scene page. An app update moves the documents folder
-  /// on iOS, so a stale absolute path is looked up by file name in today's
-  /// scenes folder.
-  File resolveScenePage(String storedPath) {
+  /// Finds a page kept in the app's files: a composed scene (`scenes/`) or
+  /// a photo imported before the freeze (`imported/`). An app update moves
+  /// the documents folder on iOS, so a stale absolute path is looked up by
+  /// file name in today's folder (for imported pages: bug sweep E4).
+  File resolvePageFile(String storedPath) {
     final file = File(storedPath);
     if (file.existsSync()) return file;
-    return File('${_appDir.path}/scenes/${storedPath.split('/').last}');
+    final folder = isScenePage(storedPath) ? 'scenes' : 'imported';
+    return File('${_appDir.path}/$folder/${storedPath.split('/').last}');
   }
 
   Future<void> _writeAtomically(File target, List<int> bytes) async {
@@ -198,10 +249,14 @@ class StorageService {
   // Pages imported before the photo import freeze (read-only)
   Future<List<ColoringImage>> getImportedImages() async {
     final data = _prefs.getString(_importedImagesKey);
-    if (data != null) {
-      final List<dynamic> jsonList = jsonDecode(data);
-      return jsonList.map((json) => ColoringImage.fromJson(json)).toList();
+    if (data == null) return [];
+    try {
+      return [
+        for (final json in jsonDecode(data) as List<dynamic>) ColoringImage.fromJson(json as Map<String, dynamic>),
+      ];
+    } catch (e) {
+      debugPrint('Imported pages unreadable: $e');
+      return [];
     }
-    return [];
   }
 }

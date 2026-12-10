@@ -120,6 +120,23 @@ void main() {
     expect(find.byKey(Liveliness.ringKey), findsNothing, reason: 'gone after 600 ms');
   });
 
+  testWidgets('the card keeps its state through rest, motion, the ring and rest again', (tester) async {
+    for (final enabled in [true, false]) {
+      final controller = LivelinessController();
+      await tester.pumpWidget(MaterialApp(
+        home: Center(child: Liveliness(controller: controller, enabled: enabled, child: const _Counter())),
+      ));
+      final state = tester.state<_CounterState>(find.byType(_Counter));
+      controller.play();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.state<_CounterState>(find.byType(_Counter)), same(state), reason: 'moving, enabled: $enabled');
+      await tester.pumpAndSettle();
+      expect(tester.state<_CounterState>(find.byType(_Counter)), same(state), reason: 'at rest again, enabled: $enabled');
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('disposing in the middle of the motion is fine', (tester) async {
     final controller = LivelinessController();
     await tester.pumpWidget(app(controller));
@@ -128,4 +145,17 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     expect(tester.takeException(), isNull);
   });
+}
+
+/// Stands in for the canvas: its State must survive the motion.
+class _Counter extends StatefulWidget {
+  const _Counter();
+
+  @override
+  State<_Counter> createState() => _CounterState();
+}
+
+class _CounterState extends State<_Counter> {
+  @override
+  Widget build(BuildContext context) => const SizedBox(width: 100, height: 100, child: ColoredBox(color: Colors.white));
 }

@@ -255,7 +255,17 @@ class _PressableCardState extends State<PressableCard> {
     if (widget.onLongPress != null) {
       card = GestureDetector(onLongPress: widget.onLongPress, child: card);
     }
-    return Semantics(button: true, label: widget.semanticLabel, onTap: widget.onTap, child: card);
+    // With a label the card is one node: VoiceOver read the label and then
+    // the card's own name again ("Animals, Animals", A6, 10 Dec 2026).
+    final label = widget.semanticLabel;
+    return Semantics(
+      button: true,
+      label: label,
+      onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
+      excludeSemantics: label != null,
+      child: card,
+    );
   }
 }
 

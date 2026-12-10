@@ -769,6 +769,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Manzara: parçaları resme koy'**
   String get sceneLabel;
+
+  /// Screen and home card with the English words of finished pictures
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelimelerim'**
+  String get myWords;
+
+  /// Screen reader hint of the word strip: a tap says the English word again
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dinle'**
+  String get listenAgain;
+
+  /// No description provided for @wordCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'İngilizce kelime kartı'**
+  String get wordCard;
+
+  /// No description provided for @wordCardDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.'**
+  String get wordCardDesc;
+
+  /// Screen reader announcement when the word card appears
+  ///
+  /// In tr, this message translates to:
+  /// **'İngilizcesi: {word}'**
+  String wordInEnglish(String word);
 }
 
 class _AppLocalizationsDelegate

@@ -14,10 +14,12 @@ import '../services/voice_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/kid_button.dart';
 import '../widgets/one_line_label.dart';
+import '../widgets/grown_up_area_guard.dart';
 import '../widgets/parental_gate.dart';
 import 'category_screen.dart';
 import 'coloring_screen.dart';
 import 'my_artworks_screen.dart';
+import 'my_words_screen.dart';
 import 'parents_screen.dart';
 import 'scene_screen.dart';
 
@@ -46,6 +48,8 @@ class HomeScreen extends StatelessWidget {
               return LayoutBuilder(
                 builder: (context, constraints) {
                   final columns = gridColumns(constraints.maxWidth);
+                  // The Parents switch hides the card with the word strip.
+                  final hasWords = provider.settings.wordCard && provider.learnedWords.isNotEmpty;
                   return CustomScrollView(
                     slivers: [
                       SliverToBoxAdapter(child: _Header(onParents: () => _openParents(context))),
@@ -68,14 +72,18 @@ class HomeScreen extends StatelessWidget {
                             childAspectRatio: 0.95,
                           ),
                           delegate: SliverChildBuilderDelegate(
-                            (context, index) => index == 0
-                                ? const _DrawCard()
-                                : index <= provider.categories.length
-                                    ? _CategoryCard(category: provider.categories[index - 1])
-                                    : const _SceneCard(),
-                            // The scene card comes last, after Clothes, and
-                            // only in builds with COBI_SCENE.
-                            childCount: provider.categories.length + 1 + (sceneModeBuilt ? 1 : 0),
+                            (context, index) {
+                              if (index == 0) return const _DrawCard();
+                              if (index <= provider.categories.length) {
+                                return _CategoryCard(category: provider.categories[index - 1]);
+                              }
+                              if (hasWords && index == provider.categories.length + 1) return const _WordsCard();
+                              return const _SceneCard();
+                            },
+                            // My Words comes after every category, once the
+                            // child has met a word, so no card moves. The
+                            // scene card comes last, only with COBI_SCENE.
+                            childCount: provider.categories.length + 1 + (hasWords ? 1 : 0) + (sceneModeBuilt ? 1 : 0),
                           ),
                         ),
                       ),
@@ -92,7 +100,7 @@ class HomeScreen extends StatelessWidget {
 
   Future<void> _openParents(BuildContext context) async {
     if (!await showParentalGate(context) || !context.mounted) return;
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => const ParentsScreen()));
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const GrownUpAreaGuard(child: ParentsScreen())));
   }
 }
 
@@ -226,6 +234,56 @@ class _DrawCard extends StatelessWidget {
               child: OneLineLabel(
                 label,
                 center: true,                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// My Words (owner request, 10 Dec 2026): a white card like the categories,
+/// after the last one, shown from the first word on. It never moves another
+/// card, and a child who has met no word yet sees no empty screen.
+class _WordsCard extends StatelessWidget {
+  const _WordsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final label = AppLocalizations.of(context)!.myWords;
+    return PressableCard(
+      semanticLabel: label,
+      onTap: () {
+        SoundService().playClickSound();
+        sayName(context, 'words');
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const MyWordsScreen()));
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 10, offset: const Offset(0, 4)),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Expanded(
+              child: FittedBox(
+                child: Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Text('🔤', style: TextStyle(fontSize: 72)),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 14),
+              child: OneLineLabel(
+                label,
+                center: true,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+              ),
             ),
           ],
         ),

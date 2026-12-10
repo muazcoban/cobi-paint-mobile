@@ -50,6 +50,11 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- The word card's offline speech: TextToSpeech binds to the device's
+             speech engine (package visibility, Android 11+). -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
         <!-- Query for sharing apps -->
         <intent>
             <action android:name="android.intent.action.SEND"/>

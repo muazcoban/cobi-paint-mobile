@@ -43,6 +43,22 @@ void main() {
     }
   });
 
+  test('every page name is a word for the word strip: short, everyday, no description', () {
+    // Checked one by one on 10 Dec 2026 (plan/olgunlasma-2026-12-10.html):
+    // the emoji set's names ("Lady beetle", "Sheaf of rice", "Cloud with
+    // rain") became the word a child says ("Ladybug", "Wheat", "Rain").
+    final described = RegExp(r'\b(with|of|over|in the|face)\b', caseSensitive: false);
+    for (final page in builtInImages.where((p) => p.hasWord)) {
+      for (final name in [page.nameEn, page.name]) {
+        expect(name.split(' ').length, lessThanOrEqualTo(3), reason: '${page.id}: $name');
+        expect(name.length, lessThanOrEqualTo(18), reason: '${page.id}: $name');
+        expect(name.trim(), name, reason: page.id);
+      }
+      expect(page.nameEn, isNot(contains(described)), reason: '${page.id}: ${page.nameEn}');
+      expect(page.nameEn, matches(RegExp(r"^[A-Za-zñ' -]+$")), reason: '${page.id}: ${page.nameEn}');
+    }
+  });
+
   test('every built-in page folder is bundled through pubspec.yaml', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     for (final page in builtInImages) {
@@ -74,7 +90,7 @@ void main() {
     test('celebrations gathers the winter and new year pages of the older categories', () {
       final lent = builtInImages.where((page) => page.alsoIn.contains('celebrations')).toList();
       expect(lent.length, greaterThanOrEqualTo(20));
-      for (final name in ['Snowman', 'Christmas tree', 'Penguin', 'Wrapped gift', 'Gloves']) {
+      for (final name in ['Snowman', 'Christmas tree', 'Penguin', 'Gift', 'Gloves']) {
         expect(lent.map((page) => page.nameEn), contains(name));
       }
       // The free rule counts a category's own pages; a lent page is free or

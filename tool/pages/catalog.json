@@ -188,8 +188,8 @@
   {
    "code": "1f41d",
    "name": "honeybee",
-   "nameTr": "bal arısı",
-   "nameEn": "honeybee",
+   "nameTr": "arı",
+   "nameEn": "bee",
    "category": "animals",
    "subgroup": "animal-bug"
   },
@@ -197,7 +197,7 @@
    "code": "1f41e",
    "name": "lady beetle",
    "nameTr": "uğur böceği",
-   "nameEn": "lady beetle",
+   "nameEn": "ladybug",
    "category": "animals",
    "subgroup": "animal-bug"
   },
@@ -228,8 +228,8 @@
   {
    "code": "1f423",
    "name": "hatching chick",
-   "nameTr": "yumurtadan çıkan civciv",
-   "nameEn": "hatching chick",
+   "nameTr": "civciv",
+   "nameEn": "chick",
    "category": "animals",
    "subgroup": "animal-bird"
   },
@@ -287,8 +287,8 @@
   {
    "code": "1f433",
    "name": "spouting whale",
-   "nameTr": "su püskürten balina",
-   "nameEn": "spouting whale",
+   "nameTr": "balina",
+   "nameEn": "whale",
    "category": "animals",
    "subgroup": "animal-marine"
   },
@@ -336,7 +336,7 @@
    "code": "1f43f",
    "name": "chipmunk",
    "nameTr": "sincap",
-   "nameEn": "chipmunk",
+   "nameEn": "squirrel",
    "category": "animals",
    "subgroup": "animal-mammal"
   },
@@ -467,7 +467,7 @@
    "code": "1f98f",
    "name": "rhinoceros",
    "nameTr": "gergedan",
-   "nameEn": "rhinoceros",
+   "nameEn": "rhino",
    "category": "animals",
    "subgroup": "animal-mammal"
   },
@@ -498,8 +498,8 @@
   {
    "code": "1f995",
    "name": "sauropod",
-   "nameTr": "soropod",
-   "nameEn": "sauropod",
+   "nameTr": "dinozor",
+   "nameEn": "dinosaur",
    "category": "animals",
    "subgroup": "animal-reptile"
   },
@@ -539,7 +539,7 @@
    "code": "1f99b",
    "name": "hippopotamus",
    "nameTr": "hipopotam",
-   "nameEn": "hippopotamus",
+   "nameEn": "hippo",
    "category": "animals",
    "subgroup": "animal-mammal"
   },
@@ -700,8 +700,8 @@
   {
    "code": "1f331",
    "name": "seedling",
-   "nameTr": "filizlenme",
-   "nameEn": "seedling",
+   "nameTr": "filiz",
+   "nameEn": "sprout",
    "category": "plants",
    "subgroup": "plant-other",
    "free": true
@@ -709,8 +709,8 @@
   {
    "code": "1f332",
    "name": "evergreen tree",
-   "nameTr": "yaprak dökmeyen ağaç",
-   "nameEn": "evergreen tree",
+   "nameTr": "çam ağacı",
+   "nameEn": "pine tree",
    "category": "plants",
    "subgroup": "plant-other",
    "free": true,
@@ -721,8 +721,8 @@
   {
    "code": "1f333",
    "name": "deciduous tree",
-   "nameTr": "yaprak döken ağaç",
-   "nameEn": "deciduous tree",
+   "nameTr": "ağaç",
+   "nameEn": "tree",
    "category": "plants",
    "subgroup": "plant-other",
    "free": true
@@ -797,40 +797,40 @@
   {
    "code": "1f33e",
    "name": "sheaf of rice",
-   "nameTr": "başak",
-   "nameEn": "sheaf of rice",
+   "nameTr": "buğday",
+   "nameEn": "wheat",
    "category": "plants",
    "subgroup": "plant-other"
   },
   {
    "code": "1f33f",
    "name": "herb",
-   "nameTr": "yapraklı dal",
-   "nameEn": "herb",
+   "nameTr": "dal",
+   "nameEn": "branch",
    "category": "plants",
    "subgroup": "plant-other"
   },
   {
    "code": "1f340",
    "name": "four leaf clover",
-   "nameTr": "dört yapraklı yonca",
-   "nameEn": "four leaf clover",
+   "nameTr": "yonca",
+   "nameEn": "clover",
    "category": "plants",
    "subgroup": "plant-other"
   },
   {
    "code": "1f341",
    "name": "maple leaf",
-   "nameTr": "akçaağaç yaprağı",
-   "nameEn": "maple leaf",
+   "nameTr": "yaprak",
+   "nameEn": "leaf",
    "category": "plants",
    "subgroup": "plant-other"
   },
   {
    "code": "1f342",
    "name": "fallen leaf",
-   "nameTr": "sonbahar yaprakları",
-   "nameEn": "fallen leaves",
+   "nameTr": "yapraklar",
+   "nameEn": "leaves",
    "category": "plants",
    "subgroup": "plant-other"
   },
@@ -846,16 +846,16 @@
   {
    "code": "1f3f5",
    "name": "rosette",
-   "nameTr": "rozet",
-   "nameEn": "rosette",
+   "nameTr": "çiçek",
+   "nameEn": "flower",
    "category": "plants",
    "subgroup": "plant-flower"
   },
   {
    "code": "1f490",
    "name": "bouquet",
-   "nameTr": "buket",
-   "nameEn": "bouquet",
+   "nameTr": "çiçekler",
+   "nameEn": "flowers",
    "category": "plants",
    "subgroup": "plant-flower",
    "free": true
@@ -863,8 +863,8 @@
   {
    "code": "1fab4",
    "name": "potted plant",
-   "nameTr": "saksı bitkisi",
-   "nameEn": "potted plant",
+   "nameTr": "bitki",
+   "nameEn": "plant",
    "category": "plants",
    "subgroup": "plant-other"
   },
@@ -879,8 +879,8 @@
   {
    "code": "1faba",
    "name": "nest with eggs",
-   "nameTr": "yumurta bulunan yuva",
-   "nameEn": "nest with eggs",
+   "nameTr": "yuva",
+   "nameEn": "nest",
    "category": "plants",
    "subgroup": "plant-other"
   },
@@ -896,7 +896,7 @@
    "code": "2618",
    "name": "shamrock",
    "nameTr": "yonca",
-   "nameEn": "shamrock",
+   "nameEn": "clover",
    "category": "plants",
    "subgroup": "plant-other"
   },
@@ -914,15 +914,15 @@
   {
    "code": "1f343",
    "name": "leaf fluttering in wind",
-   "nameTr": "rüzgârda yapraklar",
-   "nameEn": "leaves in the wind",
+   "nameTr": "yapraklar",
+   "nameEn": "leaves",
    "category": "plants",
    "subgroup": "plant-other"
   },
   {
    "code": "1f32d",
    "name": "hot dog",
-   "nameTr": "sosisli sandviç",
+   "nameTr": "sosisli",
    "nameEn": "hot dog",
    "category": "food",
    "subgroup": "food-prepared",
@@ -931,8 +931,8 @@
   {
    "code": "1f33d",
    "name": "ear of corn",
-   "nameTr": "mısır koçanı",
-   "nameEn": "ear of corn",
+   "nameTr": "mısır",
+   "nameEn": "corn",
    "category": "food",
    "subgroup": "food-vegetable",
    "free": true
@@ -1011,16 +1011,16 @@
   {
    "code": "1f34e",
    "name": "red apple",
-   "nameTr": "kırmızı elma",
-   "nameEn": "red apple",
+   "nameTr": "elma",
+   "nameEn": "apple",
    "category": "food",
    "subgroup": "food-fruit"
   },
   {
    "code": "1f34f",
    "name": "green apple",
-   "nameTr": "yeşil elma",
-   "nameEn": "green apple",
+   "nameTr": "elma",
+   "nameEn": "apple",
    "category": "food",
    "subgroup": "food-fruit"
   },
@@ -1051,7 +1051,7 @@
   {
    "code": "1f355",
    "name": "pizza",
-   "nameTr": "pizza dilimi",
+   "nameTr": "pizza",
    "nameEn": "pizza",
    "category": "food",
    "subgroup": "food-prepared"
@@ -1068,15 +1068,15 @@
    "code": "1f35f",
    "name": "french fries",
    "nameTr": "patates kızartması",
-   "nameEn": "french fries",
+   "nameEn": "fries",
    "category": "food",
    "subgroup": "food-prepared"
   },
   {
    "code": "1f366",
    "name": "soft ice cream",
-   "nameTr": "yumuşak dondurma",
-   "nameEn": "soft ice cream",
+   "nameTr": "dondurma",
+   "nameEn": "ice cream",
    "category": "food",
    "subgroup": "food-sweet"
   },
@@ -1092,7 +1092,7 @@
    "code": "1f369",
    "name": "doughnut",
    "nameTr": "donut",
-   "nameEn": "doughnut",
+   "nameEn": "donut",
    "category": "food",
    "subgroup": "food-sweet",
    "free": true
@@ -1112,7 +1112,7 @@
    "code": "1f36b",
    "name": "chocolate bar",
    "nameTr": "çikolata",
-   "nameEn": "chocolate bar",
+   "nameEn": "chocolate",
    "category": "food",
    "subgroup": "food-sweet",
    "free": true
@@ -1120,7 +1120,7 @@
   {
    "code": "1f36c",
    "name": "candy",
-   "nameTr": "şekerleme",
+   "nameTr": "şeker",
    "nameEn": "candy",
    "category": "food",
    "subgroup": "food-sweet"
@@ -1203,8 +1203,8 @@
   {
    "code": "1f95b",
    "name": "glass of milk",
-   "nameTr": "süt bardağı",
-   "nameEn": "glass of milk",
+   "nameTr": "süt",
+   "nameEn": "milk",
    "category": "food",
    "subgroup": "drink"
   },
@@ -1212,14 +1212,14 @@
    "code": "1f95d",
    "name": "kiwi fruit",
    "nameTr": "kivi",
-   "nameEn": "kiwi fruit",
+   "nameEn": "kiwi",
    "category": "food",
    "subgroup": "food-fruit"
   },
   {
    "code": "1f95e",
    "name": "pancakes",
-   "nameTr": "krep",
+   "nameTr": "pankek",
    "nameEn": "pancakes",
    "category": "food",
    "subgroup": "food-prepared"
@@ -1251,8 +1251,8 @@
   {
    "code": "1f96c",
    "name": "leafy green",
-   "nameTr": "yeşil yapraklı sebze",
-   "nameEn": "leafy green",
+   "nameTr": "marul",
+   "nameEn": "lettuce",
    "category": "food",
    "subgroup": "food-vegetable"
   },
@@ -1286,8 +1286,8 @@
   {
    "code": "1f9cb",
    "name": "bubble tea",
-   "nameTr": "bubble tea",
-   "nameEn": "bubble tea",
+   "nameTr": "içecek",
+   "nameEn": "drink",
    "category": "food",
    "subgroup": "drink"
   },
@@ -1312,7 +1312,7 @@
    "code": "1f3ce",
    "name": "racing car",
    "nameTr": "yarış arabası",
-   "nameEn": "racing car",
+   "nameEn": "race car",
    "category": "vehicles",
    "subgroup": "transport-ground",
    "free": true
@@ -1404,7 +1404,7 @@
    "code": "1f692",
    "name": "fire engine",
    "nameTr": "itfaiye arabası",
-   "nameEn": "fire engine",
+   "nameEn": "fire truck",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1428,7 +1428,7 @@
    "code": "1f697",
    "name": "automobile",
    "nameTr": "araba",
-   "nameEn": "automobile",
+   "nameEn": "car",
    "category": "vehicles",
    "subgroup": "transport-ground",
    "free": true
@@ -1437,15 +1437,15 @@
    "code": "1f699",
    "name": "sport utility vehicle",
    "nameTr": "cip",
-   "nameEn": "sport utility vehicle",
+   "nameEn": "off-road car",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
   {
    "code": "1f69a",
    "name": "delivery truck",
-   "nameTr": "nakliye kamyonu",
-   "nameEn": "delivery truck",
+   "nameTr": "kamyon",
+   "nameEn": "truck",
    "category": "vehicles",
    "subgroup": "transport-ground",
    "free": true
@@ -1454,7 +1454,7 @@
    "code": "1f69b",
    "name": "articulated lorry",
    "nameTr": "tır",
-   "nameEn": "articulated lorry",
+   "nameEn": "big truck",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1511,7 +1511,7 @@
    "code": "1f6e9",
    "name": "small airplane",
    "nameTr": "küçük uçak",
-   "nameEn": "small airplane",
+   "nameEn": "small plane",
    "category": "vehicles",
    "subgroup": "transport-air"
   },
@@ -1519,7 +1519,7 @@
    "code": "1f6f4",
    "name": "kick scooter",
    "nameTr": "scooter",
-   "nameEn": "kick scooter",
+   "nameEn": "scooter",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1527,7 +1527,7 @@
    "code": "1f6f5",
    "name": "motor scooter",
    "nameTr": "mobilet",
-   "nameEn": "motor scooter",
+   "nameEn": "moped",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1567,7 +1567,7 @@
    "code": "2708",
    "name": "airplane",
    "nameTr": "uçak",
-   "nameEn": "airplane",
+   "nameEn": "plane",
    "category": "vehicles",
    "subgroup": "transport-air",
    "free": true
@@ -1575,8 +1575,8 @@
   {
    "code": "1f304",
    "name": "sunrise over mountains",
-   "nameTr": "dağda gün doğumu",
-   "nameEn": "sunrise over mountains",
+   "nameTr": "gün doğumu",
+   "nameEn": "sunrise",
    "category": "nature",
    "subgroup": "place-other"
   },
@@ -1601,7 +1601,7 @@
    "code": "1f30a",
    "name": "water wave",
    "nameTr": "dalga",
-   "nameEn": "water wave",
+   "nameEn": "wave",
    "category": "nature",
    "subgroup": "sky & weather",
    "free": true
@@ -1634,8 +1634,8 @@
   {
    "code": "1f327",
    "name": "cloud with rain",
-   "nameTr": "yağmur bulutu",
-   "nameEn": "cloud with rain",
+   "nameTr": "yağmur",
+   "nameEn": "rain",
    "category": "nature",
    "subgroup": "sky & weather",
    "free": true
@@ -1643,8 +1643,8 @@
   {
    "code": "1f328",
    "name": "cloud with snow",
-   "nameTr": "kar bulutu",
-   "nameEn": "cloud with snow",
+   "nameTr": "kar",
+   "nameEn": "snow",
    "category": "nature",
    "subgroup": "sky & weather",
    "free": true,
@@ -1655,8 +1655,8 @@
   {
    "code": "1f329",
    "name": "cloud with lightning",
-   "nameTr": "şimşekli bulut",
-   "nameEn": "cloud with lightning",
+   "nameTr": "şimşek",
+   "nameEn": "lightning",
    "category": "nature",
    "subgroup": "sky & weather"
   },
@@ -1671,8 +1671,8 @@
   {
    "code": "1f3d6",
    "name": "beach with umbrella",
-   "nameTr": "plaj ve şemsiye",
-   "nameEn": "beach with umbrella",
+   "nameTr": "plaj",
+   "nameEn": "beach",
    "category": "nature",
    "subgroup": "place-geographic",
    "free": true
@@ -1808,16 +1808,16 @@
   {
    "code": "1f302",
    "name": "closed umbrella",
-   "nameTr": "kapalı şemsiye",
-   "nameEn": "closed umbrella",
+   "nameTr": "şemsiye",
+   "nameEn": "umbrella",
    "category": "nature",
    "subgroup": "sky & weather"
   },
   {
    "code": "2614",
    "name": "umbrella with rain drops",
-   "nameTr": "yağmurda şemsiye",
-   "nameEn": "umbrella in the rain",
+   "nameTr": "şemsiye",
+   "nameEn": "umbrella",
    "category": "nature",
    "subgroup": "sky & weather"
   },
@@ -1843,8 +1843,8 @@
   {
    "code": "1f3de",
    "name": "national park",
-   "nameTr": "dağ ve göl",
-   "nameEn": "mountain lake",
+   "nameTr": "göl",
+   "nameEn": "lake",
    "category": "nature",
    "subgroup": "place-geographic"
   },
@@ -1863,8 +1863,8 @@
   {
    "code": "1f381",
    "name": "wrapped gift",
-   "nameTr": "paketlenmiş hediye",
-   "nameEn": "wrapped gift",
+   "nameTr": "hediye",
+   "nameEn": "gift",
    "category": "things",
    "subgroup": "event",
    "free": true,
@@ -1875,7 +1875,7 @@
   {
    "code": "1f384",
    "name": "Christmas tree",
-   "nameTr": "Noel ağacı",
+   "nameTr": "yılbaşı ağacı",
    "nameEn": "Christmas tree",
    "category": "things",
    "subgroup": "event",
@@ -1899,8 +1899,8 @@
   {
    "code": "1f389",
    "name": "party popper",
-   "nameTr": "parti konfetisi",
-   "nameEn": "party popper",
+   "nameTr": "konfeti",
+   "nameEn": "confetti",
    "category": "things",
    "subgroup": "event",
    "free": true,
@@ -1912,23 +1912,23 @@
    "code": "1f3a0",
    "name": "carousel horse",
    "nameTr": "atlıkarınca",
-   "nameEn": "carousel horse",
+   "nameEn": "carousel",
    "category": "things",
    "subgroup": "place-other"
   },
   {
    "code": "1f3a8",
    "name": "artist palette",
-   "nameTr": "boya paleti",
-   "nameEn": "artist palette",
+   "nameTr": "palet",
+   "nameEn": "palette",
    "category": "things",
    "subgroup": "arts & crafts"
   },
   {
    "code": "1f3aa",
    "name": "circus tent",
-   "nameTr": "sirk çadırı",
-   "nameEn": "circus tent",
+   "nameTr": "sirk",
+   "nameEn": "circus",
    "category": "things",
    "subgroup": "place-other"
   },
@@ -1951,8 +1951,8 @@
   {
    "code": "1f3be",
    "name": "tennis",
-   "nameTr": "tenis",
-   "nameEn": "tennis",
+   "nameTr": "tenis topu",
+   "nameEn": "tennis ball",
    "category": "things",
    "subgroup": "sport",
    "free": true
@@ -1960,7 +1960,7 @@
   {
    "code": "1f3c0",
    "name": "basketball",
-   "nameTr": "basketbol",
+   "nameTr": "basketbol topu",
    "nameEn": "basketball",
    "category": "things",
    "subgroup": "sport"
@@ -2001,7 +2001,7 @@
    "code": "1f3d3",
    "name": "ping pong",
    "nameTr": "masa tenisi",
-   "nameEn": "ping pong",
+   "nameEn": "table tennis",
    "category": "things",
    "subgroup": "sport"
   },
@@ -2042,8 +2042,8 @@
   {
    "code": "1f45f",
    "name": "running shoe",
-   "nameTr": "koşu ayakkabısı",
-   "nameEn": "running shoe",
+   "nameTr": "spor ayakkabı",
+   "nameEn": "sneaker",
    "category": "things",
    "subgroup": "clothing"
   },
@@ -2059,7 +2059,7 @@
    "code": "1f6dd",
    "name": "playground slide",
    "nameTr": "kaydırak",
-   "nameEn": "playground slide",
+   "nameEn": "slide",
    "category": "things",
    "subgroup": "place-other"
   },
@@ -2118,7 +2118,7 @@
    "code": "1f9e9",
    "name": "puzzle piece",
    "nameTr": "yapboz",
-   "nameEn": "puzzle piece",
+   "nameEn": "puzzle",
    "category": "things",
    "subgroup": "game"
   },
@@ -2160,7 +2160,7 @@
   {
    "code": "1fa84",
    "name": "magic wand",
-   "nameTr": "sihirli asa",
+   "nameTr": "sihirli değnek",
    "nameEn": "magic wand",
    "category": "things",
    "subgroup": "game"
@@ -2192,7 +2192,7 @@
   {
    "code": "1fae7",
    "name": "bubbles",
-   "nameTr": "baloncuk",
+   "nameTr": "baloncuklar",
    "nameEn": "bubbles",
    "category": "things",
    "subgroup": "household"
@@ -2200,15 +2200,15 @@
   {
    "code": "26bd",
    "name": "soccer ball",
-   "nameTr": "futbol topu",
-   "nameEn": "soccer ball",
+   "nameTr": "top",
+   "nameEn": "ball",
    "category": "things",
    "subgroup": "sport"
   },
   {
    "code": "26be",
    "name": "baseball",
-   "nameTr": "beyzbol",
+   "nameTr": "beyzbol topu",
    "nameEn": "baseball",
    "category": "things",
    "subgroup": "sport"
@@ -2284,8 +2284,8 @@
   {
    "code": "1f30e",
    "name": "globe showing americas",
-   "nameTr": "yerküre",
-   "nameEn": "globe",
+   "nameTr": "Dünya",
+   "nameEn": "Earth",
    "category": "space",
    "subgroup": "place-map"
   },
@@ -2300,8 +2300,8 @@
   {
    "code": "1f319",
    "name": "crescent moon",
-   "nameTr": "hilal",
-   "nameEn": "crescent moon",
+   "nameTr": "ay",
+   "nameEn": "moon",
    "category": "space",
    "subgroup": "sky & weather",
    "free": true
@@ -2309,8 +2309,8 @@
   {
    "code": "1f31f",
    "name": "glowing star",
-   "nameTr": "parlayan yıldız",
-   "nameEn": "glowing star",
+   "nameTr": "yıldız",
+   "nameEn": "star",
    "category": "space",
    "subgroup": "sky & weather",
    "also": [
@@ -2381,7 +2381,7 @@
   {
    "code": "2728",
    "name": "sparkles",
-   "nameTr": "parıltı",
+   "nameTr": "pırıltı",
    "nameEn": "sparkles",
    "category": "space",
    "subgroup": "event",
@@ -2401,8 +2401,8 @@
   {
    "code": "1f399",
    "name": "studio microphone",
-   "nameTr": "stüdyo mikrofonu",
-   "nameEn": "studio microphone",
+   "nameTr": "mikrofon",
+   "nameEn": "microphone",
    "category": "music",
    "subgroup": "music"
   },
@@ -2495,7 +2495,7 @@
   {
    "code": "1f514",
    "name": "bell",
-   "nameTr": "zil",
+   "nameTr": "çan",
    "nameEn": "bell",
    "category": "music",
    "subgroup": "sound",
@@ -2531,8 +2531,8 @@
   {
    "code": "1fa98",
    "name": "long drum",
-   "nameTr": "uzun davul",
-   "nameEn": "long drum",
+   "nameTr": "davul",
+   "nameEn": "drum",
    "category": "music",
    "subgroup": "musical-instrument",
    "free": true
@@ -2540,7 +2540,7 @@
   {
    "code": "1f4ef",
    "name": "postal horn",
-   "nameTr": "boru",
+   "nameTr": "borazan",
    "nameEn": "horn",
    "category": "music",
    "subgroup": "sound"
@@ -2576,8 +2576,8 @@
   {
    "code": "1f452",
    "name": "womans hat",
-   "nameTr": "kurdeleli şapka",
-   "nameEn": "hat with a bow",
+   "nameTr": "şapka",
+   "nameEn": "hat",
    "category": "clothes",
    "subgroup": "clothing"
   },
@@ -2593,7 +2593,7 @@
   {
    "code": "1f456",
    "name": "jeans",
-   "nameTr": "pantolon",
+   "nameTr": "kot pantolon",
    "nameEn": "jeans",
    "category": "clothes",
    "subgroup": "clothing"
@@ -2619,15 +2619,15 @@
    "code": "1f45b",
    "name": "purse",
    "nameTr": "cüzdan",
-   "nameEn": "purse",
+   "nameEn": "coin purse",
    "category": "clothes",
    "subgroup": "clothing"
   },
   {
    "code": "1f45c",
    "name": "handbag",
-   "nameTr": "el çantası",
-   "nameEn": "handbag",
+   "nameTr": "çanta",
+   "nameEn": "bag",
    "category": "clothes",
    "subgroup": "clothing"
   },
@@ -2644,7 +2644,7 @@
    "code": "1f460",
    "name": "high-heeled shoe",
    "nameTr": "topuklu ayakkabı",
-   "nameEn": "high-heeled shoe",
+   "nameEn": "high heel",
    "category": "clothes",
    "subgroup": "clothing"
   },
@@ -2764,14 +2764,14 @@
    "code": "1f454",
    "name": "necktie",
    "nameTr": "kravat",
-   "nameEn": "necktie",
+   "nameEn": "tie",
    "category": "clothes",
    "subgroup": "clothing"
   },
   {
    "code": "1f97c",
    "name": "lab coat",
-   "nameTr": "önlük",
+   "nameTr": "doktor önlüğü",
    "nameEn": "lab coat",
    "category": "clothes",
    "subgroup": "clothing"
@@ -2824,7 +2824,7 @@
    "code": "2615",
    "name": "hot beverage",
    "nameTr": "sıcak çikolata",
-   "nameEn": "hot cocoa",
+   "nameEn": "hot chocolate",
    "category": "celebrations",
    "subgroup": "winter",
    "free": true
@@ -2850,8 +2850,8 @@
   {
    "code": "1f370",
    "name": "shortcake",
-   "nameTr": "pasta dilimi",
-   "nameEn": "cake slice",
+   "nameTr": "pasta",
+   "nameEn": "cake",
    "category": "celebrations",
    "subgroup": "event",
    "free": true
@@ -2902,8 +2902,8 @@
   {
    "code": "1f49d",
    "name": "heart with ribbon",
-   "nameTr": "fiyonklu kalp",
-   "nameEn": "heart with bow",
+   "nameTr": "kalp",
+   "nameEn": "heart",
    "category": "celebrations",
    "subgroup": "event"
   },
@@ -2911,7 +2911,7 @@
    "code": "1f372",
    "name": "pot of food",
    "nameTr": "tencere",
-   "nameEn": "cooking pot",
+   "nameEn": "pot",
    "category": "celebrations",
    "subgroup": "winter"
   }

@@ -126,5 +126,10 @@
   "colorNames": "red,orange,yellow,green,blue,purple,pink,brown,black,light blue,light green,peach,light yellow,navy,dark green,grey,caramel,cocoa",
   "canvasLabel": "Coloring page",
   "scene": "Scene",
-  "sceneLabel": "Scene: put the pieces in the picture"
+  "sceneLabel": "Scene: put the pieces in the picture",
+  "myWords": "My Words",
+  "listenAgain": "Listen again",
+  "wordCard": "English word card",
+  "wordCardDesc": "When a picture is finished, its English name appears in big letters. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.",
+  "wordInEnglish": "In English: {word}"
 }

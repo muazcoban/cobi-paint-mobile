@@ -357,4 +357,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sceneLabel => 'Manzara: parçaları resme koy';
+
+  @override
+  String get myWords => 'Kelimelerim';
+
+  @override
+  String get listenAgain => 'Tekrar dinle';
+
+  @override
+  String get wordCard => 'İngilizce kelime kartı';
+
+  @override
+  String get wordCardDesc =>
+      'Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.';
+
+  @override
+  String wordInEnglish(String word) {
+    return 'İngilizcesi: $word';
+  }
 }

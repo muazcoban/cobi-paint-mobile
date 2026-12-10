@@ -223,12 +223,16 @@ class _ArtworkCard extends StatelessWidget {
     );
     if (!context.mounted) return;
     final app = context.read<AppProvider>();
+    // The share subject and the print job's name in the app's language; the
+    // saved name is always the Turkish one (E10, 10 Dec 2026).
+    final name = app.pagesById[artwork.originalImageId]?.localizedName(Localizations.localeOf(context).languageCode) ??
+        artwork.name;
     switch (action) {
       case 'share':
         try {
           final path = app.storageService.resolveArtworkFile(artwork.savedImagePath).path;
           final result =
-              await ShareService().shareArtwork(path, text: l10n.shareText, subject: artwork.name, origin: origin);
+              await ShareService().shareArtwork(path, text: l10n.shareText, subject: name, origin: origin);
           if (result.status == ShareResultStatus.success && context.mounted) await _maybeAskForRating(context);
         } catch (e) {
           debugPrint('Share failed: $e');
@@ -253,7 +257,7 @@ class _ArtworkCard extends StatelessWidget {
       case 'print':
         try {
           final bytes = await app.storageService.resolveArtworkFile(artwork.savedImagePath).readAsBytes();
-          await ExportService().printPicture(bytes, name: artwork.name);
+          await ExportService().printPicture(bytes, name: name);
         } catch (e) {
           debugPrint('Print failed: $e');
           if (context.mounted) {
@@ -262,7 +266,7 @@ class _ArtworkCard extends StatelessWidget {
         }
       case 'printBlank':
         try {
-          await ExportService().printPicture(await _pageBytes(app, artwork.originalImagePath), name: artwork.name);
+          await ExportService().printPicture(await _pageBytes(app, artwork.originalImagePath), name: name);
         } catch (e) {
           debugPrint('Blank page print failed: $e');
           if (context.mounted) {
@@ -277,7 +281,7 @@ class _ArtworkCard extends StatelessWidget {
           await file.writeAsBytes(bytes);
           if (!context.mounted) return;
           final result =
-              await ShareService().shareArtwork(file.path, text: l10n.shareText, subject: artwork.name, origin: origin);
+              await ShareService().shareArtwork(file.path, text: l10n.shareText, subject: name, origin: origin);
           if (result.status == ShareResultStatus.success && context.mounted) await _maybeAskForRating(context);
         } catch (e) {
           debugPrint('Blank page share failed: $e');
@@ -318,7 +322,7 @@ Future<void> _maybeAskForRating(BuildContext context) {
 /// A page's line art for printing: from the bundle, or from the app's files
 /// for a composed scene.
 Future<Uint8List> _pageBytes(AppProvider app, String path) async {
-  if (isScenePage(path)) return app.storageService.resolveScenePage(path).readAsBytes();
+  if (isFilePage(path)) return app.storageService.resolvePageFile(path).readAsBytes();
   final data = await rootBundle.load(path);
   return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 }
@@ -340,7 +344,7 @@ void openArtwork(BuildContext context, SavedArtwork artwork) {
         id: artwork.originalImageId,
         name: artwork.name,
         category: '',
-        imagePath: isScenePage(path) ? app.storageService.resolveScenePage(path).path : path,
+        imagePath: isFilePage(path) ? app.storageService.resolvePageFile(path).path : path,
         isImported: isFilePage(path),
       );
   Navigator.push(

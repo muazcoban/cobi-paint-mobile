@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:cobi_paint_mobile/services/purchase_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,12 +13,16 @@ class _FakeStore extends InAppPurchasePlatform {
   final controller = StreamController<List<PurchaseDetails>>.broadcast();
   final completed = <String>[];
   bool available = true;
+  bool throws = false;
 
   @override
   Stream<List<PurchaseDetails>> get purchaseStream => controller.stream;
 
   @override
-  Future<bool> isAvailable() async => available;
+  Future<bool> isAvailable() async {
+    if (throws) throw Exception('storekit_no_response');
+    return available;
+  }
 
   @override
   Future<ProductDetailsResponse> queryProductDetails(Set<String> identifiers) async => ProductDetailsResponse(
@@ -32,8 +39,18 @@ class _FakeStore extends InAppPurchasePlatform {
     return true;
   }
 
+  /// What a restore finds; Google Play's restore marks all of it restored.
+  List<PurchaseDetails> Function()? owned;
+  int restores = 0;
+
   @override
   Future<void> restorePurchases({String? applicationUserName}) async {
+    restores++;
+    final found = owned;
+    if (found != null) {
+      controller.add(found());
+      return;
+    }
     deliver(PurchaseService.productId, PurchaseStatus.restored);
   }
 
@@ -52,6 +69,23 @@ class _FakeStore extends InAppPurchasePlatform {
       )..pendingCompletePurchase = true,
     ]);
   }
+}
+
+/// A Google Play purchase as the Android plugin's restore delivers it.
+GooglePlayPurchaseDetails _playPurchase(PurchaseStateWrapper state) {
+  final details = GooglePlayPurchaseDetails.fromPurchase(PurchaseWrapper(
+    orderId: 'GPA.1',
+    packageName: 'com.cobi.paint.cobi_paint_mobile',
+    purchaseTime: 0,
+    purchaseToken: 'token',
+    signature: 'signature',
+    products: const [PurchaseService.productId],
+    isAutoRenewing: false,
+    originalJson: '{}',
+    isAcknowledged: state == PurchaseStateWrapper.purchased,
+    purchaseState: state,
+  )).single;
+  return details..status = PurchaseStatus.restored;
 }
 
 void main() {
@@ -112,6 +146,55 @@ void main() {
 
     expect(service.isFull.value, isFalse);
     expect(store.completed, ['something.else', PurchaseService.productId]);
+  });
+
+  group('Google Play', () {
+    test('a restored purchase whose payment has not cleared only waits', () async {
+      store.owned = () => [_playPurchase(PurchaseStateWrapper.pending)];
+      final service = PurchaseService();
+      await service.listenForTesting();
+      await service.restore();
+      await pumpEventQueue();
+      expect(service.isFull.value, isFalse, reason: 'unpaid: no pages yet');
+      expect(service.pending.value, isTrue);
+      expect((await SharedPreferences.getInstance()).getBool('full_version'), isNull);
+
+      store.owned = () => [_playPurchase(PurchaseStateWrapper.purchased)];
+      await service.restore();
+      await pumpEventQueue();
+      expect(service.isFull.value, isTrue, reason: 'paid: unlocked');
+      expect(service.pending.value, isFalse);
+    });
+
+    test('the app asks Play for its purchases once at launch, on Android only', () async {
+      store.owned = () => [_playPurchase(PurchaseStateWrapper.purchased)];
+      final service = PurchaseService();
+      await service.listenForTesting(readSaved: true, askPlay: true);
+      await pumpEventQueue();
+      expect(store.restores, 1);
+      expect(service.isFull.value, isTrue, reason: 'paid while the app was closed');
+      await service.listenForTesting(readSaved: true, askPlay: true);
+      expect(store.restores, 1, reason: 'once per launch');
+
+      await service.reset();
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await service.listenForTesting(readSaved: true, askPlay: true);
+      await pumpEventQueue();
+      expect(store.restores, 1, reason: 'the App Store delivers by itself; a restore could ask for a sign-in');
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+
+  test('the product comes with its store price; a store that fails or throws gives none', () async {
+    final service = PurchaseService();
+    expect((await service.queryProduct())?.price, '₺199,99');
+    store.available = false;
+    expect(await service.queryProduct(), isNull);
+    store
+      ..available = true
+      ..throws = true;
+    expect(await service.queryProduct(), isNull, reason: 'the screen then offers Try again');
   });
 
   test('the saved entitlement survives a restart', () async {

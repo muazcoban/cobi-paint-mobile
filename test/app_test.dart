@@ -335,7 +335,8 @@ void main() {
     await tester.tap(find.text('Print'));
     await settle(tester, () => calls.any((c) => c.method == 'print'), reason: 'the print dialog was asked for');
     final print = calls.singleWhere((c) => c.method == 'print');
-    expect((print.arguments as Map)['name'], saved.name);
+    expect(saved.name, 'Çizim', reason: 'the saved name is the Turkish one');
+    expect((print.arguments as Map)['name'], 'Drawing', reason: 'the print job is named in the app\'s language (E10)');
     expect((print.arguments as Map)['bytes'], isA<Uint8List>());
   });
 

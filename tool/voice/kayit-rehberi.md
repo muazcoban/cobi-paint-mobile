@@ -11,9 +11,12 @@ boyama ekranında renk ve araç adı ("Kırmızı", "Silgi"), ebeveyn kapısınd
 cihazın konuşma motoru (TTS) kullanılmaz, ses insan sesiyle kaydedilir. Gerekçe: her cihazda aynı ses,
 sıcak ton, lisansı temiz kayıt. Klip yoksa uygulama susar; kayıtlar olmadan da çalışır.
 
-Bugünkü liste 54 anahtar: ana listede 44, Manzara modunda 10 (`scene` ve 9
-kelime). `undo` şimdilik kaydedilmez (kodda çağrılmıyor); kalan 53 anahtar iki dilde okunur,
-toplam 106 kayıt.
+Tek istisna, bitmiş sayfanın İngilizce kelimesidir (sahip kararı, 10 Aralık 2026): kaydı yoksa cihazın
+çevrimdışı İngilizce sesi okur. 9. bölüme bakın.
+
+Bugünkü liste 55 anahtar: ana listede 45, Manzara modunda 10 (`scene` ve 9
+kelime). `undo` şimdilik kaydedilmez (kodda çağrılmıyor); kalan 54 anahtar iki dilde okunur,
+toplam 108 kayıt.
 
 ## 2. Ortam ve cihaz
 
@@ -70,47 +73,48 @@ Tablo README'nin iki tablosudur; numara kayıt sırasıdır. "Türkçe" sütunu 
 | 1 | `gate` | Burayı bir büyüğün açması gerekiyor. | Ask a grown-up to open this. |
 | 2 | `draw` | Çiz! | Draw! |
 | 3 | `artworks` | Resimlerim | My pictures |
-| 4 | `category_animals` | Hayvanlar | Animals |
-| 5 | `category_plants` | Bitkiler | Plants |
-| 6 | `category_food` | Yiyecekler | Food |
-| 7 | `category_vehicles` | Araçlar | Vehicles |
-| 8 | `category_nature` | Doğa | Nature |
-| 9 | `category_things` | Eşyalar | Things |
-| 10 | `category_space` | Uzay | Space |
-| 11 | `category_music` | Müzik | Music |
-| 12 | `category_clothes` | Giysiler | Clothes |
-| 13 | `category_celebrations` | Kutlamalar | Celebrations |
-| 14 | `color_0` | Kırmızı | Red |
-| 15 | `color_1` | Turuncu | Orange |
-| 16 | `color_2` | Sarı | Yellow |
-| 17 | `color_3` | Yeşil | Green |
-| 18 | `color_4` | Mavi | Blue |
-| 19 | `color_5` | Mor | Purple |
-| 20 | `color_6` | Pembe | Pink |
-| 21 | `color_7` | Kahverengi | Brown |
-| 22 | `color_8` | Siyah | Black |
-| 23 | `color_9` | Açık mavi | Light blue |
-| 24 | `color_10` | Açık yeşil | Light green |
-| 25 | `color_11` | Şeftali | Peach |
-| 26 | `color_12` | Açık sarı | Light yellow |
-| 27 | `color_13` | Lacivert | Navy |
-| 28 | `color_14` | Koyu yeşil | Dark green |
-| 29 | `color_15` | Gri | Grey |
-| 30 | `color_16` | Karamel | Caramel |
-| 31 | `color_17` | Kakao | Cocoa |
-| 32 | `eraser` | Silgi | Eraser |
-| 33 | `fill` | Boya | Paint |
-| 34 | `fill_dots` | Benekli | Dots |
-| 35 | `fill_stripes` | Çizgili | Stripes |
-| 36 | `brush` | Fırça | Brush |
-| 37 | `mirror` | Ayna | Mirror |
-| 38 | `sticker` | Çıkartma | Sticker |
-| 39 | `rainbow` | Gökkuşağı | Rainbow |
-| 40 | `crayon` | Pastel | Crayon |
-| 41 | `spray` | Sprey | Spray |
-| 42 | `glitter` | Sim | Glitter |
-| 43 | `neon` | Neon | Neon |
-| 44 | `undo` (*) | Geri al | Undo |
+| 4 | `words` | Kelimelerim | My words |
+| 5 | `category_animals` | Hayvanlar | Animals |
+| 6 | `category_plants` | Bitkiler | Plants |
+| 7 | `category_food` | Yiyecekler | Food |
+| 8 | `category_vehicles` | Araçlar | Vehicles |
+| 9 | `category_nature` | Doğa | Nature |
+| 10 | `category_things` | Eşyalar | Things |
+| 11 | `category_space` | Uzay | Space |
+| 12 | `category_music` | Müzik | Music |
+| 13 | `category_clothes` | Giysiler | Clothes |
+| 14 | `category_celebrations` | Kutlamalar | Celebrations |
+| 15 | `color_0` | Kırmızı | Red |
+| 16 | `color_1` | Turuncu | Orange |
+| 17 | `color_2` | Sarı | Yellow |
+| 18 | `color_3` | Yeşil | Green |
+| 19 | `color_4` | Mavi | Blue |
+| 20 | `color_5` | Mor | Purple |
+| 21 | `color_6` | Pembe | Pink |
+| 22 | `color_7` | Kahverengi | Brown |
+| 23 | `color_8` | Siyah | Black |
+| 24 | `color_9` | Açık mavi | Light blue |
+| 25 | `color_10` | Açık yeşil | Light green |
+| 26 | `color_11` | Şeftali | Peach |
+| 27 | `color_12` | Açık sarı | Light yellow |
+| 28 | `color_13` | Lacivert | Navy |
+| 29 | `color_14` | Koyu yeşil | Dark green |
+| 30 | `color_15` | Gri | Grey |
+| 31 | `color_16` | Karamel | Caramel |
+| 32 | `color_17` | Kakao | Cocoa |
+| 33 | `eraser` | Silgi | Eraser |
+| 34 | `fill` | Boya | Paint |
+| 35 | `fill_dots` | Benekli | Dots |
+| 36 | `fill_stripes` | Çizgili | Stripes |
+| 37 | `brush` | Fırça | Brush |
+| 38 | `mirror` | Ayna | Mirror |
+| 39 | `sticker` | Çıkartma | Sticker |
+| 40 | `rainbow` | Gökkuşağı | Rainbow |
+| 41 | `crayon` | Pastel | Crayon |
+| 42 | `spray` | Sprey | Spray |
+| 43 | `glitter` | Sim | Glitter |
+| 44 | `neon` | Neon | Neon |
+| 45 | `undo` (*) | Geri al | Undo |
 <!-- END README TABLE main -->
 
 ### 5b. Manzara kelimeleri
@@ -118,16 +122,16 @@ Tablo README'nin iki tablosudur; numara kayıt sırasıdır. "Türkçe" sütunu 
 <!-- BEGIN README TABLE scene -->
 | # | Anahtar | Türkçe | English |
 |---|---|---|---|
-| 45 | `scene` | Manzara! | Scene! |
-| 46 | `word_sun` | Güneş | sun |
-| 47 | `word_house` | Ev | house |
-| 48 | `word_tree` | Ağaç | tree |
-| 49 | `word_flower` | Çiçek | flower |
-| 50 | `word_cloud` | Bulut | cloud |
-| 51 | `word_bird` | Kuş | bird |
-| 52 | `word_sky` | Gökyüzü | sky |
-| 53 | `word_grass` | Çimen | grass |
-| 54 | `word_river` | Nehir | river |
+| 46 | `scene` | Manzara! | Scene! |
+| 47 | `word_sun` | Güneş | sun |
+| 48 | `word_house` | Ev | house |
+| 49 | `word_tree` | Ağaç | tree |
+| 50 | `word_flower` | Çiçek | flower |
+| 51 | `word_cloud` | Bulut | cloud |
+| 52 | `word_bird` | Kuş | bird |
+| 53 | `word_sky` | Gökyüzü | sky |
+| 54 | `word_grass` | Çimen | grass |
+| 55 | `word_river` | Nehir | river |
 <!-- END README TABLE scene -->
 
 ## 6. İngilizce klipler
@@ -173,7 +177,9 @@ Komutlar depo kökünden çalışır. ffmpeg yoksa `brew install ffmpeg`.
    görünür; açıkken ana ekranda bir karta, boyama ekranında bir renge ve silgiye dokun, kapıyı aç.
    VoiceOver açıkken uygulama susmalı. Ses seviyesini bir efekt sesiyle (dokunma tıkı) karşılaştır.
 
-## 9. İkinci aşama: sayfa adları
+## 9. İkinci aşama: kelime şeridinin İngilizce kelimeleri
 
-323 sayfa × 2 dil, anahtar `page_<kod>` (ör. `page_1f34e`), metin `tool/pages/catalog.json` içindeki
-`nameTr` ve `nameEn`. Şimdi kaydedilmez; o aşamada bu rehbere ayrı bir tablo eklenir ve aynı betik işler.
+Yalnız İngilizce, 322 ayrı kelime, anahtar `word_<kelime>` (ör. `word_ice_cream`), metin
+`tool/pages/catalog.json` içindeki `nameEn`. Kayıt gelene kadar cihazın çevrimdışı İngilizce sesi okur,
+bu yüzden acil değildir. Önce cihaz sesinin yanlış okuyabileceği kelimeler kaydedilir (Dove, Desert,
+Piñata, T-Rex, Yo-yo). O aşamada bu rehbere ayrı bir tablo eklenir ve aynı betik işler.
