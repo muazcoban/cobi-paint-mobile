@@ -34,37 +34,72 @@ class ParentWordsScreen extends StatefulWidget {
   State<ParentWordsScreen> createState() => _ParentWordsScreenState();
 }
 
+/// The words that can be heard, and whether this is the last answer of the
+/// visit (false while a "no" from the device voice waits to be asked again).
+typedef _Sayable = ({Set<String> ids, bool last});
+
 class _ParentWordsScreenState extends State<ParentWordsScreen> {
   final WordVoice _voice = WordVoice();
 
+  /// At most this many words under "Good to say today". An update brings
+  /// back every word met before reviews were kept, all of them due, and a
+  /// long list under that heading reads as a to-do pile; the rest wait under
+  /// "Other words". No number is shown for either.
+  static const _dueShown = 5;
+
+  /// How long a slow speech engine gets before it is asked once more.
+  static const _askAgainAfter = Duration(milliseconds: 1500);
+
+  /// The page content stays a readable width on an iPad.
+  static const _maxContentWidth = 640.0;
+
   /// The order is taken once, when the page opens: a word played here may
   /// stop being due, and the list must not jump under the parent's finger.
+  late final List<ColoringImage> _words;
   late final List<ColoringImage> _due;
   late final List<ColoringImage> _others;
 
-  /// The device voice is asked once for every word, so all rows agree.
-  late final Future<bool> _deviceVoice = _voice.canSpeakDevice();
-
-  /// The ids of the words that can be heard, asked once per visit.
-  late final Future<Set<String>> _sayable;
+  /// Which words can be heard, asked when the page opens. On Android the
+  /// list is often the first speech request of the process, and an engine
+  /// that starts slowly answers no (time-out) at first; `SpeechService`
+  /// forgets a no, so it is asked once more after [_askAgainAfter]. This is
+  /// re-assigned for that one retry only.
+  late Future<_Sayable> _sayable;
+  Timer? _askAgain;
 
   @override
   void initState() {
     super.initState();
     final app = context.read<AppProvider>();
-    final words = app.learnedWordsDueFirst;
-    _due = [for (final page in words) if (app.isWordDue(page)) page];
-    _others = [for (final page in words) if (!app.isWordDue(page)) page];
-    _sayable = _whichCanBeSaid(words);
+    _words = app.learnedWordsDueFirst;
+    _due = [for (final page in _words) if (app.isWordDue(page)) page].take(_dueShown).toList();
+    _others = [for (final page in _words) if (!_due.contains(page)) page];
+    _sayable = _whichCanBeSaid(mayAskAgain: true);
   }
 
-  Future<Set<String>> _whichCanBeSaid(List<ColoringImage> words) async {
-    final can = await Future.wait([for (final page in words) _voice.canSay(page, deviceVoice: _deviceVoice)]);
-    return {for (var i = 0; i < words.length; i++) if (can[i]) words[i].id};
+  /// The parent's switches: with either off nothing is heard, whatever the
+  /// device has.
+  static bool get _switchesOn => SoundService().soundEnabled && VoiceService().enabled;
+
+  Future<_Sayable> _whichCanBeSaid({required bool mayAskAgain}) async {
+    // The device voice is asked once for every word, so all rows agree.
+    final deviceVoice = _voice.canSpeakDevice();
+    final can = await Future.wait([for (final page in _words) _voice.canSay(page, deviceVoice: deviceVoice)]);
+    final ids = {for (var i = 0; i < _words.length; i++) if (can[i]) _words[i].id};
+    final askAgain = mayAskAgain && ids.length < _words.length && _switchesOn && !await deviceVoice;
+    if (!askAgain || !mounted) return (ids: ids, last: true);
+    _askAgain = Timer(_askAgainAfter, () {
+      if (!mounted) return;
+      setState(() {
+        _sayable = _whichCanBeSaid(mayAskAgain: false);
+      });
+    });
+    return (ids: ids, last: false);
   }
 
   @override
   void dispose() {
+    _askAgain?.cancel();
     unawaited(_voice.stop());
     super.dispose();
   }
@@ -72,6 +107,14 @@ class _ParentWordsScreenState extends State<ParentWordsScreen> {
   void _play(AppProvider app, ColoringImage page) {
     unawaited(app.hearWord(page));
     unawaited(_voice.say(page));
+  }
+
+  /// Why nothing can be heard. A switch the parent turned off is their own
+  /// choice, not a missing voice, so the note names the switch.
+  static String _silentNote(AppLocalizations l10n) {
+    if (!SoundService().soundEnabled) return l10n.sayTogetherSoundOff;
+    if (!VoiceService().enabled) return l10n.sayTogetherNamesOff;
+    return l10n.sayTogetherNoVoice;
   }
 
   @override
@@ -86,12 +129,15 @@ class _ParentWordsScreenState extends State<ParentWordsScreen> {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: FutureBuilder<Set<String>>(
+        child: FutureBuilder<_Sayable>(
           future: _sayable,
           builder: (context, snapshot) {
             // Until the answer comes there are no buttons and no note, so
-            // the note never flashes on a device that has a voice.
-            final sayable = snapshot.data;
+            // the note never flashes on a device that has a voice. While a
+            // slow engine is asked again the rows keep the first answer
+            // (words with a recorded clip) and the note still waits.
+            final answer = snapshot.data;
+            final sayable = answer?.ids;
             Widget row(ColoringImage page) => _WordRow(
                   key: ParentWordsScreen.rowKey(page),
                   page: page,
@@ -101,20 +147,23 @@ class _ParentWordsScreenState extends State<ParentWordsScreen> {
                 );
             final items = <WidgetBuilder>[
               (_) => Text(l10n.sayTogetherIntro, style: const TextStyle(fontSize: 16, height: 1.5, color: AppTheme.textPrimary)),
-              // Sound switched off is the parent's own choice, not a missing voice.
-              if (sayable != null && sayable.isEmpty)
-                (_) => _NoVoiceNote(
-                      SoundService().soundEnabled && VoiceService().enabled ? l10n.sayTogetherNoVoice : l10n.sayTogetherSoundOff,
-                    ),
+              if (answer != null && answer.last && answer.ids.isEmpty) (_) => _NoVoiceNote(_silentNote(l10n)),
               if (_due.isNotEmpty) (_) => _Heading(l10n.sayTogetherDue),
               for (final page in _due) (_) => row(page),
               if (_others.isNotEmpty) (_) => _Heading(l10n.sayTogetherOthers),
               for (final page in _others) (_) => row(page),
             ];
+            // The whole width scrolls; the content keeps a readable width
+            // in the middle on an iPad.
             return ListView.builder(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 32 + MediaQuery.paddingOf(context).bottom),
               itemCount: items.length,
-              itemBuilder: (context, index) => items[index](context),
+              itemBuilder: (context, index) => Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+                  child: SizedBox(width: double.infinity, child: items[index](context)),
+                ),
+              ),
             );
           },
         ),
@@ -171,9 +220,10 @@ class _NoVoiceNote extends StatelessWidget {
 }
 
 /// One word: the child's own picture, the word, the app's name for it, and
-/// a play button when it can be heard. The row is one node for a screen
-/// reader (the English word in an English voice, the app's word as the
-/// value); the play button is its own labelled node beside it.
+/// a play button when it can be heard. The whole row, play button included,
+/// is one stop for a screen reader (the English word in an English voice,
+/// the app's word as the value, "Listen" as the hint): the row and the
+/// button do the same thing, and two stops per word would double the swipes.
 class _WordRow extends StatelessWidget {
   const _WordRow({
     super.key,
@@ -226,16 +276,19 @@ class _WordRow extends StatelessWidget {
         ],
       ),
     );
-    return Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            container: true,
-            button: play != null,
-            attributedLabel: WordCard.englishLabel(page.nameEn),
-            value: translation,
-            onTap: play,
-            excludeSemantics: true,
+    // The node spans the play button too, so touching the button with
+    // VoiceOver lands on the word; the button's own node is left out.
+    return Semantics(
+      container: true,
+      button: play != null,
+      attributedLabel: WordCard.englishLabel(page.nameEn),
+      value: translation,
+      hint: play != null ? l10n.listen : null,
+      onTap: play,
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          Expanded(
             child: InkWell(
               onTap: play,
               excludeFromSemantics: true,
@@ -243,23 +296,25 @@ class _WordRow extends StatelessWidget {
               child: body,
             ),
           ),
-        ),
-        if (play != null)
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: IconButton.filled(
-              onPressed: play,
-              tooltip: l10n.listen,
-              iconSize: 28,
-              constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
-              style: IconButton.styleFrom(
-                backgroundColor: const Color(0xFFFFD54F),
-                foregroundColor: AppTheme.textPrimary,
+          if (play != null)
+            Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: ExcludeSemantics(
+                child: IconButton.filled(
+                  onPressed: play,
+                  tooltip: l10n.listen,
+                  iconSize: 28,
+                  constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+                  style: IconButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFD54F),
+                    foregroundColor: AppTheme.textPrimary,
+                  ),
+                  icon: const Icon(Icons.volume_up_rounded),
+                ),
               ),
-              icon: const Icon(Icons.volume_up_rounded),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 

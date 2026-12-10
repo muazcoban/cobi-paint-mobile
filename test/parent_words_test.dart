@@ -12,6 +12,7 @@ import 'package:cobi_paint_mobile/screens/parents_screen.dart';
 import 'package:cobi_paint_mobile/services/sound_service.dart';
 import 'package:cobi_paint_mobile/services/speech_service.dart';
 import 'package:cobi_paint_mobile/services/storage_service.dart';
+import 'package:cobi_paint_mobile/services/voice_service.dart';
 import 'package:cobi_paint_mobile/theme/app_theme.dart';
 import 'package:cobi_paint_mobile/widgets/grown_up_area_guard.dart';
 import 'package:cobi_paint_mobile/widgets/word_card.dart';
@@ -29,15 +30,21 @@ void main() {
   const speechChannel = MethodChannel('cobi.paint/speech.parent_words_test');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<MethodCall> spoken;
+  late List<String> asked;
   final now = DateTime(2026, 12, 10, 9);
 
   /// No offline English voice on the device.
-  void noVoice() =>
-      messenger.setMockMethodCallHandler(speechChannel, (call) async => call.method == 'stop' ? null : false);
+  void noVoice() {
+    messenger.setMockMethodCallHandler(speechChannel, (call) async {
+      asked.add(call.method);
+      return call.method == 'stop' ? null : false;
+    });
+  }
 
   /// An offline English voice on the device.
   void withVoice() {
     messenger.setMockMethodCallHandler(speechChannel, (call) async {
+      asked.add(call.method);
       if (call.method == 'speak') spoken.add(call);
       return call.method != 'stop';
     });
@@ -48,6 +55,7 @@ void main() {
     SoundService.disabled = true;
     dir = Directory.systemTemp.createTempSync('cobi_parent_words_test');
     spoken = [];
+    asked = [];
     SpeechService.instance = SpeechService(channel: speechChannel);
     noVoice();
   });
@@ -55,6 +63,8 @@ void main() {
   tearDown(() {
     messenger.setMockMethodCallHandler(speechChannel, null);
     SpeechService.instance = SpeechService();
+    VoiceService().enabled = true;
+    SoundService().setSoundEnabled(true);
     dir.deleteSync(recursive: true);
   });
 
@@ -100,12 +110,13 @@ void main() {
   }
 
   /// Lets the asset manifest and the speech channel answer on the real
-  /// event loop: until [done], or a few rounds when there is nothing on
+  /// event loop, and the test clock run (a slow engine is asked again after
+  /// a pause): until [done], or a few rounds when there is nothing on
   /// screen to wait for.
   Future<void> settle(WidgetTester tester, [bool Function()? done]) async {
     for (var i = 0; i < (done == null ? 10 : 40) && !(done?.call() ?? false); i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
     }
     if (done != null) expect(done(), isTrue, reason: 'in time');
   }
@@ -165,6 +176,14 @@ void main() {
       await pumpParents(tester, app);
       expect(find.text('English word card'), findsOneWidget);
       expect(find.text('Say them together'), findsNothing);
+      expect(asked, isEmpty, reason: 'no row, so the speech engine is left alone');
+    });
+
+    testWidgets('asks the device voice as the Parents area opens, so a slow engine has started', (tester) async {
+      seed(pages.take(2).toList());
+      final app = await provider(tester);
+      await pumpParents(tester, app);
+      expect(asked, ['canSpeak']);
     });
 
     testWidgets('is hidden with the word card off and comes back with it', (tester) async {
@@ -173,6 +192,7 @@ void main() {
       await tester.runAsync(() => app.updateSettings(app.settings.copyWith(wordCard: false)));
       await pumpParents(tester, app);
       expect(find.text('Say them together'), findsNothing);
+      expect(asked, isEmpty, reason: 'no row, so the speech engine is left alone');
 
       await tester.tap(find.text('English word card'));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
@@ -187,7 +207,7 @@ void main() {
       await pumpParents(tester, app);
       final row = find.text('Say them together');
       expect(row, findsOneWidget);
-      expect(find.text('The English words your child has seen'), findsOneWidget);
+      expect(find.text('The English names of the pictures your child has finished'), findsOneWidget);
       expect(tester.getTopLeft(row).dy, greaterThan(tester.getTopLeft(find.text('English word card')).dy));
 
       final handle = tester.ensureSemantics();
@@ -221,6 +241,33 @@ void main() {
       expect(find.byType(ParentWordsScreen), findsNothing);
       expect(find.byType(ParentsScreen), findsNothing, reason: 'behind the gate again');
     });
+
+    testWidgets('in landscape the Parents list keeps clear of the notch on both sides', (tester) async {
+      seed(pages.take(2).toList());
+      tester.view.devicePixelRatio = 2.0;
+      tester.view.physicalSize = const Size(1334, 750);
+      // A notched phone on its side: 47 pt each side, the home indicator below.
+      const inset = FakeViewPadding(left: 94, right: 94, bottom: 42);
+      tester.view.padding = inset;
+      tester.view.viewPadding = inset;
+      addTearDown(tester.view.reset);
+      final app = await provider(tester);
+      await open(tester, app, const ParentsScreen());
+
+      const side = 47.0;
+      const width = 667.0;
+      final hint = find.textContaining('press and hold it in My Artworks');
+      expect(tester.getTopLeft(hint).dx, greaterThanOrEqualTo(side));
+      expect(tester.getTopRight(hint).dx, lessThanOrEqualTo(width - side));
+      for (final title in ['English word card', 'Say them together']) {
+        final text = find.text(title);
+        await tester.scrollUntilVisible(text, 100, scrollable: find.byType(Scrollable).first);
+        await tester.pumpAndSettle();
+        final tile = find.ancestor(of: text, matching: find.byType(ListTile)).first;
+        expect(tester.getTopLeft(tile).dx, greaterThanOrEqualTo(side), reason: '$title: clear of the left inset');
+        expect(tester.getTopRight(tile).dx, lessThanOrEqualTo(width - side), reason: '$title: clear of the right inset');
+      }
+    });
   });
 
   group('the list', () {
@@ -230,8 +277,8 @@ void main() {
       final app = await provider(tester);
       await openList(tester, app);
 
-      final dueHeading = find.text('Good to repeat today');
-      final othersHeading = find.text('Seen before');
+      final dueHeading = find.text('Good to say today');
+      final othersHeading = find.text('Other words');
       expect(dueHeading, findsOneWidget);
       expect(othersHeading, findsOneWidget);
       final word = [for (final p in pages.take(3)) find.text(WordCard.wordOf(p))];
@@ -241,18 +288,64 @@ void main() {
       expect(top(othersHeading), lessThan(top(word[0])), reason: 'met today');
     });
 
+    testWidgets('puts at most five words under the due heading, the rest under the other', (tester) async {
+      double top(Finder finder) => tester.getTopLeft(finder).dy;
+      // After an update: words met before reviews were kept have no
+      // record, so every one of them is due.
+      seed(pages.take(8).toList());
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(800, 2000);
+      addTearDown(tester.view.reset);
+      final app = await provider(tester);
+      expect(pages.take(8).where(app.isWordDue), hasLength(8));
+      await openList(tester, app);
+
+      final dueHeading = top(find.text('Good to say today'));
+      final othersHeading = top(find.text('Other words'));
+      final word = [for (final p in pages.take(8)) top(find.text(WordCard.wordOf(p)))];
+      for (var i = 0; i < 5; i++) {
+        expect(word[i], inExclusiveRange(dueHeading, othersHeading), reason: '${pages[i].nameEn}: one of the five');
+      }
+      for (var i = 5; i < 8; i++) {
+        expect(word[i], greaterThan(othersHeading), reason: '${pages[i].nameEn}: past the five');
+      }
+      expect(word, [...word]..sort(), reason: 'the newest first, under both headings');
+    });
+
+    testWidgets('keeps words that wait equally long in their place, the newest first', (tester) async {
+      double top(Finder finder) => tester.getTopLeft(finder).dy;
+      // More than 32 ties: List.sort switches from a stable insertion sort
+      // to a quicksort that moves equal items.
+      final learned = pages.take(40).toList();
+      expect(learned, hasLength(40));
+      seed(learned);
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(800, 4000);
+      addTearDown(tester.view.reset);
+      final app = await provider(tester);
+      expect(app.learnedWordsDueFirst.map((p) => p.id), learned.map((p) => p.id));
+      await openList(tester, app);
+
+      final dueHeading = top(find.text('Good to say today'));
+      final othersHeading = top(find.text('Other words'));
+      final word = [for (final p in learned) top(find.byKey(ParentWordsScreen.rowKey(p)))];
+      expect(word.take(5), everyElement(inExclusiveRange(dueHeading, othersHeading)));
+      expect(word.skip(5), everyElement(greaterThan(othersHeading)));
+      expect(word, [...word]..sort());
+    });
+
     testWidgets('has no heading over an empty group', (tester) async {
       seed([pages[0], pages[1]], {pages[0]: today, pages[1]: today});
       final app = await provider(tester);
       await openList(tester, app);
-      expect(find.text('Good to repeat today'), findsNothing, reason: 'nothing is due');
-      expect(find.text('Seen before'), findsOneWidget);
+      expect(find.text('Good to say today'), findsNothing, reason: 'nothing is due');
+      expect(find.text('Other words'), findsOneWidget);
 
       seed([pages[0], pages[1]]);
       final fresh = await provider(tester);
       await openList(tester, fresh);
-      expect(find.text('Good to repeat today'), findsOneWidget);
-      expect(find.text('Seen before'), findsNothing, reason: 'everything is due');
+      expect(find.text('Good to say today'), findsOneWidget);
+      expect(find.text('Other words'), findsNothing, reason: 'everything is due');
     });
 
     testWidgets('shows no number anywhere', (tester) async {
@@ -285,23 +378,37 @@ void main() {
       await openList(tester, app, language: 'tr', voice: true);
 
       expect(find.byIcon(Icons.volume_up_rounded), findsNWidgets(3));
-      // VoiceOver reads the tooltip as the button's label.
-      expect(find.byTooltip('Dinle'), findsNWidgets(3));
-      expect(
-        tester.getSemantics(find.byTooltip('Dinle').first),
-        containsSemantics(tooltip: 'Dinle', isButton: true, hasTapAction: true),
-      );
+      expect(find.byTooltip('Dinle'), findsNWidgets(3), reason: 'the button keeps its tooltip on screen');
       final translation = WordCard.translationOf(pages[1], 'tr')!;
       expect(find.text(translation), findsOneWidget);
+      // One VoiceOver stop per word: the row is the button, "Dinle" is its
+      // hint, and the play button inside it is no stop of its own.
+      for (final p in pages.take(3)) {
+        final row = find.byKey(ParentWordsScreen.rowKey(p));
+        final node = tester.getSemantics(row);
+        expect(
+          node,
+          containsSemantics(
+            label: p.nameEn,
+            value: WordCard.translationOf(p, 'tr'),
+            hint: 'Dinle',
+            isButton: true,
+            hasTapAction: true,
+          ),
+        );
+        for (final part in [find.byType(IconButton), find.text(WordCard.wordOf(p))]) {
+          expect(tester.getSemantics(find.descendant(of: row, matching: part)).id, node.id, reason: '${p.nameEn}: $part');
+        }
+      }
       expect(
         tester.getSemantics(find.text(WordCard.wordOf(pages[1]))),
         containsSemantics(label: pages[1].nameEn, value: translation, isButton: true, hasTapAction: true),
       );
 
       List<double> order() => [
-            top(find.text('Bugün tekrar için')),
+            top(find.text('Bugün söylemek için')),
             for (final i in [2, 1]) top(find.text(WordCard.wordOf(pages[i]))),
-            top(find.text('Daha önce görülenler')),
+            top(find.text('Diğer kelimeler')),
             top(find.text(WordCard.wordOf(pages[0]))),
           ];
       final before = order();
@@ -334,11 +441,6 @@ void main() {
     });
 
     testWidgets('without a voice: no play buttons, the note, and rows that are not buttons', (tester) async {
-      final asked = <String>[];
-      messenger.setMockMethodCallHandler(speechChannel, (call) async {
-        asked.add(call.method);
-        return call.method == 'stop' ? null : false;
-      });
       seed(pages.take(3).toList(), {pages[0]: today});
       final app = await provider(tester);
       final handle = tester.ensureSemantics();
@@ -350,14 +452,45 @@ void main() {
       for (final p in pages.take(3)) {
         expect(
           tester.getSemantics(find.text(WordCard.wordOf(p))),
-          containsSemantics(label: p.nameEn, isButton: false, hasTapAction: false),
+          containsSemantics(label: p.nameEn, hint: '', isButton: false, hasTapAction: false),
         );
       }
       await tester.tap(find.text(WordCard.wordOf(pages[0])));
       await tester.pumpAndSettle();
+      // Long after the note, nothing asks again.
+      await tester.pump(const Duration(seconds: 10));
       expect(asked, isNot(contains('speak')));
-      expect(asked.where((m) => m == 'canSpeak'), hasLength(1), reason: 'one answer for the visit');
+      expect(asked.where((m) => m == 'canSpeak'), hasLength(2), reason: 'asked once more for a slow engine, no more');
       handle.dispose();
+    });
+
+    testWidgets('a speech engine slow to start is asked once more, and the note never shows', (tester) async {
+      // The first question of the process times out on a slow Android
+      // engine (a no); the second, a moment later, finds the voice.
+      var questions = 0;
+      messenger.setMockMethodCallHandler(speechChannel, (call) async {
+        asked.add(call.method);
+        if (call.method == 'canSpeak') return ++questions > 1;
+        return call.method != 'stop';
+      });
+      seed(pages.take(3).toList(), {pages[0]: today});
+      final app = await provider(tester);
+      await open(tester, app, const ParentWordsScreen());
+      final playButton = find.byIcon(Icons.volume_up_rounded);
+      final note = find.textContaining('No English voice is installed');
+      var noteSeen = false;
+      var buttonsBeforeSecondAnswer = false;
+      for (var i = 0; i < 60 && playButton.evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 100));
+        noteSeen |= note.evaluate().isNotEmpty;
+        buttonsBeforeSecondAnswer |= questions < 2 && playButton.evaluate().isNotEmpty;
+      }
+      expect(playButton, findsNWidgets(3));
+      expect(noteSeen, isFalse, reason: 'the note waits for the second answer');
+      expect(buttonsBeforeSecondAnswer, isFalse);
+      await tester.pump(const Duration(seconds: 10));
+      expect(asked.where((m) => m == 'canSpeak'), hasLength(2), reason: 'a yes is kept; nothing asks a third time');
     });
 
     testWidgets('with the sound switched off the note says so, not that a voice is missing', (tester) async {
@@ -368,9 +501,25 @@ void main() {
       SoundService().setSoundEnabled(false);
       addTearDown(() => SoundService().setSoundEnabled(true));
       await openList(tester, app, wait: false);
-      await settle(tester, () => find.textContaining("The app's sound is off").evaluate().isNotEmpty);
+      await settle(tester, () => find.textContaining('Sound Effects are off').evaluate().isNotEmpty);
       expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
       expect(find.textContaining('No English voice is installed'), findsNothing);
+      expect(asked, isNot(contains('canSpeak')), reason: 'a switch, not a slow engine: nothing to ask');
+    });
+
+    testWidgets('with spoken names switched off the note names that switch', (tester) async {
+      withVoice();
+      seed(pages.take(2).toList(), {pages[0]: today});
+      final app = await provider(tester);
+      // After the provider, which applies the saved settings on start;
+      // the tearDown turns it back on.
+      VoiceService().enabled = false;
+      await openList(tester, app, wait: false);
+      await settle(tester, () => find.textContaining('Spoken names are off').evaluate().isNotEmpty);
+      expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
+      expect(find.textContaining('No English voice is installed'), findsNothing);
+      expect(find.textContaining('Sound Effects are off'), findsNothing);
+      expect(asked, isNot(contains('canSpeak')));
     });
 
     testWidgets('meets the tap target, label and contrast guidelines', (tester) async {
@@ -432,8 +581,8 @@ void main() {
 
       const side = 47.0;
       const width = 667.0;
-      expect(tester.getTopLeft(find.textContaining('Your child finished')).dx, greaterThanOrEqualTo(side));
-      expect(tester.getTopLeft(find.text('Good to repeat today')).dx, greaterThanOrEqualTo(side));
+      expect(tester.getTopLeft(find.textContaining('These are the English names')).dx, greaterThanOrEqualTo(side));
+      expect(tester.getTopLeft(find.text('Good to say today')).dx, greaterThanOrEqualTo(side));
       for (final p in pages.take(3)) {
         final row = find.byKey(ParentWordsScreen.rowKey(p));
         await tester.scrollUntilVisible(row, 100, scrollable: find.byType(Scrollable).first);
@@ -441,6 +590,28 @@ void main() {
         expect(tester.getTopLeft(row).dx, greaterThanOrEqualTo(side), reason: '${p.nameEn}: clear of the left inset');
         expect(tester.getTopRight(row).dx, lessThanOrEqualTo(width - side), reason: '${p.nameEn}: clear of the right inset');
       }
+    });
+
+    testWidgets('on an iPad the list keeps a readable width in the middle', (tester) async {
+      withVoice();
+      seed(pages.take(3).toList(), {pages[0]: today});
+      tester.view.devicePixelRatio = 2.0;
+      tester.view.physicalSize = const Size(2732, 2048);
+      addTearDown(tester.view.reset);
+      final app = await provider(tester);
+      await openList(tester, app, voice: true);
+
+      const width = 1366.0;
+      final rows = [for (final p in pages.take(3)) tester.getRect(find.byKey(ParentWordsScreen.rowKey(p)))];
+      for (final row in rows) {
+        expect(row.width, inInclusiveRange(600, 640));
+        expect(row.center.dx, moreOrLessEquals(width / 2, epsilon: 0.5), reason: 'centred');
+      }
+      // The paragraph and the headings line up with the rows.
+      for (final text in [find.textContaining('These are the English names'), find.text('Good to say today')]) {
+        expect(tester.getTopLeft(text).dx, moreOrLessEquals(rows.first.left, epsilon: 0.5));
+      }
+      expect(tester.getRect(find.textContaining('These are the English names')).width, lessThanOrEqualTo(640));
     });
   });
 }

@@ -204,9 +204,23 @@ class AppProvider extends ChangeNotifier {
   /// waiting first, then the rest as they are (the newest first).
   List<ColoringImage> get learnedWordsDueFirst {
     final words = learnedWords;
+    final isDue = [for (final page in words) isWordDue(page)];
     DateTime dueOf(ColoringImage page) => _wordReviews[_wordKey(page)]?.due ?? DateTime(0);
-    final due = [for (final page in words) if (isWordDue(page)) page]..sort((a, b) => dueOf(a).compareTo(dueOf(b)));
-    return [...due, for (final page in words) if (!isWordDue(page)) page];
+    // List.sort is not stable, and ties are common (every word with no
+    // record waits since DateTime(0)): a tie keeps its place in
+    // [learnedWords], the newest first, so the list never shuffles.
+    final due = [
+      for (var i = 0; i < words.length; i++)
+        if (isDue[i]) (index: i, page: words[i], due: dueOf(words[i])),
+    ]..sort((a, b) {
+        final byDue = a.due.compareTo(b.due);
+        return byDue != 0 ? byDue : a.index.compareTo(b.index);
+      });
+    return [
+      for (final entry in due) entry.page,
+      for (var i = 0; i < words.length; i++)
+        if (!isDue[i]) words[i],
+    ];
   }
 
   // Saved artworks management

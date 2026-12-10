@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicyText.
   ///
   /// In tr, this message translates to:
-  /// **'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri ve her kelimenin en son duyulduğu gün de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri siler.\n\nSorularınız için: cobipaint@gmail.com'**
+  /// **'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri, her kelimenin en son duyulduğu gün ve kaç kez geri geldiği de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir. Cihazınız uygulamaları yedekliyorsa sistem bunları sizin kendi yedeğinize ekleyebilir; bize hiçbir zaman gelmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri ve kelimeleri siler.\n\nSorularınız için: cobipaint@gmail.com'**
   String get privacyPolicyText;
 
   /// No description provided for @privacyPolicyPurchase.
@@ -815,25 +815,25 @@ abstract class AppLocalizations {
   /// Parents area: subtitle of the Say Together row
   ///
   /// In tr, this message translates to:
-  /// **'Çocuğunuzun gördüğü İngilizce kelimeler'**
+  /// **'Çocuğunuzun bitirdiği resimlerin İngilizce adları'**
   String get sayTogetherDesc;
 
   /// Say Together: the paragraph above the list, a suggestion for the parent
   ///
   /// In tr, this message translates to:
-  /// **'Çocuğunuz bu resimleri bitirdi ve adlarının İngilizcesini gördü. Bir kelime seçin, birlikte söyleyin, sonra resmi gösterip sorun: “Bu ne?”'**
+  /// **'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is it?”'**
   String get sayTogetherIntro;
 
   /// Say Together: heading over the words due to come back today (no number)
   ///
   /// In tr, this message translates to:
-  /// **'Bugün tekrar için'**
+  /// **'Bugün söylemek için'**
   String get sayTogetherDue;
 
   /// Say Together: heading over the other words
   ///
   /// In tr, this message translates to:
-  /// **'Daha önce görülenler'**
+  /// **'Diğer kelimeler'**
   String get sayTogetherOthers;
 
   /// Say Together: shown instead of the play buttons when no word can be heard
@@ -845,8 +845,14 @@ abstract class AppLocalizations {
   /// Say Together: shown instead of the play buttons when the app's sound (or spoken names) is switched off
   ///
   /// In tr, this message translates to:
-  /// **'Uygulamanın sesi kapalı; kelimeleri siz okuyun.'**
+  /// **'Ses Efektleri kapalı; kelimeleri siz okuyun.'**
   String get sayTogetherSoundOff;
+
+  /// Say Together: shown instead of the play buttons when the Spoken names switch is off
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli adlar kapalı; kelimeleri siz okuyun.'**
+  String get sayTogetherNamesOff;
 
   /// Screen reader label of a play button that says one English word
   ///

@@ -332,7 +332,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyPolicyText =>
-      'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri ve her kelimenin en son duyulduğu gün de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri siler.\n\nSorularınız için: cobipaint@gmail.com';
+      'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri, her kelimenin en son duyulduğu gün ve kaç kez geri geldiği de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir. Cihazınız uygulamaları yedekliyorsa sistem bunları sizin kendi yedeğinize ekleyebilir; bize hiçbir zaman gelmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri ve kelimeleri siler.\n\nSorularınız için: cobipaint@gmail.com';
 
   @override
   String get privacyPolicyPurchase =>
@@ -383,17 +383,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sayTogether => 'Birlikte tekrar';
 
   @override
-  String get sayTogetherDesc => 'Çocuğunuzun gördüğü İngilizce kelimeler';
+  String get sayTogetherDesc =>
+      'Çocuğunuzun bitirdiği resimlerin İngilizce adları';
 
   @override
   String get sayTogetherIntro =>
-      'Çocuğunuz bu resimleri bitirdi ve adlarının İngilizcesini gördü. Bir kelime seçin, birlikte söyleyin, sonra resmi gösterip sorun: “Bu ne?”';
+      'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is it?”';
 
   @override
-  String get sayTogetherDue => 'Bugün tekrar için';
+  String get sayTogetherDue => 'Bugün söylemek için';
 
   @override
-  String get sayTogetherOthers => 'Daha önce görülenler';
+  String get sayTogetherOthers => 'Diğer kelimeler';
 
   @override
   String get sayTogetherNoVoice =>
@@ -401,7 +402,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sayTogetherSoundOff =>
-      'Uygulamanın sesi kapalı; kelimeleri siz okuyun.';
+      'Ses Efektleri kapalı; kelimeleri siz okuyun.';
+
+  @override
+  String get sayTogetherNamesOff =>
+      'Sesli adlar kapalı; kelimeleri siz okuyun.';
 
   @override
   String get listen => 'Dinle';

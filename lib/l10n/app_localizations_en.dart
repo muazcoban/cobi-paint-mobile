@@ -331,7 +331,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyText =>
-      'Cobi Paint collects no personal data.\n\n• There are no accounts, ads, analytics or internet connections.\n• The pictures your child colours are stored only on this device and are never sent to a server. So are the English words of the finished pictures and the day each was last heard, which let a word come back a few days later.\n• A picture leaves the device only when you pass the grown-up check and choose to share it through the system share sheet, to an app you pick.\n• On Android, printing and saving to the gallery are behind the grown-up check too: printing goes through the system print dialog, saving stays in this device\'s gallery.\n• You can delete a saved picture by pressing and holding it in My Artworks and passing the grown-up check. Deleting the app deletes all pictures.\n\nQuestions: cobipaint@gmail.com';
+      'Cobi Paint collects no personal data.\n\n• There are no accounts, ads, analytics or internet connections.\n• The pictures your child colours are stored only on this device and are never sent to a server. So are the English words of the finished pictures and, for each, the day it was last heard and how many times it has come back, which let a word come back a few days later. If your device backs up apps, the system may put all this in your own backup; we never receive it.\n• A picture leaves the device only when you pass the grown-up check and choose to share it through the system share sheet, to an app you pick.\n• On Android, printing and saving to the gallery are behind the grown-up check too: printing goes through the system print dialog, saving stays in this device\'s gallery.\n• You can delete a saved picture by pressing and holding it in My Artworks and passing the grown-up check. Deleting the app deletes all pictures and words.\n\nQuestions: cobipaint@gmail.com';
 
   @override
   String get privacyPolicyPurchase =>
@@ -382,17 +382,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sayTogether => 'Say them together';
 
   @override
-  String get sayTogetherDesc => 'The English words your child has seen';
+  String get sayTogetherDesc =>
+      'The English names of the pictures your child has finished';
 
   @override
   String get sayTogetherIntro =>
-      'Your child finished these pictures and saw their English names. Pick a word, say it together, then point at the picture and ask: “What is it?”';
+      'These are the English names of the pictures your child has finished. Pick a word and say it together. Then point at the picture and ask: “What is it?”';
 
   @override
-  String get sayTogetherDue => 'Good to repeat today';
+  String get sayTogetherDue => 'Good to say today';
 
   @override
-  String get sayTogetherOthers => 'Seen before';
+  String get sayTogetherOthers => 'Other words';
 
   @override
   String get sayTogetherNoVoice =>
@@ -400,7 +401,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sayTogetherSoundOff =>
-      'The app\'s sound is off; read the words aloud yourself.';
+      'Sound Effects are off; read the words aloud yourself.';
+
+  @override
+  String get sayTogetherNamesOff =>
+      'Spoken names are off; read the words aloud yourself.';
 
   @override
   String get listen => 'Listen';
