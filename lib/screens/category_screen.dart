@@ -17,6 +17,9 @@ import 'my_artworks_screen.dart' show openArtwork;
 
 /// Pages of one category. A page the child already coloured shows their
 /// colours and opens where they left off.
+/// The width a page is decoded at on a grid card.
+const int pageThumbnailWidth = 512;
+
 class CategoryScreen extends StatelessWidget {
   final Category category;
 
@@ -144,7 +147,11 @@ class _PageCard extends StatelessWidget {
   }
 
   // Imported pages are files in the app's documents folder, built-in pages are assets.
+  // Decoded at card size: a full 1024 px page takes 4 MB of memory per card
+  // (D6, 10 Dec 2026); 512 px covers the largest card on a 3x phone.
   Widget _page(Widget placeholder) => image.isImported
-      ? Image.file(File(image.imagePath), fit: BoxFit.contain, errorBuilder: (context, error, stack) => placeholder)
-      : Image.asset(image.imagePath, fit: BoxFit.contain, errorBuilder: (context, error, stack) => placeholder);
+      ? Image.file(File(image.imagePath),
+          fit: BoxFit.contain, cacheWidth: pageThumbnailWidth, errorBuilder: (context, error, stack) => placeholder)
+      : Image.asset(image.imagePath,
+          fit: BoxFit.contain, cacheWidth: pageThumbnailWidth, errorBuilder: (context, error, stack) => placeholder);
 }

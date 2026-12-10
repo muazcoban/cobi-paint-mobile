@@ -12,6 +12,7 @@ import '../services/word_voice.dart';
 import '../widgets/kid_button.dart';
 import '../widgets/one_line_label.dart';
 import '../widgets/word_card.dart';
+import 'category_screen.dart' show pageThumbnailWidth;
 import 'home_screen.dart' show gridColumns;
 
 /// My Words (owner request, 10 Dec 2026): the English words of the pictures
@@ -184,9 +185,10 @@ class _WordTile extends StatelessWidget {
                     ? Image.file(
                         file,
                         fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) => Image.asset(page.imagePath, fit: BoxFit.contain),
+                        errorBuilder: (context, error, stackTrace) =>
+                            Image.asset(page.imagePath, fit: BoxFit.contain, cacheWidth: pageThumbnailWidth),
                       )
-                    : Image.asset(page.imagePath, fit: BoxFit.contain),
+                    : Image.asset(page.imagePath, fit: BoxFit.contain, cacheWidth: pageThumbnailWidth),
               ),
               const SizedBox(height: 6),
               OneLineLabel(
