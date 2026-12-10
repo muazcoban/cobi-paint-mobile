@@ -127,7 +127,15 @@ summary { cursor: pointer; font-weight: 600; }
 </tbody></table></div>
 
 <h2>5. Yapılanlar</h2>
-<p id="yapilanlar">YAPILANLAR_YER</p>
+<div id="yapilanlar"><ul>
+<li><strong>Sekiz sayfa adı.</strong> Tangerine → orange, Dove → pigeon, Moped → scooter; ayrıca tennis, train, boat, car, flower. 336 sayfada 318 ayrı İngilizce kelime var. (d1f13e7)</li>
+<li><strong>Küçük harf.</strong> Şerit ve Kelimelerim "elephant / fil" yazar; özel adlar büyük harfle kalır (T-Rex, Earth, Dünya). Bir test her sayfayı kataloğa bağlar. (5af557d)</li>
+<li><strong>Aralıklı tekrar.</strong> Her kelime cihazda son zamanında duyulduğu günü ve adımını tutar: 1, 3, 7, 14, sonra her 30 gün. Saat geri alınınca kelime takılmaz; bozuk değer okunmaz, hata vermez. (591da29, 8dea041)</li>
+<li><strong>Dinle ve bul.</strong> Kelimelerim'de kulak düğmesi bir kelime söyler ve resmini ekrana kaydırır. Minik'te resim hemen halkalanır. Büyük'te halka ikinci basışa kadar bekler, bu sırada düğme seçili görünür. Yanlış resme tepki, puan, tur ve süre yok. (efab40f ve inceleme düzeltmeleri)</li>
+<li><strong>Birlikte söyleyin.</strong> Ebeveyn alanında, kapının arkasında: çocuğun kelimeleri, her satırda dinle düğmesi, "Bugün söylemek için" başlığı altında en çok beş kelime. Sayı, tarih, grafik, dışa aktarma yok. (399bf37 ve inceleme düzeltmeleri)</li>
+<li><strong>Kayıtlı kelime klipleri.</strong> <code>process_clips.py</code> yalnız İngilizce <code>word_*</code> kliplerini işler; ses testi kısmi klipleri kabul eder, yetim klipte düşer; paketlenmiş klip cihaz sesinden önce çalar. (bbeab27, ea1b95a)</li>
+<li><strong>Gizlilik metni.</strong> Kelime kaydının ne tuttuğu, cihaz yedeğine girebileceği ve uygulama silinince silindiği yazıldı. (591da29, 8e7620a)</li>
+</ul></div>
 
 <h2>6. Kural esnemesinin gerekçesi</h2>
 <div class="gerekce">
@@ -156,7 +164,7 @@ summary { cursor: pointer; font-weight: 600; }
 <li><strong>Kelime başına soru önerisi.</strong> Birlikte tekrar şimdilik tek genel öneri veriyor ("Bu ne?"); araştırma kelime başına bir soruyu öneriyor (Strouse ve ark. 2013). 318 soru yazmak ayrı bir içerik işi.</li>
 <li><strong>İsteğe bağlı 16 ad</strong> (sahip görsün): Nesting dolls → Doll, Bullet train → Fast train, Trolleybus → Bus, Rugby ball → Ball, Tropical fish → Fish, Top hat → Hat, Poodle → Dog, Snowy mountain → Mountain, Seashell → Shell, Ice cube → Ice, Water drop → Water, Musical notes → Music, Milky Way → Stars, Flying saucer → Spaceship, Palette → Paint, Sailboat/Yelkenli tekne → Yelkenli.</li>
 <li><strong>Yazdırmada kelime</strong> ve <strong>Minik'te seçimli dinle ve bul</strong>: sahip kararı.</li>
-<li><strong>Mağaza metni.</strong> Yeni özellikler "İngilizce adını görür ve duyar, birlikte tekrar eder" diye anlatılmalı; "İngilizce öğretir" denmemeli, "english" anahtar kelimesi eklenmemeli.</li>
+<li><strong>Mağaza metni.</strong> Yeni özellikler "çocuk resmin İngilizce adını görür ve duyar" diye anlatılmalı. "İngilizce öğretir" denmemeli, "english" anahtar kelimesi eklenmemeli. Ebeveyn listesi "çocuğunuzla birlikte kullanın" diye satılmamalı: Teacher Approved bir yetişkinle kullanılmak üzere tasarlanmış uygulamaları da almıyor.</li>
 </ul>
 
 <h2>8. Test, inceleme ve simülatör</h2>
