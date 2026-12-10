@@ -61,6 +61,20 @@ void main() {
     await speech.stop(); // does not throw
   });
 
+  test('without the platform side the channel is not asked again', () async {
+    var asked = 0;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      asked++;
+      throw MissingPluginException();
+    });
+    final speech = SpeechService(channel: channel);
+    expect(await speech.canSpeak('en-US'), isFalse);
+    expect(await speech.canSpeak('en-US'), isFalse);
+    expect(await speech.speak('Cat', language: 'en-US'), isFalse);
+    await speech.stop();
+    expect(asked, 1);
+  });
+
   test('a platform error reads as no voice', () async {
     messenger.setMockMethodCallHandler(channel, (call) async => throw PlatformException(code: 'tts'));
     final speech = SpeechService(channel: channel);

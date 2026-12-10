@@ -25,6 +25,10 @@ class SpeechService {
   final MethodChannel _channel;
   final Map<String, Future<bool>> _canSpeak = {};
 
+  /// No platform side at all (tests, desktop, web): that never changes in a
+  /// run, so the channel is not asked again.
+  bool _missing = false;
+
   /// A platform that never answers (no speech engine on an Android device)
   /// must not keep the card waiting.
   static const _timeout = Duration(seconds: 3);
@@ -52,21 +56,25 @@ class SpeechService {
     return _ask('speak', {'text': text, 'language': language});
   }
 
+  /// Nothing waits for a stop, so it has no time-out.
   Future<void> stop() async {
+    if (_missing) return;
     try {
-      await _channel.invokeMethod<void>('stop').timeout(_timeout);
+      await _channel.invokeMethod<void>('stop');
     } on MissingPluginException {
-      // No speech on this platform.
+      _missing = true;
     } catch (e) {
       debugPrint('Speech stop failed: $e');
     }
   }
 
   Future<bool> _ask(String method, Map<String, Object?> arguments) async {
+    if (_missing) return false;
     try {
       final answer = await _channel.invokeMethod<bool>(method, arguments).timeout(_timeout);
       return answer ?? false;
     } on MissingPluginException {
+      _missing = true;
       return false;
     } on TimeoutException {
       debugPrint('Speech $method did not answer');
