@@ -9,6 +9,7 @@ import '../models/user_settings.dart';
 import '../models/category.dart';
 import '../models/coloring_image.dart';
 import '../models/saved_artwork.dart';
+import '../models/word_review.dart';
 import '../services/haptics.dart';
 import '../services/purchase_service.dart';
 import '../services/rating_prompt.dart';
@@ -19,14 +20,20 @@ import '../theme/app_theme.dart';
 
 class AppProvider extends ChangeNotifier {
   /// [storage] and [cacheDirectory] default to the device's own folders;
-  /// tests pass temporary ones, and a fake [storeReview].
-  AppProvider({StorageService? storage, Future<Directory> Function()? cacheDirectory, StoreReview? storeReview})
-      : _storageService = storage ?? StorageService(),
+  /// tests pass temporary ones, a fake [storeReview] and a [clock].
+  AppProvider({
+    StorageService? storage,
+    Future<Directory> Function()? cacheDirectory,
+    StoreReview? storeReview,
+    DateTime Function()? clock,
+  })  : _storageService = storage ?? StorageService(),
         regionService = RegionService(cacheDirectory: cacheDirectory ?? getApplicationCacheDirectory),
-        _storeReview = storeReview;
+        _storeReview = storeReview,
+        _now = clock ?? DateTime.now;
 
   final StorageService _storageService;
   final StoreReview? _storeReview;
+  final DateTime Function() _now;
 
   /// Label maps are derived data, so the OS may clear them with the cache.
   final RegionService regionService;
@@ -39,6 +46,7 @@ class AppProvider extends ChangeNotifier {
   List<ColoringImage> _importedImages = [];
   List<SavedArtwork> _savedArtworks = [];
   List<String> _learnedWordIds = [];
+  Map<String, WordReview> _wordReviews = {};
   bool _isLoading = true;
   bool _isInitialized = false;
 
@@ -112,6 +120,7 @@ class AppProvider extends ChangeNotifier {
               ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt)))
               artwork.originalImageId,
           ];
+      _wordReviews = _storageService.getWordReviews();
 
       _isInitialized = true;
     } catch (e) {
@@ -162,12 +171,42 @@ class AppProvider extends ChangeNotifier {
 
   static final Map<String, ColoringImage> _builtInById = {for (final p in builtInImages) p.id: p};
 
-  /// Puts [page]'s word first in My Words; a word met again moves up.
+  /// Puts [page]'s word first in My Words; a word met again moves up. The
+  /// strip shows it, so it also counts as heard.
   Future<void> learnWord(ColoringImage page) async {
     if (!page.hasWord) return;
     _learnedWordIds = [page.id, ..._learnedWordIds.where((id) => id != page.id)];
     notifyListeners();
     await _storageService.saveLearnedWords(_learnedWordIds);
+    await hearWord(page);
+  }
+
+  static String _wordKey(ColoringImage page) => page.nameEn.toLowerCase();
+
+  /// Whether [page]'s word is due to come back ([WordReview]); a word with
+  /// no record yet (met before it was kept) is.
+  bool isWordDue(ColoringImage page) => _wordReviews[_wordKey(page)]?.isDue(_now()) ?? true;
+
+  /// Records that [page]'s word was heard: on time it moves to the next
+  /// interval, early it changes nothing. No rebuild: what is on screen
+  /// stays where it is; the order changes the next time a list opens.
+  Future<void> hearWord(ColoringImage page) async {
+    if (!page.hasWord) return;
+    final key = _wordKey(page);
+    final before = _wordReviews[key];
+    final after = before?.heard(_now()) ?? WordReview.first(_now());
+    if (identical(before, after)) return;
+    _wordReviews[key] = after;
+    await _storageService.saveWordReviews(_wordReviews);
+  }
+
+  /// [learnedWords] with the words due to come back first, the longest
+  /// waiting first, then the rest as they are (the newest first).
+  List<ColoringImage> get learnedWordsDueFirst {
+    final words = learnedWords;
+    DateTime dueOf(ColoringImage page) => _wordReviews[_wordKey(page)]?.due ?? DateTime(0);
+    final due = [for (final page in words) if (isWordDue(page)) page]..sort((a, b) => dueOf(a).compareTo(dueOf(b)));
+    return [...due, for (final page in words) if (!isWordDue(page)) page];
   }
 
   // Saved artworks management
