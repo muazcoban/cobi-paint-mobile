@@ -247,7 +247,8 @@ Levels come from the page check (same rule in `PageCheck.level` and `level_for`)
 4 finger-sized areas and 10 regions, 3 = 8+ finger areas or 16+ regions, else 2. Pages are never
 locked; a category lists the child's current level first (`lib/data/page_order.dart`).
 
-Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov; eleven categories, 467 pages on 11 Dec): an entry that cannot ship keeps
+Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov; eleven categories, 467 pages on 11 Dec; fourteen
+categories, 574 pages and 552 words after the second batch the same day): an entry that cannot ship keeps
 `"skip": "<reason>"` and `test/builtin_images_test.dart` keeps the catalog and the bundle identical.
 A page id is `<category>_<code>` and saved artworks store it with the asset path, so a shipped page
 never changes category. A new category goes last on the home screen (children find cards by
@@ -268,16 +269,37 @@ and it is free or not where it lives; the 8-free rule counts only the category's
 `getImagesForCategory` lists the own pages first, then the lent ones. The three subjects dropped on 8 Nov
 (sparkler, confetti ball, disco ball) keep their `skip` reasons.
 
-House (11 Dec 2026): the eleventh card, `house` 🏠 (Ev / House), last after Celebrations: things in a
-house (bed, door, spoon, toothbrush, toilet). Its English name is House, not Home: `home` is already the
-Home button's l10n key and VoiceOver label, and every draft language names a category under its id.
-School things (book, pencil, ruler, scissors) went to Things, because a School card would have had fewer
-than 16 pages. That round added 131 pages and 131 new words (318 to 449), each reviewed one by one: the
-word a parent says to a 3-year-old (alarm clock became clock, ox became bull, brick became wall), no word
-the catalog already has, no near-duplicate of a page in the app (cup next to drink, bagel next to donut,
-motorboat next to boat were dropped). A few pages keep dashed inner detail lines (light bulb filament,
-cheese holes), like the older fries and medal pages; their outer outlines are closed and they pass the
-page check. `fluent_urls` also finds a skin-tone subject's default art (`Default/Flat/..._flat_default.svg`).
+At Home (11 Dec 2026): the eleventh card, id `house`, 🛋️ (Ev / At Home), last after Celebrations: things
+in a house (bed, door, spoon, toothbrush, toilet, tools). The id is `house` because `home` is already the
+Home button's l10n key and VoiceOver label, and every draft language names a category under its id. The
+English name is At Home and the icon a sofa, so neither repeats the Home button's house; the house page
+(`things_1f3e0`) is lent to the card. School things (book, pencil, ruler, scissors) went to Things, because a
+School card would have had fewer than 16 pages. That round added 131 pages and 131 new words (318 to 449),
+each reviewed one by one: the word a parent says to a 3-year-old (alarm clock became clock, ox became bull,
+brick became wall), no word the catalog already has, no near-duplicate of a page in the app. A later review
+dropped lime (reads as the lemon), kebab (unreadable, and a kebab is not a döner) and fan (25 dense regions,
+ambiguous word), renamed juice box to juice and shopping bag to shopping bags, and swapped the one-tap free
+pages door, key and toothbrush for television, box and plate. A few pages keep dashed inner detail lines
+(light bulb filament, cheese holes), like the older fries and medal pages; their outer outlines are closed
+and they pass the page check. `fluent_urls` also finds a skin-tone subject's default art
+(`Default/Flat/..._flat_default.svg`); a skin-tone folder is a person or a body part, and only body parts
+are allowed.
+
+Second batch (11 Dec 2026): the owner wanted the words at least doubled (318 to 636) and allowed the weaker
+Fluent subjects (score 2) plus body parts, numbers, shapes, tools, sports equipment, buildings and a few
+non-human faces (robot, alien, ghost, pumpkin, sun and moon faces). Not allowed: hand gestures, animal
+faces, weapon-like things (karate, boxing glove, target), frightening animals, medical objects (the hospital
+stays as a building), underwear and cosmetics, alcohol, pork. 293 rows were reviewed one by one, 110 pages
+and 106 words kept. Batch 1 drops came back when the word is new even if the picture is close (envelope next
+to letter, subway next to train, cup next to drink, buffalo next to bull). Four pages share a word the
+catalog has because the picture is clearly different (sun and moon with a face, desk bell, Japanese castle).
+Three cards came after At Home: Numbers & Shapes 🔢 (`numbers`: 0-10 on keycaps, circle, square, triangle,
+rhombus, arrow, spiral; borrows the heart and the star), Body 👂 (`body`: ear, nose, mouth, tooth, eyes,
+lungs) and Places 🏙️ (`places`: hut, bridge, hospital, shop, train station; borrows the house, the school
+and the castle). Places has only two level-1 pages (buildings have many windows), so its 8 free pages are the
+eight easiest. Sports equipment stayed in Things with the older balls: a Sports card would have had 7 pages
+of its own. Fluent UI Emoji has no more subjects that pass these rules: the rest are people, hand gestures,
+flags, money, weapons or abstract symbols, so 636 words needs a second art source.
 
 For hand-drawn art, run the check before adding a page:
 

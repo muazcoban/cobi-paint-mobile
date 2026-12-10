@@ -7,7 +7,7 @@
   "licenseFile": "assets/licenses/fluentui-emoji.txt",
   "style": "Flat"
  },
- "notes": "Subjects chosen for 2-5 year olds: everyday animals, plants, food, vehicles, weather, toys, school things, space, music, clothes and things in a house. No people, faces, flags, brands, weapons, alcohol, religious symbols or frightening subjects. Pages marked free:true are the fixed free subset (8 per category, spread over the levels; mostly level 1 in space, music, clothes, celebrations and house); once free, a page stays free. A page id is <category>_<code> and saved artworks keep it, so a page that has shipped never changes category. A page with \"skip\" is not built; the value says why. A page may list extra categories in \"also\": it keeps its id and its own category and is shown in those categories too (the celebrations category gathers the winter and new year pages this way; its free subset counts only its own pages). The name (nameEn, nameTr) is the everyday word a parent says to a 3-year-old, not the emoji set's description; a new page's word is not one the catalog already has, and its picture is not a near-duplicate of a page already in the app (reviewed one by one on 11 Dec 2026).",
+ "notes": "Subjects chosen for 3-8 year olds (the youngest first): everyday animals, plants, food, vehicles, weather, toys, school things, space, music, clothes, things in a house, numbers and shapes, body parts and places. No people, human faces, flags, brands, weapons, alcohol, religious symbols or frightening subjects; on 11 Dec 2026 the owner allowed body parts, numbers, shapes, tools, sports equipment, buildings and a few non-human faces (robot, alien, ghost, pumpkin, sun and moon faces). Pages marked free:true are the fixed free subset (8 per category, spread over the levels; mostly level 1 in space, music, clothes, celebrations, house, numbers and body; places has only two level-1 pages); once free, a page stays free. A page id is <category>_<code> and saved artworks keep it, so a page that has shipped never changes category. A page with \"skip\" is not built; the value says why. A page may list extra categories in \"also\": it keeps its id and its own category and is shown in those categories too (the celebrations category gathers the winter and new year pages this way; numbers borrows the heart and the star, places the house, the school and the castle; a category's free subset counts only its own pages). The name (nameEn, nameTr) is the everyday word a parent says to a child, not the emoji set's description; a new page brings a word the catalog does not have yet, except a few pages whose picture is clearly different (the sun and the moon with a face, the desk bell, the Japanese castle), and its picture is not a near-duplicate of a page already in the app (reviewed one by one on 11 Dec 2026, two batches).",
  "pages": [
   {
    "code": "1f401",
@@ -1479,7 +1479,7 @@
    "code": "1f9c3",
    "name": "beverage box",
    "nameTr": "meyve suyu",
-   "nameEn": "juice box",
+   "nameEn": "juice",
    "category": "food",
    "subgroup": "drink"
   },
@@ -1609,7 +1609,8 @@
    "nameTr": "döner",
    "nameEn": "kebab",
    "category": "food",
-   "subgroup": "food-prepared"
+   "subgroup": "food-prepared",
+   "skip": "kebab: the stuffed flatbread outline does not read as food, and a kebab is not a döner (review of 11 Dec 2026)"
   },
   {
    "code": "1f34b_200d_1f7e9",
@@ -1617,7 +1618,8 @@
    "nameTr": "misket limonu",
    "nameEn": "lime",
    "category": "food",
-   "subgroup": "food-fruit"
+   "subgroup": "food-fruit",
+   "skip": "lime: indistinguishable from the lemon page once uncoloured (review of 11 Dec 2026)"
   },
   {
    "code": "1f371",
@@ -1670,7 +1672,7 @@
   {
    "code": "1f32e",
    "name": "taco",
-   "nameTr": "tako",
+   "nameTr": "taco",
    "nameEn": "taco",
    "category": "food",
    "subgroup": "food-prepared"
@@ -2251,7 +2253,10 @@
    "nameTr": "yıldız",
    "nameEn": "star",
    "category": "nature",
-   "subgroup": "sky & weather"
+   "subgroup": "sky & weather",
+   "also": [
+    "numbers"
+   ]
   },
   {
    "code": "1f302",
@@ -2468,7 +2473,11 @@
    "nameEn": "house",
    "category": "things",
    "subgroup": "place-building",
-   "free": true
+   "free": true,
+   "also": [
+    "house",
+    "places"
+   ]
   },
   {
    "code": "1f3eb",
@@ -2476,7 +2485,10 @@
    "nameTr": "okul",
    "nameEn": "school",
    "category": "things",
-   "subgroup": "place-building"
+   "subgroup": "place-building",
+   "also": [
+    "places"
+   ]
   },
   {
    "code": "1f3f0",
@@ -2484,7 +2496,10 @@
    "nameTr": "şato",
    "nameEn": "castle",
    "category": "things",
-   "subgroup": "place-building"
+   "subgroup": "place-building",
+   "also": [
+    "places"
+   ]
   },
   {
    "code": "1f453",
@@ -3412,7 +3427,7 @@
    "code": "1f6cd",
    "name": "shopping bags",
    "nameTr": "alışveriş çantası",
-   "nameEn": "shopping bag",
+   "nameEn": "shopping bags",
    "category": "clothes",
    "subgroup": "clothing"
   },
@@ -3536,7 +3551,10 @@
    "nameEn": "heart",
    "category": "celebrations",
    "subgroup": "event",
-   "free": true
+   "free": true,
+   "also": [
+    "numbers"
+   ]
   },
   {
    "code": "1f963",
@@ -3628,8 +3646,7 @@
    "nameTr": "kapı",
    "nameEn": "door",
    "category": "house",
-   "subgroup": "household",
-   "free": true
+   "subgroup": "household"
   },
   {
    "code": "1f511",
@@ -3637,8 +3654,7 @@
    "nameTr": "anahtar",
    "nameEn": "key",
    "category": "house",
-   "subgroup": "lock",
-   "free": true
+   "subgroup": "lock"
   },
   {
    "code": "1f9fc",
@@ -3663,7 +3679,8 @@
    "nameTr": "televizyon",
    "nameEn": "television",
    "category": "house",
-   "subgroup": "light & video"
+   "subgroup": "light & video",
+   "free": true
   },
   {
    "code": "1faa5",
@@ -3671,8 +3688,7 @@
    "nameTr": "diş fırçası",
    "nameEn": "toothbrush",
    "category": "house",
-   "subgroup": "household",
-   "free": true
+   "subgroup": "household"
   },
   {
    "code": "1fa9f",
@@ -3713,7 +3729,8 @@
    "nameTr": "kutu",
    "nameEn": "box",
    "category": "house",
-   "subgroup": "mail"
+   "subgroup": "mail",
+   "free": true
   },
   {
    "code": "1f9f9",
@@ -3809,7 +3826,8 @@
    "nameTr": "tabak",
    "nameEn": "plate",
    "category": "house",
-   "subgroup": "dishware"
+   "subgroup": "dishware",
+   "free": true
   },
   {
    "code": "1f6bf",
@@ -3873,7 +3891,8 @@
    "nameTr": "yelpaze",
    "nameEn": "fan",
    "category": "house",
-   "subgroup": "clothing"
+   "subgroup": "clothing",
+   "skip": "fan: 25 dense regions, and the word fan also means the electric fan (review of 11 Dec 2026)"
   },
   {
    "code": "1f9ef",
@@ -3970,6 +3989,910 @@
    "nameEn": "yarn",
    "category": "house",
    "subgroup": "arts & crafts"
+  },
+  {
+   "code": "1f991",
+   "name": "squid",
+   "nameTr": "kalamar",
+   "nameEn": "squid",
+   "category": "animals",
+   "subgroup": "animal-marine"
+  },
+  {
+   "code": "1f9aa",
+   "name": "oyster",
+   "nameTr": "istiridye",
+   "nameEn": "oyster",
+   "category": "animals",
+   "subgroup": "animal-marine"
+  },
+  {
+   "code": "1f426_200d_1f525",
+   "name": "phoenix bird",
+   "nameTr": "anka kuşu",
+   "nameEn": "phoenix",
+   "category": "animals",
+   "subgroup": "animal-bird"
+  },
+  {
+   "code": "1fab2",
+   "name": "beetle",
+   "nameTr": "böcek",
+   "nameEn": "beetle",
+   "category": "animals",
+   "subgroup": "animal-bug"
+  },
+  {
+   "code": "1f40f",
+   "name": "ram",
+   "nameTr": "koç",
+   "nameEn": "ram",
+   "category": "animals",
+   "subgroup": "animal-mammal"
+  },
+  {
+   "code": "1f403",
+   "name": "water buffalo",
+   "nameTr": "manda",
+   "nameEn": "buffalo",
+   "category": "animals",
+   "subgroup": "animal-mammal"
+  },
+  {
+   "code": "1f6e5",
+   "name": "motor boat",
+   "nameTr": "yat",
+   "nameEn": "yacht",
+   "category": "vehicles",
+   "subgroup": "transport-water"
+  },
+  {
+   "code": "1f687",
+   "name": "metro",
+   "nameTr": "metro",
+   "nameEn": "subway",
+   "category": "vehicles",
+   "subgroup": "transport-ground"
+  },
+  {
+   "code": "1f6a7",
+   "name": "construction",
+   "nameTr": "bariyer",
+   "nameEn": "barrier",
+   "category": "vehicles",
+   "subgroup": "transport-ground"
+  },
+  {
+   "code": "1f6d1",
+   "name": "stop sign",
+   "nameTr": "dur işareti",
+   "nameEn": "stop sign",
+   "category": "vehicles",
+   "subgroup": "transport-ground"
+  },
+  {
+   "code": "1f6e4",
+   "name": "railway track",
+   "nameTr": "tren rayı",
+   "nameEn": "train track",
+   "category": "vehicles",
+   "subgroup": "transport-ground"
+  },
+  {
+   "code": "26c8",
+   "name": "cloud with lightning and rain",
+   "nameTr": "fırtına",
+   "nameEn": "storm",
+   "category": "nature",
+   "subgroup": "sky & weather"
+  },
+  {
+   "code": "1f32b",
+   "name": "fog",
+   "nameTr": "sis",
+   "nameEn": "fog",
+   "category": "nature",
+   "subgroup": "sky & weather"
+  },
+  {
+   "code": "1f307",
+   "name": "sunset",
+   "nameTr": "gün batımı",
+   "nameEn": "sunset",
+   "category": "nature",
+   "subgroup": "place-other"
+  },
+  {
+   "code": "1f31e",
+   "name": "sun with face",
+   "nameTr": "güneş",
+   "nameEn": "sun",
+   "category": "nature",
+   "subgroup": "sky & weather"
+  },
+  {
+   "code": "1f969",
+   "name": "cut of meat",
+   "nameTr": "biftek",
+   "nameEn": "steak",
+   "category": "food",
+   "subgroup": "food-prepared"
+  },
+  {
+   "code": "1f96f",
+   "name": "bagel",
+   "nameTr": "simit",
+   "nameEn": "bagel",
+   "category": "food",
+   "subgroup": "food-prepared"
+  },
+  {
+   "code": "1f956",
+   "name": "baguette bread",
+   "nameTr": "baget ekmek",
+   "nameEn": "baguette",
+   "category": "food",
+   "subgroup": "food-prepared"
+  },
+  {
+   "code": "1f964",
+   "name": "cup with straw",
+   "nameTr": "bardak",
+   "nameEn": "cup",
+   "category": "food",
+   "subgroup": "drink"
+  },
+  {
+   "code": "1f383",
+   "name": "jack-o-lantern",
+   "nameTr": "bal kabağı",
+   "nameEn": "pumpkin",
+   "category": "food",
+   "subgroup": "event"
+  },
+  {
+   "code": "1f916",
+   "name": "robot",
+   "nameTr": "robot",
+   "nameEn": "robot",
+   "category": "things",
+   "subgroup": "face-costume"
+  },
+  {
+   "code": "1f47b",
+   "name": "ghost",
+   "nameTr": "hayalet",
+   "nameEn": "ghost",
+   "category": "things",
+   "subgroup": "face-costume"
+  },
+  {
+   "code": "265f",
+   "name": "chess pawn",
+   "nameTr": "satranç taşı",
+   "nameEn": "chess piece",
+   "category": "things",
+   "subgroup": "game"
+  },
+  {
+   "code": "26d3",
+   "name": "chains",
+   "nameTr": "zincir",
+   "nameEn": "chain",
+   "category": "things",
+   "subgroup": "tool"
+  },
+  {
+   "code": "2699",
+   "name": "gear",
+   "nameTr": "dişli",
+   "nameEn": "gear",
+   "category": "things",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1faa2",
+   "name": "knot",
+   "nameTr": "ip",
+   "nameEn": "rope",
+   "category": "things",
+   "subgroup": "arts & crafts"
+  },
+  {
+   "code": "1f6e2",
+   "name": "oil drum",
+   "nameTr": "varil",
+   "nameEn": "barrel",
+   "category": "things",
+   "subgroup": "transport-ground"
+  },
+  {
+   "code": "1f3f7",
+   "name": "label",
+   "nameTr": "etiket",
+   "nameEn": "tag",
+   "category": "things",
+   "subgroup": "book-paper"
+  },
+  {
+   "code": "1f39f",
+   "name": "admission tickets",
+   "nameTr": "bilet",
+   "nameEn": "ticket",
+   "category": "things",
+   "subgroup": "event"
+  },
+  {
+   "code": "1f5d3",
+   "name": "spiral calendar",
+   "nameTr": "takvim",
+   "nameEn": "calendar",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "1f4c1",
+   "name": "file folder",
+   "nameTr": "dosya",
+   "nameEn": "folder",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "1f4ce",
+   "name": "paperclip",
+   "nameTr": "ataş",
+   "nameEn": "paper clip",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "1f4cc",
+   "name": "pushpin",
+   "nameTr": "raptiye",
+   "nameEn": "pushpin",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "1f4dc",
+   "name": "scroll",
+   "nameTr": "parşömen",
+   "nameEn": "scroll",
+   "category": "things",
+   "subgroup": "book-paper"
+  },
+  {
+   "code": "1f4d0",
+   "name": "triangular ruler",
+   "nameTr": "gönye",
+   "nameEn": "set square",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "1f9ea",
+   "name": "test tube",
+   "nameTr": "deney tüpü",
+   "nameEn": "test tube",
+   "category": "things",
+   "subgroup": "science"
+  },
+  {
+   "code": "1f4bc",
+   "name": "briefcase",
+   "nameTr": "evrak çantası",
+   "nameEn": "briefcase",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "23f1",
+   "name": "stopwatch",
+   "nameTr": "kronometre",
+   "nameEn": "stopwatch",
+   "category": "things",
+   "subgroup": "time"
+  },
+  {
+   "code": "1f3a3",
+   "name": "fishing pole",
+   "nameTr": "olta",
+   "nameEn": "fishing rod",
+   "category": "things",
+   "subgroup": "sport"
+  },
+  {
+   "code": "26f3",
+   "name": "flag in hole",
+   "nameTr": "golf",
+   "nameEn": "golf",
+   "category": "things",
+   "subgroup": "sport"
+  },
+  {
+   "code": "1f3d2",
+   "name": "ice hockey",
+   "nameTr": "hokey",
+   "nameEn": "hockey",
+   "category": "things",
+   "subgroup": "sport"
+  },
+  {
+   "code": "1f3f8",
+   "name": "badminton",
+   "nameTr": "badminton",
+   "nameEn": "badminton",
+   "category": "things",
+   "subgroup": "sport"
+  },
+  {
+   "code": "1f3b1",
+   "name": "pool 8 ball",
+   "nameTr": "bilardo topu",
+   "nameEn": "pool ball",
+   "category": "things",
+   "subgroup": "game"
+  },
+  {
+   "code": "1f5d2",
+   "name": "spiral notepad",
+   "nameTr": "bloknot",
+   "nameEn": "notepad",
+   "category": "things",
+   "subgroup": "office"
+  },
+  {
+   "code": "1f47d",
+   "name": "alien",
+   "nameTr": "uzaylı",
+   "nameEn": "alien",
+   "category": "space",
+   "subgroup": "face-costume"
+  },
+  {
+   "code": "1f31d",
+   "name": "full moon face",
+   "nameTr": "dolunay",
+   "nameEn": "full moon",
+   "category": "space",
+   "subgroup": "sky & weather"
+  },
+  {
+   "code": "1f31b",
+   "name": "first quarter moon face",
+   "nameTr": "ay",
+   "nameEn": "moon",
+   "category": "space",
+   "subgroup": "sky & weather"
+  },
+  {
+   "code": "1f3bc",
+   "name": "musical score",
+   "nameTr": "nota kâğıdı",
+   "nameEn": "sheet music",
+   "category": "music",
+   "subgroup": "music"
+  },
+  {
+   "code": "1f50a",
+   "name": "speaker high volume",
+   "nameTr": "hoparlör",
+   "nameEn": "speaker",
+   "category": "music",
+   "subgroup": "sound"
+  },
+  {
+   "code": "1f393",
+   "name": "graduation cap",
+   "nameTr": "mezuniyet kepi",
+   "nameEn": "graduation cap",
+   "category": "clothes",
+   "subgroup": "clothing"
+  },
+  {
+   "code": "1f93f",
+   "name": "diving mask",
+   "nameTr": "şnorkel",
+   "nameEn": "snorkel",
+   "category": "clothes",
+   "subgroup": "sport"
+  },
+  {
+   "code": "1f528",
+   "name": "hammer",
+   "nameTr": "çekiç",
+   "nameEn": "hammer",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1f9f0",
+   "name": "toolbox",
+   "nameTr": "alet çantası",
+   "nameEn": "toolbox",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1fa9a",
+   "name": "carpentry saw",
+   "nameTr": "testere",
+   "nameEn": "saw",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1fa9b",
+   "name": "screwdriver",
+   "nameTr": "tornavida",
+   "nameEn": "screwdriver",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1f527",
+   "name": "wrench",
+   "nameTr": "İngiliz anahtarı",
+   "nameEn": "wrench",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1f529",
+   "name": "nut and bolt",
+   "nameTr": "cıvata ve somun",
+   "nameEn": "nut and bolt",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1faa1",
+   "name": "sewing needle",
+   "nameTr": "iğne",
+   "nameEn": "needle",
+   "category": "house",
+   "subgroup": "arts & crafts"
+  },
+  {
+   "code": "1f9f7",
+   "name": "safety pin",
+   "nameTr": "çengelli iğne",
+   "nameEn": "safety pin",
+   "category": "house",
+   "subgroup": "household"
+  },
+  {
+   "code": "1faae",
+   "name": "hair pick",
+   "nameTr": "tarak",
+   "nameEn": "comb",
+   "category": "house",
+   "subgroup": "clothing"
+  },
+  {
+   "code": "2328",
+   "name": "keyboard",
+   "nameTr": "klavye",
+   "nameEn": "keyboard",
+   "category": "house",
+   "subgroup": "computer"
+  },
+  {
+   "code": "2709",
+   "name": "envelope",
+   "nameTr": "zarf",
+   "nameEn": "envelope",
+   "category": "house",
+   "subgroup": "mail"
+  },
+  {
+   "code": "1f374",
+   "name": "fork and knife",
+   "nameTr": "çatal bıçak",
+   "nameEn": "fork and knife",
+   "category": "house",
+   "subgroup": "dishware"
+  },
+  {
+   "code": "1f962",
+   "name": "chopsticks",
+   "nameTr": "yemek çubukları",
+   "nameEn": "chopsticks",
+   "category": "house",
+   "subgroup": "dishware"
+  },
+  {
+   "code": "1fa9d",
+   "name": "hook",
+   "nameTr": "kanca",
+   "nameEn": "hook",
+   "category": "house",
+   "subgroup": "tool"
+  },
+  {
+   "code": "1f6ce",
+   "name": "bellhop bell",
+   "nameTr": "zil",
+   "nameEn": "bell",
+   "category": "house",
+   "subgroup": "hotel"
+  },
+  {
+   "code": "0031_20e3",
+   "name": "keycap 1",
+   "nameTr": "bir",
+   "nameEn": "one",
+   "category": "numbers",
+   "subgroup": "keycap",
+   "free": true
+  },
+  {
+   "code": "0032_20e3",
+   "name": "keycap 2",
+   "nameTr": "iki",
+   "nameEn": "two",
+   "category": "numbers",
+   "subgroup": "keycap",
+   "free": true
+  },
+  {
+   "code": "0033_20e3",
+   "name": "keycap 3",
+   "nameTr": "üç",
+   "nameEn": "three",
+   "category": "numbers",
+   "subgroup": "keycap",
+   "free": true
+  },
+  {
+   "code": "0034_20e3",
+   "name": "keycap 4",
+   "nameTr": "dört",
+   "nameEn": "four",
+   "category": "numbers",
+   "subgroup": "keycap",
+   "free": true
+  },
+  {
+   "code": "0035_20e3",
+   "name": "keycap 5",
+   "nameTr": "beş",
+   "nameEn": "five",
+   "category": "numbers",
+   "subgroup": "keycap",
+   "free": true
+  },
+  {
+   "code": "0036_20e3",
+   "name": "keycap 6",
+   "nameTr": "altı",
+   "nameEn": "six",
+   "category": "numbers",
+   "subgroup": "keycap"
+  },
+  {
+   "code": "0037_20e3",
+   "name": "keycap 7",
+   "nameTr": "yedi",
+   "nameEn": "seven",
+   "category": "numbers",
+   "subgroup": "keycap"
+  },
+  {
+   "code": "0038_20e3",
+   "name": "keycap 8",
+   "nameTr": "sekiz",
+   "nameEn": "eight",
+   "category": "numbers",
+   "subgroup": "keycap"
+  },
+  {
+   "code": "0039_20e3",
+   "name": "keycap 9",
+   "nameTr": "dokuz",
+   "nameEn": "nine",
+   "category": "numbers",
+   "subgroup": "keycap"
+  },
+  {
+   "code": "1f51f",
+   "name": "keycap 10",
+   "nameTr": "on",
+   "nameEn": "ten",
+   "category": "numbers",
+   "subgroup": "keycap"
+  },
+  {
+   "code": "0030_20e3",
+   "name": "keycap 0",
+   "nameTr": "sıfır",
+   "nameEn": "zero",
+   "category": "numbers",
+   "subgroup": "keycap"
+  },
+  {
+   "code": "1f534",
+   "name": "red circle",
+   "nameTr": "daire",
+   "nameEn": "circle",
+   "category": "numbers",
+   "subgroup": "geometric",
+   "free": true
+  },
+  {
+   "code": "1f7e5",
+   "name": "red square",
+   "nameTr": "kare",
+   "nameEn": "square",
+   "category": "numbers",
+   "subgroup": "geometric",
+   "free": true
+  },
+  {
+   "code": "1f53a",
+   "name": "red triangle",
+   "nameTr": "üçgen",
+   "nameEn": "triangle",
+   "category": "numbers",
+   "subgroup": "geometric",
+   "free": true
+  },
+  {
+   "code": "1f536",
+   "name": "large orange diamond",
+   "nameTr": "baklava dilimi",
+   "nameEn": "rhombus",
+   "category": "numbers",
+   "subgroup": "geometric"
+  },
+  {
+   "code": "27a1",
+   "name": "right arrow",
+   "nameTr": "ok",
+   "nameEn": "arrow",
+   "category": "numbers",
+   "subgroup": "arrow"
+  },
+  {
+   "code": "1f300",
+   "name": "cyclone",
+   "nameTr": "sarmal",
+   "nameEn": "spiral",
+   "category": "numbers",
+   "subgroup": "sky & weather"
+  },
+  {
+   "code": "1f442",
+   "name": "ear",
+   "nameTr": "kulak",
+   "nameEn": "ear",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f443",
+   "name": "nose",
+   "nameTr": "burun",
+   "nameEn": "nose",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f444",
+   "name": "mouth",
+   "nameTr": "ağız",
+   "nameEn": "mouth",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f9b7",
+   "name": "tooth",
+   "nameTr": "diş",
+   "nameEn": "tooth",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f445",
+   "name": "tongue",
+   "nameTr": "dil",
+   "nameEn": "tongue",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f440",
+   "name": "eyes",
+   "nameTr": "gözler",
+   "nameEn": "eyes",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f9b6",
+   "name": "foot",
+   "nameTr": "ayak",
+   "nameEn": "foot",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f9b5",
+   "name": "leg",
+   "nameTr": "bacak",
+   "nameEn": "leg",
+   "category": "body",
+   "subgroup": "body-parts",
+   "free": true
+  },
+  {
+   "code": "1f9e0",
+   "name": "brain",
+   "nameTr": "beyin",
+   "nameEn": "brain",
+   "category": "body",
+   "subgroup": "body-parts"
+  },
+  {
+   "code": "1f463",
+   "name": "footprints",
+   "nameTr": "ayak izleri",
+   "nameEn": "footprints",
+   "category": "body",
+   "subgroup": "person-symbol"
+  },
+  {
+   "code": "1fac1",
+   "name": "lungs",
+   "nameTr": "akciğerler",
+   "nameEn": "lungs",
+   "category": "body",
+   "subgroup": "body-parts"
+  },
+  {
+   "code": "1f6d6",
+   "name": "hut",
+   "nameTr": "kulübe",
+   "nameEn": "hut",
+   "category": "places",
+   "subgroup": "place-building",
+   "free": true
+  },
+  {
+   "code": "26f2",
+   "name": "fountain",
+   "nameTr": "fıskiye",
+   "nameEn": "fountain",
+   "category": "places",
+   "subgroup": "place-other",
+   "free": true
+  },
+  {
+   "code": "1f5fc",
+   "name": "tokyo tower",
+   "nameTr": "kule",
+   "nameEn": "tower",
+   "category": "places",
+   "subgroup": "place-building",
+   "free": true
+  },
+  {
+   "code": "1f3e5",
+   "name": "hospital",
+   "nameTr": "hastane",
+   "nameEn": "hospital",
+   "category": "places",
+   "subgroup": "place-building",
+   "free": true
+  },
+  {
+   "code": "1f3ef",
+   "name": "japanese castle",
+   "nameTr": "şato",
+   "nameEn": "castle",
+   "category": "places",
+   "subgroup": "place-building",
+   "free": true
+  },
+  {
+   "code": "1f3ea",
+   "name": "convenience store",
+   "nameTr": "market",
+   "nameEn": "shop",
+   "category": "places",
+   "subgroup": "place-building",
+   "free": true
+  },
+  {
+   "code": "1f689",
+   "name": "station",
+   "nameTr": "tren istasyonu",
+   "nameEn": "train station",
+   "category": "places",
+   "subgroup": "transport-ground",
+   "free": true
+  },
+  {
+   "code": "1f3e2",
+   "name": "office building",
+   "nameTr": "bina",
+   "nameEn": "building",
+   "category": "places",
+   "subgroup": "place-building",
+   "free": true
+  },
+  {
+   "code": "1f3db",
+   "name": "classical building",
+   "nameTr": "müze",
+   "nameEn": "museum",
+   "category": "places",
+   "subgroup": "place-building"
+  },
+  {
+   "code": "1f3e4",
+   "name": "post office",
+   "nameTr": "postane",
+   "nameEn": "post office",
+   "category": "places",
+   "subgroup": "place-building"
+  },
+  {
+   "code": "1f3e8",
+   "name": "hotel",
+   "nameTr": "otel",
+   "nameEn": "hotel",
+   "category": "places",
+   "subgroup": "place-building"
+  },
+  {
+   "code": "1f3ed",
+   "name": "factory",
+   "nameTr": "fabrika",
+   "nameEn": "factory",
+   "category": "places",
+   "subgroup": "place-building"
+  },
+  {
+   "code": "1f3d7",
+   "name": "building construction",
+   "nameTr": "vinç",
+   "nameEn": "crane",
+   "category": "places",
+   "subgroup": "place-building"
+  },
+  {
+   "code": "1f309",
+   "name": "bridge at night",
+   "nameTr": "köprü",
+   "nameEn": "bridge",
+   "category": "places",
+   "subgroup": "place-other"
+  },
+  {
+   "code": "1f3d9",
+   "name": "cityscape",
+   "nameTr": "şehir",
+   "nameEn": "city",
+   "category": "places",
+   "subgroup": "place-other"
+  },
+  {
+   "code": "1f3df",
+   "name": "stadium",
+   "nameTr": "stadyum",
+   "nameEn": "stadium",
+   "category": "places",
+   "subgroup": "place-building"
   }
  ]
 }

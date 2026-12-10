@@ -51,7 +51,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get celebrations => 'Celebrations';
 
   @override
-  String get house => 'House';
+  String get house => 'At Home';
+
+  @override
+  String get numbers => 'Numbers & Shapes';
+
+  @override
+  String get body => 'Body';
+
+  @override
+  String get places => 'Places';
 
   @override
   String get pageLevel => 'Page difficulty';

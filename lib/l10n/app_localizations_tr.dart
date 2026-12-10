@@ -54,6 +54,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get house => 'Ev';
 
   @override
+  String get numbers => 'Sayılar ve şekiller';
+
+  @override
+  String get body => 'Vücut';
+
+  @override
+  String get places => 'Yerler';
+
+  @override
   String get pageLevel => 'Sayfa zorluğu';
 
   @override

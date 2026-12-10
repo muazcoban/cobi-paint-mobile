@@ -77,6 +77,9 @@ flutter:
     - assets/pages/clothes/
     - assets/pages/celebrations/
     - assets/pages/house/
+    - assets/pages/numbers/
+    - assets/pages/body/
+    - assets/pages/places/
     - assets/pages/free/
     - assets/scenes/garden/
     - assets/licenses/

@@ -17,9 +17,21 @@
   "@celebrations": {
     "description": "Home screen card: winter, new year and other celebration pages"
   },
-  "house": "House",
+  "house": "At Home",
   "@house": {
-    "description": "Home screen card: things in a house (bed, door, spoon, toothbrush). Not the Home button, which is the key home"
+    "description": "Home screen card: things at home (bed, door, spoon, toothbrush, a hammer). The card's English name is At Home; not the Home button, which is the key home"
+  },
+  "numbers": "Numbers & Shapes",
+  "@numbers": {
+    "description": "Home screen card: the numbers zero to ten and shapes (circle, square, triangle)"
+  },
+  "body": "Body",
+  "@body": {
+    "description": "Home screen card: parts of the body (ear, nose, mouth, tooth, foot)"
+  },
+  "places": "Places",
+  "@places": {
+    "description": "Home screen card: buildings and places in a town (hut, bridge, hospital, shop)"
   },
   "pageLevel": "Page difficulty",
   "pageLevelDesc": "Harder pages move to the front as your child colours. Levels never lock a page.",

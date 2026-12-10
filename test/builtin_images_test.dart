@@ -69,11 +69,14 @@ void main() {
   });
 
   group('categories', () {
-    test('eleven coloring categories, the older ten keep their places on the home screen', () {
+    test('fourteen coloring categories, the older ones keep their places on the home screen', () {
       // A child finds a card by where it is, so new categories only ever go last.
       expect(
         coloringCategories.map((c) => c.id),
-        ['animals', 'plants', 'vehicles', 'nature', 'food', 'things', 'space', 'music', 'clothes', 'celebrations', 'house'],
+        [
+          'animals', 'plants', 'vehicles', 'nature', 'food', 'things', 'space', 'music', 'clothes', 'celebrations', 'house',
+          'numbers', 'body', 'places',
+        ],
       );
     });
 
@@ -86,6 +89,14 @@ void main() {
         }
         expect(page.id, startsWith('${page.category}_'), reason: 'the id names the home category');
       }
+    });
+
+    test('At Home shows the house page; Numbers & Shapes and Places borrow older pages', () {
+      final byId = {for (final page in builtInImages) page.id: page};
+      expect(byId['things_1f3e0']!.alsoIn, containsAll(['house', 'places']));
+      expect(byId['things_1f3eb']!.alsoIn, contains('places'));
+      expect(byId['celebrations_2764']!.alsoIn, contains('numbers'));
+      expect(byId['nature_2b50']!.alsoIn, contains('numbers'));
     });
 
     test('celebrations gathers the winter and new year pages of the older categories', () {
@@ -115,9 +126,14 @@ void main() {
     });
 
     test('the new categories start with easy pages: most free pages are level 1', () {
-      for (final id in ['space', 'music', 'clothes', 'celebrations', 'house']) {
+      // Body has 11 pages of its own. Places is the exception: only two of
+      // its pages are level 1 (buildings have many windows), so its free
+      // set is the eight easiest place pages instead.
+      for (final (id, size) in [
+        ('space', 12), ('music', 12), ('clothes', 12), ('celebrations', 12), ('house', 12), ('numbers', 12), ('body', 8),
+      ]) {
         final pages = builtInImages.where((page) => page.category == id).toList();
-        expect(pages.length, greaterThanOrEqualTo(12), reason: id);
+        expect(pages.length, greaterThanOrEqualTo(size), reason: id);
         final freeLevel1 = pages.where((page) => page.free && page.level == 1);
         expect(freeLevel1.length, greaterThan(4), reason: id);
       }

@@ -52,7 +52,19 @@
   },
   "house": "Ev",
   "@house": {
-    "description": "Home screen card: things in a house (bed, door, spoon, toothbrush). Not the Home button, which is the key home"
+    "description": "Home screen card: things at home (bed, door, spoon, toothbrush, a hammer). The card's English name is At Home; not the Home button, which is the key home"
+  },
+  "numbers": "Sayılar ve şekiller",
+  "@numbers": {
+    "description": "Home screen card: the numbers zero to ten and shapes (circle, square, triangle)"
+  },
+  "body": "Vücut",
+  "@body": {
+    "description": "Home screen card: parts of the body (ear, nose, mouth, tooth, foot)"
+  },
+  "places": "Yerler",
+  "@places": {
+    "description": "Home screen card: buildings and places in a town (hut, bridge, hospital, shop)"
   },
   "@clothes": {
     "description": "Clothes category: things a child wears, hats, shoes and bags included"

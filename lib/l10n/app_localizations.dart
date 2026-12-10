@@ -182,11 +182,29 @@ abstract class AppLocalizations {
   /// **'Kutlamalar'**
   String get celebrations;
 
-  /// Home screen card: things in a house (bed, door, spoon, toothbrush). Not the Home button, which is the key home
+  /// Home screen card: things at home (bed, door, spoon, toothbrush, a hammer). The card's English name is At Home; not the Home button, which is the key home
   ///
   /// In tr, this message translates to:
   /// **'Ev'**
   String get house;
+
+  /// Home screen card: the numbers zero to ten and shapes (circle, square, triangle)
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayılar ve şekiller'**
+  String get numbers;
+
+  /// Home screen card: parts of the body (ear, nose, mouth, tooth, foot)
+  ///
+  /// In tr, this message translates to:
+  /// **'Vücut'**
+  String get body;
+
+  /// Home screen card: buildings and places in a town (hut, bridge, hospital, shop)
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerler'**
+  String get places;
 
   /// No description provided for @pageLevel.
   ///

@@ -53,7 +53,7 @@ class WordCard extends StatefulWidget {
 
   /// The names catalog.json keeps capitalised; a test holds both sets to it.
   static const _keepEn = {'T-Rex', 'Christmas tree', 'Ferris wheel', 'Earth', 'Milky Way', 'T-shirt'};
-  static const _keepTr = {'T-Rex', 'Hindistan cevizi', 'Dünya', 'Samanyolu'};
+  static const _keepTr = {'T-Rex', 'Hindistan cevizi', 'Dünya', 'Samanyolu', 'İngiliz anahtarı'};
 
   /// Dart's toLowerCase ignores the device's locale, so an English I stays
   /// i; the Turkish line maps its own two capitals (İnek -> inek, I -> ı).
