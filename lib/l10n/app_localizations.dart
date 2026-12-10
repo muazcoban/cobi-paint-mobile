@@ -799,6 +799,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İngilizcesi: {word}'**
   String wordInEnglish(String word);
+
+  /// Screen reader label of the ear button in My Words: says one of the words, the child looks for its picture
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir kelime dinle'**
+  String get hearAWord;
+
+  /// Parents area: title of the list of English words the child has seen, to say together
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte tekrar'**
+  String get sayTogether;
+
+  /// Parents area: subtitle of the Say Together row
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğunuzun gördüğü İngilizce kelimeler'**
+  String get sayTogetherDesc;
+
+  /// Say Together: the paragraph above the list, a suggestion for the parent
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğunuz bu resimleri bitirdi ve adlarının İngilizcesini gördü. Bir kelime seçin, birlikte söyleyin, sonra resmi gösterip sorun: “Bu ne?”'**
+  String get sayTogetherIntro;
+
+  /// Say Together: heading over the words due to come back today (no number)
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün tekrar için'**
+  String get sayTogetherDue;
+
+  /// Say Together: heading over the other words
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha önce görülenler'**
+  String get sayTogetherOthers;
+
+  /// Say Together: shown instead of the play buttons when no word can be heard
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.'**
+  String get sayTogetherNoVoice;
+
+  /// Screen reader label of a play button that says one English word
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinle'**
+  String get listen;
 }
 
 class _AppLocalizationsDelegate

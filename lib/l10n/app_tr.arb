@@ -295,5 +295,21 @@
   "wordCard": "İngilizce kelime kartı",
   "wordCardDesc": "Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim'de durur.",
   "wordInEnglish": "İngilizcesi: {word}",
-  "@wordInEnglish": {"description": "Screen reader announcement when the word card appears", "placeholders": {"word": {"type": "String", "example": "Elephant"}}}
+  "@wordInEnglish": {"description": "Screen reader announcement when the word card appears", "placeholders": {"word": {"type": "String", "example": "elephant"}}},
+  "hearAWord": "Bir kelime dinle",
+  "@hearAWord": {"description": "Screen reader label of the ear button in My Words: says one of the words, the child looks for its picture"},
+  "sayTogether": "Birlikte tekrar",
+  "@sayTogether": {"description": "Parents area: title of the list of English words the child has seen, to say together"},
+  "sayTogetherDesc": "Çocuğunuzun gördüğü İngilizce kelimeler",
+  "@sayTogetherDesc": {"description": "Parents area: subtitle of the Say Together row"},
+  "sayTogetherIntro": "Çocuğunuz bu resimleri bitirdi ve adlarının İngilizcesini gördü. Bir kelime seçin, birlikte söyleyin, sonra resmi gösterip sorun: “Bu ne?”",
+  "@sayTogetherIntro": {"description": "Say Together: the paragraph above the list, a suggestion for the parent"},
+  "sayTogetherDue": "Bugün tekrar için",
+  "@sayTogetherDue": {"description": "Say Together: heading over the words due to come back today (no number)"},
+  "sayTogetherOthers": "Daha önce görülenler",
+  "@sayTogetherOthers": {"description": "Say Together: heading over the other words"},
+  "sayTogetherNoVoice": "Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.",
+  "@sayTogetherNoVoice": {"description": "Say Together: shown instead of the play buttons when no word can be heard"},
+  "listen": "Dinle",
+  "@listen": {"description": "Screen reader label of a play button that says one English word"}
 }

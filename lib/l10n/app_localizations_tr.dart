@@ -375,4 +375,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String wordInEnglish(String word) {
     return 'İngilizcesi: $word';
   }
+
+  @override
+  String get hearAWord => 'Bir kelime dinle';
+
+  @override
+  String get sayTogether => 'Birlikte tekrar';
+
+  @override
+  String get sayTogetherDesc => 'Çocuğunuzun gördüğü İngilizce kelimeler';
+
+  @override
+  String get sayTogetherIntro =>
+      'Çocuğunuz bu resimleri bitirdi ve adlarının İngilizcesini gördü. Bir kelime seçin, birlikte söyleyin, sonra resmi gösterip sorun: “Bu ne?”';
+
+  @override
+  String get sayTogetherDue => 'Bugün tekrar için';
+
+  @override
+  String get sayTogetherOthers => 'Daha önce görülenler';
+
+  @override
+  String get sayTogetherNoVoice =>
+      'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.';
+
+  @override
+  String get listen => 'Dinle';
 }

@@ -374,4 +374,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String wordInEnglish(String word) {
     return 'In English: $word';
   }
+
+  @override
+  String get hearAWord => 'Hear a word';
+
+  @override
+  String get sayTogether => 'Say them together';
+
+  @override
+  String get sayTogetherDesc => 'The English words your child has seen';
+
+  @override
+  String get sayTogetherIntro =>
+      'Your child finished these pictures and saw their English names. Pick a word, say it together, then point at the picture and ask: “What is it?”';
+
+  @override
+  String get sayTogetherDue => 'Good to repeat today';
+
+  @override
+  String get sayTogetherOthers => 'Seen before';
+
+  @override
+  String get sayTogetherNoVoice =>
+      'No English voice is installed on this device; read the words aloud yourself.';
+
+  @override
+  String get listen => 'Listen';
 }
