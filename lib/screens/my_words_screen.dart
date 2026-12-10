@@ -176,6 +176,7 @@ class _WordTile extends StatelessWidget {
         : storage.resolveArtworkFile(picture.thumbnailPath.isNotEmpty ? picture.thumbnailPath : picture.savedImagePath);
     final translation = WordCard.translationOf(page, languageCode);
     final word = page.nameEn;
+    final shown = WordCard.wordOf(page);
     final tap = onTap;
     final card = Container(
       decoration: BoxDecoration(
@@ -198,7 +199,7 @@ class _WordTile extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           OneLineLabel(
-            word,
+            shown,
             center: true,
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFF2D3142)),
           ),

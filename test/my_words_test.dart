@@ -79,7 +79,7 @@ void main() {
     test('the line under the word is the app\'s own name, never a copy of the word', () {
       const page = ColoringImage(id: 'a_1', name: 'Fil', nameEn: 'elephant', category: 'a', imagePath: 'assets/pages/a/1.png');
       const same = ColoringImage(id: 'a_2', name: 'koala', nameEn: 'koala', category: 'a', imagePath: 'assets/pages/a/2.png');
-      expect(WordCard.translationOf(page, 'tr'), 'Fil');
+      expect(WordCard.translationOf(page, 'tr'), 'fil', reason: 'lower case, like the word over it');
       expect(WordCard.translationOf(page, 'en'), isNull);
       expect(WordCard.translationOf(same, 'tr'), isNull);
     });

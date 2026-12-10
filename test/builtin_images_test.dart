@@ -5,6 +5,7 @@ import 'package:cobi_paint_mobile/data/builtin_images.dart';
 import 'package:cobi_paint_mobile/l10n/app_localizations.dart';
 import 'package:cobi_paint_mobile/models/category.dart';
 import 'package:cobi_paint_mobile/screens/home_screen.dart' show categoryName;
+import 'package:cobi_paint_mobile/widgets/word_card.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
@@ -156,6 +157,26 @@ void main() {
         expect(voice, contains('| category_${category.id} | ${category.name} | ${category.nameEn} |'), reason: category.id);
       }
     });
+  });
+
+  test('the word strip writes each word as the catalog does: lower case, proper nouns kept', () {
+    final catalog = jsonDecode(File('tool/pages/catalog.json').readAsStringSync()) as Map<String, dynamic>;
+    final byId = {for (final page in builtInImages) page.id: page};
+    for (final entry in (catalog['pages'] as List).cast<Map<String, dynamic>>()) {
+      final page = byId['${entry['category']}_${entry['code']}'];
+      if (page == null) continue;
+      final english = (entry['nameEn'] as String).replaceAll(' face', '');
+      final turkish = (entry['nameTr'] as String).replaceAll(' yüzü', '');
+      expect(WordCard.wordOf(page), english, reason: page.id);
+      expect(WordCard.translationOf(page, 'tr') ?? turkish, turkish, reason: page.id);
+    }
+    final byWord = {for (final page in builtInImages) page.nameEn: page};
+    expect(WordCard.wordOf(byWord['Ice cream']!), 'ice cream', reason: 'a lower-case i, wherever the device is');
+    expect(WordCard.wordOf(byWord['T-Rex']!), 'T-Rex');
+    expect(WordCard.wordOf(byWord['Earth']!), 'Earth');
+    expect(WordCard.translationOf(byWord['Cow']!, 'tr'), 'inek', reason: 'the Turkish dotted capital becomes a dotted i');
+    expect(WordCard.translationOf(byWord['Earth']!, 'tr'), 'Dünya');
+    expect(WordCard.translationOf(byWord['Cow']!, 'en'), isNull);
   });
 
   test('the catalog and the bundled pages agree', () {

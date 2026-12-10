@@ -135,8 +135,10 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   it overrides "no written word", "recorded human voice only" and "nothing counted at the finish"
   for this one feature): 1.1 s after the confetti of a finished bundled page, a white strip on the
   bottom edge of the picture (88 pt phone, 128 pt tablet, `lib/widgets/word_card.dart`) shows the
-  page's English word big (`nameEn`, title case as in the owner's "Elephant") and, in a Turkish app,
-  the Turkish name under it. The device's offline English voice says it once (`WordVoice`: a
+  page's English word big and, in a Turkish app, the Turkish name under it, both in lower case as
+  early reading books print them ("elephant" over "fil"; `WordCard.wordOf`, proper nouns such as
+  T-Rex and Earth keep their capital; second round of 10 Dec 2026, was title case from the owner's
+  "Elephant"). The device's offline English voice says it once (`WordVoice`: a
   bundled `word_<word>` clip first, then `SpeechService` on the `cobi.paint/speech` channel, iOS
   AVSpeechSynthesizer, Android TextToSpeech with installed offline voices only; no voice: the word
   only). The whole strip says it again; no close button, no timer; the first touch anywhere else

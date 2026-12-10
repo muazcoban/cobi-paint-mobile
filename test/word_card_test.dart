@@ -147,7 +147,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(WordCard), findsOneWidget);
-    expect(find.text(shown.nameEn), findsOneWidget);
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
     expect(find.text(shown.name), findsNothing, reason: 'an English app shows the word only');
     expect(find.byIcon(Icons.volume_up_rounded), findsNothing, reason: 'no voice on this device: the word only');
     expect(app.learnedWords.map((p) => p.id), [shown.id]);
@@ -174,15 +174,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text(shown.nameEn), findsOneWidget);
-    if (shown.name != shown.nameEn) expect(find.text(shown.name), findsOneWidget);
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
+    final translation = WordCard.translationOf(shown, 'tr');
+    if (translation != null) expect(find.text(translation), findsOneWidget);
     expect(spoken.map((c) => (c.arguments as Map)['text']), [shown.nameEn], reason: 'said once when it comes');
     expect((spoken.single.arguments as Map)['language'], 'en-US');
 
     expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
     await tester.tap(find.byIcon(Icons.volume_up_rounded));
     await tester.pump(const Duration(milliseconds: 200));
-    await tester.tap(find.text(shown.nameEn));
+    await tester.tap(find.text(WordCard.wordOf(shown)));
     await tester.pump(const Duration(milliseconds: 200));
     expect(spoken, hasLength(3), reason: 'the whole strip says it again: the speaker and the word');
     expect(find.byType(WordCard), findsOneWidget, reason: 'listening again keeps the card');
@@ -259,8 +260,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(MyWordsScreen), findsOneWidget);
-    expect(find.text(shown.nameEn), findsOneWidget);
-    await tester.tap(find.text(shown.nameEn));
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
+    await tester.tap(find.text(WordCard.wordOf(shown)));
     await tester.pumpAndSettle();
     expect(spoken.map((c) => (c.arguments as Map)['text']), [shown.nameEn]);
 
@@ -337,9 +338,9 @@ void main() {
     await finishPage(tester);
     await tester.pump(const Duration(milliseconds: 1500));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text(shown.nameEn), findsOneWidget);
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
     expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
-    await tester.tap(find.text(shown.nameEn));
+    await tester.tap(find.text(WordCard.wordOf(shown)));
     await tester.pump(const Duration(milliseconds: 200));
     expect(spoken, isEmpty);
   });
@@ -367,10 +368,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      tester.getSemantics(find.text(first.nameEn)),
+      tester.getSemantics(find.text(WordCard.wordOf(first))),
       containsSemantics(label: first.nameEn, isButton: false, hasTapAction: false),
     );
-    await tester.tap(find.text(first.nameEn));
+    await tester.tap(find.text(WordCard.wordOf(first)));
     await tester.pumpAndSettle();
     expect(asked, isNot(contains('speak')));
 
