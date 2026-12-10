@@ -107,7 +107,7 @@ summary { cursor: pointer; font-weight: 600; }
 <tr><td>Yazı</td><td>İngilizce 34 pt (iPad 56), Türkçe 20 pt (iPad 28), <code>#2D3142</code> beyaz üstünde; İngilizce uygulamada tek satır; iki dilde aynı yazılan adda (Koala) ikinci satır yok</td><td>Okunaklı; büyük metin boyunda şerit büyümez, yazı küçülür.</td></tr>
 <tr><td>Büyük harf</td><td>Baş harf büyük ("Elephant")</td><td>Sahibin örneği. Ajan B küçük harf önerdi (Türkçe okuyan "Ice"daki I'yı ı okuyabilir); sonraki tura not edildi.</td></tr>
 <tr><td>Ses yolu</td><td>Kendi platform kanalımız <code>cobi.paint/speech</code>: iOS <code>AVSpeechSynthesizer</code>, Android <code>TextToSpeech</code> yalnız kurulu ve ağ istemeyen seslerle; yeni paket yok</td><td>Ajan D karşılaştırması: <code>flutter_tts</code> Android'de ağ isteyen sesi elemiyor; çevrimdışı zorlamayı zaten yerel kodda yazmak gerekiyordu.</td></tr>
-<tr><td>Kayıt anahtarı</td><td><code>word_&lt;kelime&gt;</code> (ör. <code>word_ice_cream</code>), yalnız İngilizce</td><td>Aynı kelimeli sayfalar (iki balina) ve Manzara modu (<code>word_tree</code>) aynı kaydı paylaşır. 336 sayfada 323 ayrı kelime.</td></tr>
+<tr><td>Kayıt anahtarı</td><td><code>word_&lt;kelime&gt;</code> (ör. <code>word_ice_cream</code>), yalnız İngilizce</td><td>Aynı kelimeli sayfalar (iki balina) ve Manzara modu (<code>word_tree</code>) aynı kaydı paylaşır. 336 sayfada 322 ayrı kelime.</td></tr>
 <tr><td>Kelimelerim</td><td>Her İngilizce kelime için bir kart, çocuğun kendi resmiyle; dokununca söyler; en yeni başta</td><td>Ajan C: kendi resminin sesli duvarı. Sayaç, boş yuva, kilitli kelime yok.</td></tr>
 <tr><td>Mevcut kullanıcı</td><td>Güncellemeden sonra Kelimelerim daha önce bitirilmiş resimlerle başlar</td><td>Ajan D önerisi; <code>isCompleted</code> alanı yazılıyor ama okunmuyordu.</td></tr>
 <tr><td>Ebeveyn anahtarı</td><td>"İngilizce kelime kartı", varsayılan açık; kapalıyken şerit de Kelimelerim kartı da görünmez</td><td>Ebeveyn tercihi.</td></tr>
@@ -253,7 +253,7 @@ summary { cursor: pointer; font-weight: 600; }
 <p>Ajan B 336 sayfanın adını çizimlere bakarak tek tek denetledi ve 93 satırlık bir tablo çıkardı. Bu tabloyu kendim gözden geçirip kararı verdim. 88 öneriyi uyguladım, 5'ini bilerek uygulamadım (Tropical fish, Hibiscus, Tangerine, Ribbon, Flying disc: ya doğru ya da önerilen kelime eşyazımlı). Tablo dışında 3 sayfayı da düzelttim: "Sosisli sandviç" yerine "Sosisli", "Racing car" yerine "Race car", "Tennis" yerine "Tennis ball / Tenis topu". Toplam 91 sayfa.</p>
 <ul>
 <li>Kaynak: <code>tool/pages/catalog.json</code>. Dart dosyası üreticiyle yeniden yazıldı: <code>python3 tool/pages/build_pages.py --names-only</code> (yeni seçenek: sayfaları yeniden çizmeden yalnız adları yazar).</li>
-<li>Sonuç: 334 kelimelik sayfanın 287'si tek kelime, 47'si iki kelime; üç kelimeli yalnız "Sun and cloud" ve "Sun and rain". 321 ayrı İngilizce kelime; 14 kelime iki ya da üç sayfada ortak (whale, apple, umbrella gibi), Kelimelerim'de tek kart olur.</li>
+<li>Sonuç: 336 sayfanın 285'i tek kelime, 49'u iki kelime; üç kelimeli yalnız "Sun and cloud" ve "Sun and rain". 322 ayrı İngilizce kelime; 13 kelime iki ya da üç sayfada ortak (whale, apple, umbrella gibi), Kelimelerim'de tek kart olur.</li>
 <li>Mağaza metinlerindeki (<code>store_listing.md</code>) örnek adlara dokunmadım.</li>
 </ul>
 <div class="table-wrap"><table>
