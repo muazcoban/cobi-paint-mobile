@@ -400,5 +400,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.';
 
   @override
+  String get sayTogetherSoundOff =>
+      'Uygulamanın sesi kapalı; kelimeleri siz okuyun.';
+
+  @override
   String get listen => 'Dinle';
 }

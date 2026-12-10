@@ -399,5 +399,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No English voice is installed on this device; read the words aloud yourself.';
 
   @override
+  String get sayTogetherSoundOff =>
+      'The app\'s sound is off; read the words aloud yourself.';
+
+  @override
   String get listen => 'Listen';
 }

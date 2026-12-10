@@ -13,6 +13,7 @@ import '../services/voice_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/one_line_label.dart';
 import 'full_version_screen.dart';
+import 'parent_words_screen.dart';
 
 /// Everything for grown-ups, reached only through the parental gate:
 /// mode, language, theme, sound, keeping the child in the app, privacy.
@@ -81,6 +82,16 @@ class ParentsScreen extends StatelessWidget {
             value: settings.wordCard,
             onChanged: (enabled) => app.updateSettings(settings.copyWith(wordCard: enabled)),
           ),
+          // Under the switch it belongs to; with the card off, or before the
+          // first word, there is nothing to say together.
+          if (settings.wordCard && app.learnedWords.isNotEmpty)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.sayTogether),
+              subtitle: Text(l10n.sayTogetherDesc),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ParentWordsScreen())),
+            ),
           _Section(l10n.pageLevel),
           Text(l10n.pageLevelDesc),
           const SizedBox(height: 8),

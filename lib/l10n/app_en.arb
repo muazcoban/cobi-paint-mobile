@@ -139,5 +139,6 @@
   "sayTogetherDue": "Good to repeat today",
   "sayTogetherOthers": "Seen before",
   "sayTogetherNoVoice": "No English voice is installed on this device; read the words aloud yourself.",
+  "sayTogetherSoundOff": "The app's sound is off; read the words aloud yourself.",
   "listen": "Listen"
 }

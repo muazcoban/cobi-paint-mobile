@@ -842,6 +842,12 @@ abstract class AppLocalizations {
   /// **'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.'**
   String get sayTogetherNoVoice;
 
+  /// Say Together: shown instead of the play buttons when the app's sound (or spoken names) is switched off
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamanın sesi kapalı; kelimeleri siz okuyun.'**
+  String get sayTogetherSoundOff;
+
   /// Screen reader label of a play button that says one English word
   ///
   /// In tr, this message translates to:

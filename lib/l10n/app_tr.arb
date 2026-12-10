@@ -310,6 +310,8 @@
   "@sayTogetherOthers": {"description": "Say Together: heading over the other words"},
   "sayTogetherNoVoice": "Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.",
   "@sayTogetherNoVoice": {"description": "Say Together: shown instead of the play buttons when no word can be heard"},
+  "sayTogetherSoundOff": "Uygulamanın sesi kapalı; kelimeleri siz okuyun.",
+  "@sayTogetherSoundOff": {"description": "Say Together: shown instead of the play buttons when the app's sound (or spoken names) is switched off"},
   "listen": "Dinle",
   "@listen": {"description": "Screen reader label of a play button that says one English word"}
 }
