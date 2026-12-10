@@ -344,7 +344,7 @@
    "code": "1f54a",
    "name": "dove",
    "nameTr": "güvercin",
-   "nameEn": "dove",
+   "nameEn": "pigeon",
    "category": "animals",
    "subgroup": "animal-bird"
   },
@@ -772,8 +772,8 @@
   {
    "code": "1f33a",
    "name": "hibiscus",
-   "nameTr": "çingülü",
-   "nameEn": "hibiscus",
+   "nameTr": "çiçek",
+   "nameEn": "flower",
    "category": "plants",
    "subgroup": "plant-flower"
   },
@@ -976,8 +976,8 @@
   {
    "code": "1f34a",
    "name": "tangerine",
-   "nameTr": "mandalina",
-   "nameEn": "tangerine",
+   "nameTr": "portakal",
+   "nameEn": "orange",
    "category": "food",
    "subgroup": "food-fruit",
    "also": [
@@ -1337,8 +1337,8 @@
   {
    "code": "1f682",
    "name": "locomotive",
-   "nameTr": "lokomotif",
-   "nameEn": "locomotive",
+   "nameTr": "tren",
+   "nameEn": "train",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1436,8 +1436,8 @@
   {
    "code": "1f699",
    "name": "sport utility vehicle",
-   "nameTr": "cip",
-   "nameEn": "off-road car",
+   "nameTr": "araba",
+   "nameEn": "car",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1485,8 +1485,8 @@
   {
    "code": "1f6a4",
    "name": "speedboat",
-   "nameTr": "sürat teknesi",
-   "nameEn": "speedboat",
+   "nameTr": "tekne",
+   "nameEn": "boat",
    "category": "vehicles",
    "subgroup": "transport-water"
   },
@@ -1526,8 +1526,8 @@
   {
    "code": "1f6f5",
    "name": "motor scooter",
-   "nameTr": "mobilet",
-   "nameEn": "moped",
+   "nameTr": "scooter",
+   "nameEn": "scooter",
    "category": "vehicles",
    "subgroup": "transport-ground"
   },
@@ -1951,8 +1951,8 @@
   {
    "code": "1f3be",
    "name": "tennis",
-   "nameTr": "tenis topu",
-   "nameEn": "tennis ball",
+   "nameTr": "tenis",
+   "nameEn": "tennis",
    "category": "things",
    "subgroup": "sport",
    "free": true
