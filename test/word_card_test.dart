@@ -345,9 +345,10 @@ void main() {
   });
 
   testWidgets('My Words without an English voice: the tiles are pictures, not buttons', (tester) async {
-    final first = builtInImages.firstWhere((p) => p.hasWord);
+    final pages = builtInImages.where((p) => p.hasWord).take(40).toList();
+    final first = pages.first;
     SharedPreferences.setMockInitialValues({
-      'learned_words': [first.id],
+      'learned_words': [for (final p in pages) p.id],
     });
     final asked = <String>[];
     messenger.setMockMethodCallHandler(speechChannel, (call) async {
@@ -372,6 +373,13 @@ void main() {
     await tester.tap(find.text(first.nameEn));
     await tester.pumpAndSettle();
     expect(asked, isNot(contains('speak')));
+
+    // Tiles scrolled into view do not ask again: one answer for the visit.
+    for (var i = 0; i < 4; i++) {
+      await tester.drag(find.byType(GridView), const Offset(0, -500));
+      await tester.pumpAndSettle();
+    }
+    expect(asked.where((m) => m == 'canSpeak'), hasLength(1));
     handle.dispose();
   });
 }

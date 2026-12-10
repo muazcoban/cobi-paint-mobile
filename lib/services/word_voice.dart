@@ -37,11 +37,16 @@ class WordVoice {
   /// sound switch, which every parent sees, silences the word too.
   bool get _enabled => _clips.enabled && SoundService().soundEnabled;
 
-  /// Whether [page]'s word can be heard on this device.
-  Future<bool> canSay(ColoringImage page) async {
+  /// Whether a word with no recorded clip can be heard: the switches are
+  /// on and the device has an offline English voice.
+  Future<bool> canSpeakDevice() async => _enabled && await _speech.canSpeak(language);
+
+  /// Whether [page]'s word can be heard on this device. A screen that asks
+  /// for many words passes its one [deviceVoice] answer.
+  Future<bool> canSay(ColoringImage page, {Future<bool>? deviceVoice}) async {
     if (!_enabled || !page.hasWord) return false;
     if (await _clips.hasAll([_clipPath(page)])) return true;
-    return _speech.canSpeak(language);
+    return deviceVoice ?? _speech.canSpeak(language);
   }
 
   /// Says [page]'s English word once, cutting off what was playing.

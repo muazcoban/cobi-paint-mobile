@@ -30,12 +30,15 @@ class MyWordsScreen extends StatefulWidget {
 class _MyWordsScreenState extends State<MyWordsScreen> {
   final WordVoice _voice = WordVoice();
 
-  /// Whether each word can be heard, asked once per visit. A word that
-  /// cannot (no offline English voice, sound off) is a picture, not a
-  /// button: a tap that answers with nothing would teach "broken" (Ç8).
+  /// Whether each word can be heard, asked once per visit; the device
+  /// voice is asked once for all of them, so every tile agrees. A word that
+  /// cannot be heard (no offline English voice, sound off) is a picture,
+  /// not a button: a tap that answers with nothing would teach "broken" (Ç8).
+  late final Future<bool> _deviceVoice = _voice.canSpeakDevice();
   final Map<String, Future<bool>> _canSay = {};
 
-  Future<bool> _canSayFor(ColoringImage page) => _canSay[page.id] ??= _voice.canSay(page);
+  Future<bool> _canSayFor(ColoringImage page) =>
+      _canSay[page.id] ??= _voice.canSay(page, deviceVoice: _deviceVoice);
 
   @override
   void dispose() {
