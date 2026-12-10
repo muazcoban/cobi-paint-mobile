@@ -21,7 +21,8 @@ class WordReview {
   /// Days from one hearing on time to the next.
   static const intervals = [1, 3, 7, 14, 30];
 
-  /// How many hearings on time the word has had after the first.
+  /// How many hearings on time the word has had after the first, counted
+  /// up to the last interval (it waits 30 days from then on).
   final int step;
 
   /// The calendar day it was last heard on time, at local midnight.
@@ -33,10 +34,19 @@ class WordReview {
   /// heard at night is due the next morning and a clock change moves nothing.
   DateTime get due => DateTime(day.year, day.month, day.day + intervals[math.min(step, intervals.length - 1)]);
 
-  bool isDue(DateTime now) => !dayOf(now).isBefore(due);
+  /// Due on or after [due]. A day after today (the clock was set forward,
+  /// then back) also counts as due, so the word never sticks until then.
+  bool isDue(DateTime now) => day.isAfter(dayOf(now)) || !dayOf(now).isBefore(due);
 
   /// A hearing at [now]: the next step when the word was due, else the same.
-  WordReview heard(DateTime now) => isDue(now) ? WordReview(step: step + 1, day: dayOf(now)) : this;
+  /// A day after today is only pulled back to today, the step unchanged.
+  /// The step stops at the last interval, so a long life never overflows.
+  WordReview heard(DateTime now) {
+    final today = dayOf(now);
+    if (day.isAfter(today)) return WordReview(step: step, day: today);
+    if (!isDue(now)) return this;
+    return WordReview(step: math.min(step + 1, intervals.length - 1), day: today);
+  }
 
   Map<String, Object> toJson() => {
         'step': step,
@@ -48,7 +58,7 @@ class WordReview {
     if (json is! Map) return null;
     final step = json['step'];
     final day = DateTime.tryParse('${json['day']}');
-    if (step is! int || step < 0 || day == null) return null;
-    return WordReview(step: step, day: dayOf(day));
+    if (step is! int || step < 0 || day == null || day.year < 2000 || day.year > 9999) return null;
+    return WordReview(step: math.min(step, intervals.length - 1), day: dayOf(day));
   }
 }

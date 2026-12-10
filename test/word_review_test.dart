@@ -54,6 +54,30 @@ void main() {
       expect(WordReview.fromJson({'step': 1, 'day': 'tomorrow'}), isNull);
       expect(WordReview.fromJson({'step': 1.5, 'day': '2026-12-10'}), isNull);
     });
+
+    test('a step or a day out of range is clamped or refused, never an error', () {
+      final big = WordReview.fromJson({'step': 9007199254740991, 'day': '2026-12-10'});
+      expect(big?.step, WordReview.intervals.length - 1);
+      expect(big?.due, DateTime(2027, 1, 9));
+      expect(WordReview.fromJson({'step': 1, 'day': '+275760-09-13'}), isNull);
+      expect(WordReview.fromJson({'step': 1, 'day': '1900-01-01'}), isNull);
+      var review = WordReview.first(DateTime(2026, 12, 10));
+      for (var i = 0; i < 20; i++) {
+        review = review.heard(review.due);
+      }
+      expect(review.step, WordReview.intervals.length - 1, reason: 'the step stops at the last interval');
+    });
+
+    test('a word heard while the clock was ahead does not stick when it is set back', () {
+      final ahead = WordReview.first(DateTime(2030, 1, 1, 9));
+      final today = DateTime(2026, 12, 10, 9);
+      expect(ahead.isDue(today), isTrue, reason: 'a day after today counts as due');
+      final back = ahead.heard(today);
+      expect(back.day, DateTime(2026, 12, 10));
+      expect(back.step, ahead.step, reason: 'pulled back to today, no step gained');
+      expect(back.isDue(today), isFalse);
+      expect(back.isDue(DateTime(2026, 12, 11, 8)), isTrue);
+    });
   });
 
   group('AppProvider', () {
