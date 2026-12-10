@@ -356,4 +356,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneLabel => 'Scene: put the pieces in the picture';
+
+  @override
+  String get myWords => 'My Words';
+
+  @override
+  String get listenAgain => 'Listen again';
+
+  @override
+  String get wordCard => 'English word card';
+
+  @override
+  String get wordCardDesc =>
+      'When a picture is finished, its English name appears in big letters. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.';
+
+  @override
+  String wordInEnglish(String word) {
+    return 'In English: $word';
+  }
 }

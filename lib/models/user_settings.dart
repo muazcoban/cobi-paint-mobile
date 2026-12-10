@@ -23,6 +23,10 @@ class UserSettings {
   /// 5 Nov 2026). On by default, for both modes.
   final bool autoComplete;
 
+  /// Shows the page's English word when a picture is finished (owner
+  /// request, 10 Dec 2026). On by default; a Parents switch.
+  final bool wordCard;
+
   UserSettings({
     this.selectedTheme = 'coral',
     this.soundEnabled = true,
@@ -33,6 +37,7 @@ class UserSettings {
     this.soundVolume = 0.7,
     this.ageMode = AgeMode.little,
     this.autoComplete = true,
+    this.wordCard = true,
   });
 
   // Settings saved by older versions may carry keys that no longer exist
@@ -49,6 +54,7 @@ class UserSettings {
       soundVolume: ((json['soundVolume'] as num?) ?? 0.7).toDouble(),
       ageMode: json['ageMode'] == AgeMode.big.name ? AgeMode.big : AgeMode.little,
       autoComplete: json['autoComplete'] ?? true,
+      wordCard: json['wordCard'] ?? true,
     );
   }
 
@@ -63,6 +69,7 @@ class UserSettings {
       'soundVolume': soundVolume,
       'ageMode': ageMode.name,
       'autoComplete': autoComplete,
+      'wordCard': wordCard,
     };
   }
 
@@ -76,6 +83,7 @@ class UserSettings {
     double? soundVolume,
     AgeMode? ageMode,
     bool? autoComplete,
+    bool? wordCard,
   }) {
     return UserSettings(
       selectedTheme: selectedTheme ?? this.selectedTheme,
@@ -87,6 +95,7 @@ class UserSettings {
       soundVolume: soundVolume ?? this.soundVolume,
       ageMode: ageMode ?? this.ageMode,
       autoComplete: autoComplete ?? this.autoComplete,
+      wordCard: wordCard ?? this.wordCard,
     );
   }
 }

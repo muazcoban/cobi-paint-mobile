@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/saved_artwork.dart';
@@ -24,6 +25,7 @@ class StorageService {
   static const String _importedImagesKey = 'imported_images';
   static const String _firstLaunchKey = 'first_launch_at';
   static const String _ratingAskedKey = 'rating_asked_at';
+  static const String _learnedWordsKey = 'learned_words';
 
   final Future<Directory> Function() _documentsDirectory;
   late SharedPreferences _prefs;
@@ -69,6 +71,22 @@ class StorageService {
   Future<DateTime?> getRatingAskedAt() async => _readTime(_ratingAskedKey);
 
   Future<void> saveRatingAskedAt(DateTime at) => _prefs.setString(_ratingAskedKey, at.toIso8601String());
+
+  // Word card (lib/widgets/word_card.dart)
+
+  /// Ids of the pages whose word the child has met, the newest first; null
+  /// before the first word was kept (an update from 2.4.0 or older). A value
+  /// of the wrong type reads as empty instead of stopping the app's start.
+  List<String>? getLearnedWords() {
+    try {
+      return _prefs.getStringList(_learnedWordsKey);
+    } catch (e) {
+      debugPrint('Learned words unreadable: $e');
+      return const [];
+    }
+  }
+
+  Future<void> saveLearnedWords(List<String> pageIds) => _prefs.setStringList(_learnedWordsKey, pageIds);
 
   DateTime? _readTime(String key) {
     final raw = _prefs.getString(key);

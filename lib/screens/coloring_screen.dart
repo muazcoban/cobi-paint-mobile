@@ -22,6 +22,7 @@ import '../services/haptics.dart';
 import '../services/sound_service.dart';
 import '../services/system_gestures.dart';
 import '../services/voice_service.dart';
+import '../services/word_voice.dart';
 import '../widgets/celebration.dart';
 import '../widgets/idle_hint.dart';
 import '../widgets/kid_button.dart';
@@ -30,6 +31,7 @@ import '../widgets/kid_palette.dart';
 import '../widgets/liveliness.dart';
 import '../widgets/motion.dart';
 import '../widgets/paint_canvas.dart';
+import '../widgets/word_card.dart';
 import 'coloring/artwork_autosaver.dart';
 
 /// Nine clearly different colours for Minik mode; the eraser is the tenth cell.
@@ -104,6 +106,13 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   /// The breath waits for the last fill's reveal; a touch in between cancels it.
   Timer? _livelinessTimer;
 
+  /// The finished page's English word (owner request, 10 Dec 2026): the
+  /// card comes up after the confetti and stays until a touch elsewhere.
+  final WordVoice _wordVoice = WordVoice();
+  Timer? _wordTimer;
+  bool _showWord = false;
+  bool _wordCanSpeak = false;
+
   /// How the bucket fills (council P9, 8 Nov 2026): plain, dots, stripes or
   /// rainbow; a new page starts plain.
   FillPattern _pattern = FillPattern.solid;
@@ -139,6 +148,7 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   void dispose() {
     _hintTimer?.cancel();
     _livelinessTimer?.cancel();
+    _wordTimer?.cancel();
     _liveliness.dispose();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(SystemGestures.deferEdgeGestures(false));
@@ -505,13 +515,51 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
         });
       });
       _announce(AppLocalizations.of(context)!.pageFinished);
+      _scheduleWord(app);
     }
+  }
+
+  /// The word card comes up once the confetti has fallen (1.1 s), while the
+  /// picture still breathes: only on a bundled page, only with the Parents
+  /// switch on, and only if the page is still finished then (an undo in
+  /// between means no card). The word joins My Words when the card shows.
+  void _scheduleWord(AppProvider app) {
+    final page = widget.image;
+    if (!page.hasWord || !app.settings.wordCard) return;
+    final canSay = _wordVoice.canSay(page);
+    _wordTimer?.cancel();
+    _wordTimer = Timer(const Duration(milliseconds: 1100), () async {
+      final speak = await canSay;
+      final document = _document;
+      if (!mounted || _leaving || document == null || !PageProgress.of(document).isComplete) return;
+      setState(() {
+        _showWord = true;
+        _wordCanSpeak = speak;
+      });
+      unawaited(app.learnWord(page));
+      // A screen reader hears the word in its own voice instead; the two
+      // never talk at once (VoiceService does the same).
+      if (MediaQuery.accessibleNavigationOf(context)) {
+        _announce(AppLocalizations.of(context)!.wordInEnglish(page.nameEn));
+      } else if (speak) {
+        unawaited(_wordVoice.say(page));
+      }
+    });
+  }
+
+  void _sayWordAgain() {
+    if (_wordCanSpeak) unawaited(_wordVoice.say(widget.image));
+  }
+
+  void _closeWord() {
+    if (_showWord) setState(() => _showWord = false);
   }
 
   /// Home: saves, celebrates when something was added, then leaves.
   Future<void> _goHome() async {
     if (_leaving) return;
     _leaving = true;
+    _wordTimer?.cancel();
     final navigator = Navigator.of(context);
     final save = _flush();
     final changed = (_document?.revision ?? 0) != _revisionAtOpen && !(_document?.isEmpty ?? true);
@@ -585,7 +633,7 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
         ),
         Expanded(
           // Clipped to its slot: a breathing card never covers a button.
-          child: ClipRect(child: Padding(padding: const EdgeInsets.all(12), child: _canvasArea(big))),
+          child: _withWordCard(ClipRect(child: Padding(padding: const EdgeInsets.all(12), child: _canvasArea(big)))),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
@@ -606,7 +654,9 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
           child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: _controls(m, big)),
         ),
         Expanded(
-          child: ClipRect(child: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: _canvasArea(big))),
+          child: _withWordCard(
+            ClipRect(child: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: _canvasArea(big))),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.all(12),
@@ -614,6 +664,39 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
           // phone; three would shrink the cells under 44 pt.
           child: Center(child: _palette(m, big, columns: big ? 4 : 2)),
         ),
+      ],
+    );
+  }
+
+  /// The word card over the bottom of the picture, never over a control:
+  /// undo, home and the palette stay in reach, and a touch anywhere outside
+  /// the card closes it and still does what it came for. The canvas keeps
+  /// its place in the tree, so showing the card never rebuilds the page.
+  Widget _withWordCard(Widget canvas) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        canvas,
+        if (_showWord)
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 12,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: TapRegion(
+                  onTapOutside: (_) => _closeWord(),
+                  child: WordCard(
+                    page: widget.image,
+                    languageCode: Localizations.localeOf(context).languageCode,
+                    canSpeak: _wordCanSpeak,
+                    onSpeak: _sayWordAgain,
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

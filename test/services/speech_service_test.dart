@@ -13,7 +13,7 @@ void main() {
     final calls = <MethodCall>[];
     messenger.setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
-      return call.method == 'canSpeak' && call.arguments['language'] == 'en-US';
+      return call.method == 'canSpeak' && (call.arguments as Map)['language'] == 'en-US';
     });
     final speech = SpeechService(channel: channel);
 

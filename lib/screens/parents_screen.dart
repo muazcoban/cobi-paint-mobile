@@ -74,6 +74,13 @@ class ParentsScreen extends StatelessWidget {
             value: settings.autoComplete,
             onChanged: (enabled) => app.updateSettings(settings.copyWith(autoComplete: enabled)),
           ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.wordCard),
+            subtitle: Text(l10n.wordCardDesc),
+            value: settings.wordCard,
+            onChanged: (enabled) => app.updateSettings(settings.copyWith(wordCard: enabled)),
+          ),
           _Section(l10n.pageLevel),
           Text(l10n.pageLevelDesc),
           const SizedBox(height: 8),

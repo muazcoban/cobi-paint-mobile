@@ -38,6 +38,7 @@ class AppProvider extends ChangeNotifier {
   List<Category> _categories = [];
   List<ColoringImage> _importedImages = [];
   List<SavedArtwork> _savedArtworks = [];
+  List<String> _learnedWordIds = [];
   bool _isLoading = true;
   bool _isInitialized = false;
 
@@ -97,6 +98,14 @@ class AppProvider extends ChangeNotifier {
 
       // Load saved artworks
       _savedArtworks = await _storageService.getSavedArtworks();
+      // A child who finished pictures before the word card came finds
+      // those words in My Words too, the newest first.
+      _learnedWordIds = _storageService.getLearnedWords() ??
+          [
+            for (final artwork in [..._savedArtworks.where((a) => a.isCompleted)]
+              ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt)))
+              artwork.originalImageId,
+          ];
 
       _isInitialized = true;
     } catch (e) {
@@ -131,6 +140,29 @@ class AppProvider extends ChangeNotifier {
   }
 
   Future<void> setAgeMode(AgeMode mode) => updateSettings(_settings.copyWith(ageMode: mode));
+
+  // My Words ---------------------------------------------------------------
+
+  /// The words the child met when a picture was finished, the newest first:
+  /// one card per English word (the two whale pages make one "Whale"), only
+  /// for pages that are still in the app.
+  List<ColoringImage> get learnedWords {
+    final seen = <String>{};
+    return [
+      for (final id in _learnedWordIds)
+        if (_builtInById[id] case final page? when page.hasWord && seen.add(page.nameEn.toLowerCase())) page,
+    ];
+  }
+
+  static final Map<String, ColoringImage> _builtInById = {for (final p in builtInImages) p.id: p};
+
+  /// Puts [page]'s word first in My Words; a word met again moves up.
+  Future<void> learnWord(ColoringImage page) async {
+    if (!page.hasWord) return;
+    _learnedWordIds = [page.id, ..._learnedWordIds.where((id) => id != page.id)];
+    notifyListeners();
+    await _storageService.saveLearnedWords(_learnedWordIds);
+  }
 
   // Saved artworks management
   Future<void> saveArtwork(SavedArtwork artwork) async {

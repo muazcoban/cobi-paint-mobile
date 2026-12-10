@@ -9,7 +9,9 @@ bool isFilePage(String path) => path.contains('/imported/') || isScenePage(path)
 class ColoringImage {
   final String id;
 
-  /// Turkish name; [nameEn] is the English one. Spoken, never shown to the child.
+  /// Turkish name; [nameEn] is the English one. VoiceOver reads the name in
+  /// the app's language; the word card shows [nameEn] big with [name] under
+  /// it, so both are short, everyday words a child knows.
   final String name;
   final String nameEn;
   final String category;
@@ -81,6 +83,10 @@ class ColoringImage {
       'createdAt': createdAt?.toIso8601String(),
     };
   }
+
+  /// A bundled page whose English name the word card can teach: not the
+  /// free drawing page, not a photo or a composed scene.
+  bool get hasWord => !freeDraw && !isImported && nameEn.isNotEmpty && imagePath.startsWith('assets/pages/');
 
   /// The name in the app's language.
   String localizedName(String languageCode) =>
