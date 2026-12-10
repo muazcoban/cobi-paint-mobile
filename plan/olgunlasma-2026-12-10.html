@@ -62,7 +62,7 @@ summary { cursor: pointer; font-weight: 600; }
 
 <div class="callout">
 <p><strong>Sonuç.</strong> Uygulamayı beş açıdan inceledim, 5 yaş altı ve 6–8 yaş kurallarını kıran bir şey bulmadım. Sahibin istediği kelime şeridini yaptım: çocuk bir sayfayı bitirince sayfanın İngilizce adı büyük yazıyla, altında Türkçesiyle çıkıyor ve cihazın internetsiz İngilizce sesiyle okunuyor. Ses yoksa yalnız yazı görünüyor. Kelimeler "Kelimelerim" ekranında toplanıyor. 336 sayfanın adını tek tek gözden geçirdim; 91 sayfada emoji setinin tarif adı yerine çocuğun söylediği kelimeyi koydum ("Lady beetle" yerine "Ladybug", "Sheaf of rice" yerine "Wheat").</p>
-<p>Aynı dalda on düzeltme var. En önemlileri: Android'de ödemesi tamamlanmamış satın alma Tam Sürüm'ü açıyordu; Ebeveyn alanı uygulama arka plandan dönünce kapısız açık kalıyordu; sayfadan çıkarken süren kayıt beklenmiyordu. Testler 289'dan 336'a çıktı, hepsi geçiyor; <code>flutter analyze</code> temiz.</p>
+<p>Aynı dalda on düzeltme var. En önemlileri: Android'de ödemesi tamamlanmamış satın alma Tam Sürüm'ü açıyordu; Ebeveyn alanı uygulama arka plandan dönünce kapısız açık kalıyordu; sayfadan çıkarken süren kayıt beklenmiyordu. Testler 289'dan 341'e çıktı, hepsi geçiyor; <code>flutter analyze</code> temiz.</p>
 <p><strong>Cihazda denenmedi.</strong> Konuşma köprüsü iOS simülatörü ve Android için derleniyor, ama sesi bir cihazda dinlemedim. Ayrıntı 11. bölümde.</p>
 </div>
 
@@ -374,19 +374,28 @@ summary { cursor: pointer; font-weight: 600; }
 <tr><td>Yazdırmada sayfa altına kelime</td><td>C12</td><td>Özellik</td></tr>
 <tr><td>Eski kullanıcı hakkını StoreKit'in ilk sürüm bilgisiyle doğrulamak</td><td>E (olası)</td><td>Swift kanalı ve App Store sandbox gerekir</td></tr>
 <tr><td>Kelime kayıtları gelince <code>process_clips.py --check</code>'in <code>word_</code> kliplerini tanıması</td><td>bu tur</td><td>Kayıt yokken gerekmez</td></tr>
+<tr><td>Android Play satın alma akışında tam ekran bir sayfa (ör. kart ekleme) açılırsa Ebeveyn alanı satın almanın ortasında kapanabilir; para güvende, kilit yine açılır</td><td>İnceleme R6</td><td>Play test kartıyla CobiPaint_Pixel'de denenmeli</td></tr>
+<tr><td>Resimlerim'in kapı arkasındaki seçenek sayfası (Paylaş, Sil) uygulama arka plana gidince açık kalıyor</td><td>İnceleme R7</td><td>Bu dalın dışında, önceden vardı; Ebeveyn alanındaki koruma oraya da uygulanabilir</td></tr>
 </tbody></table></div>
 
 <h2>8. Test ve ölçümler</h2>
 <ul>
 <li><code>flutter analyze</code>: 0 bulgu (temelde de 0).</li>
-<li><code>flutter test</code>: 336 test, hepsi geçiyor (temelde 289).</li>
-<li>Yeni test dosyaları: <code>test/word_card_test.dart</code>, <code>test/my_words_test.dart</code>, <code>test/widgets/word_card_layout_test.dart</code>, <code>test/services/speech_service_test.dart</code>, <code>test/artwork_autosaver_test.dart</code>, <code>test/widgets/grown_up_area_guard_test.dart</code>.</li>
+<li><code>flutter test</code>: 341 test, hepsi geçiyor (temelde 289). <code>test/flutter_test_config.dart</code> ses kanalını her testte "ses yok" diye yanıtlıyor; ses isteyen test kendi taklidini kuruyor.</li>
+<li>Yeni test dosyaları: <code>test/flutter_test_config.dart</code>, <code>test/word_card_test.dart</code>, <code>test/my_words_test.dart</code>, <code>test/widgets/word_card_layout_test.dart</code>, <code>test/services/speech_service_test.dart</code>, <code>test/artwork_autosaver_test.dart</code>, <code>test/widgets/grown_up_area_guard_test.dart</code>.</li>
 <li>Üç düzeltmenin testini eski kodda da koştum, üçü de kaldı: nefes animasyonu (E3), kayıt yarışı (E5), çift okuma (A6).</li>
-<li>Derleme: <code>flutter build ios --simulator --debug --no-codesign</code> ve <code>flutter build apk --debug</code> geçti (yerel konuşma köprüsü Swift ve Kotlin'de derleniyor). <span class="builds"></span></li>
+<li>Derleme: <code>flutter build ios --simulator --debug --no-codesign</code> ve <code>flutter build apk --debug</code> geçti (yerel konuşma köprüsü Swift ve Kotlin'de derleniyor). APK son Kotlin değişikliğinden sonra yeniden derlendi.</li>
 </ul>
 
 <h2>9. Bağımsız inceleme</h2>
-<p id="review">İNCELEME_TURLARI</p>
+<p>Kodu yazmamış ayrı bir ajan diff'i doğruluk, çocuk politikaları, HIG ve erişilebilirlik, test boşlukları, metinler ve sayfa adları açısından inceledi. Her turda <code>flutter analyze</code> ve tam <code>flutter test</code> koştu.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tur</th><th>Karar</th><th>Bulgular</th><th>Ne yaptım</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="badge b-ok">ONAY</span></td><td>R1 düzeltilmeli: Android'de ses motoru 3 sn'den geç hazır olursa uygulama yeniden başlatılana kadar hiçbir kelime okunmuyordu. Küçük: R2 VoiceOver'ın geri al düğmesi şeridi kapatmıyordu, duyurunun dil bilgisi yok; R3 üç test boşluğu; R4 sayfadan çıkınca bekleyen kelime sonraki ekranda okunabiliyordu; R5 ses yokken Kelimelerim kartları sessiz düğmeydi; R6 Android Play ödeme akışında tam ekran bir sayfa Ebeveyn alanını kapatabilir; R7 Resimlerim'in seçenek sayfası arka planda açık kalıyor (bu dalın dışında); R8 kelime sayısı yanlıştı.</td><td>R1, R2 (VoiceOver kapatma), R3 (iki test), R4, R5, R8 düzeltildi. R2'nin duyuru kısmı belgeye yazıldı. R6 ve R7 açık.</td></tr>
+<tr><td>2</td><td><span class="badge b-p0">DEĞİŞİKLİK İSTENİYOR</span>, düzeltmeden sonra <span class="badge b-ok">ONAY</span></td><td>R9 engel: tam takımda iki test kırmızıydı. Sebep, sesi taklit etmeyen testlerde test bittikten sonra bekleyen 3 sn'lik ses sayacıydı. Küçük: R10 Kelimelerim cihaz sesini kart başına soruyordu; R11 Android motoru hiç yanıt vermezse yeniden denenmiyordu; R12 VoiceOver'da fırça, kova ve ayna şeridi kapatmıyordu; R13 test ortamı kırılgandı.</td><td>R9: kanal yoksa bir daha sorulmuyor, <code>stop</code> sayaç kurmuyor. R10–R13 düzeltildi.</td></tr>
+<tr><td>3</td><td id="tur3"><span class="badge b-ok">ONAY</span></td><td id="tur3-bulgu">Yeni bulgu yok. Engel yok. R10–R13'ün dördünü de doğru buldu.</td><td id="tur3-is">Açık kalanlar PR'a yazıldı: R6, R7, duyurunun dili ve cihazda dinleme.</td></tr>
+</tbody></table></div>
 
 <h2>10. Dokunulmayanlar</h2>
 <p>Sürüm numarası, App Store Connect, Play Console ve yayın. Mağaza metinleri değişmedi.</p>
