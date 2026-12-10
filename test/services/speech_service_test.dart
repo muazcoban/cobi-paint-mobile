@@ -23,6 +23,22 @@ void main() {
     expect(calls.map((c) => c.method), ['canSpeak', 'canSpeak'], reason: 'the answer for en-US is kept');
   });
 
+  test('a no is asked again next time, so an engine that started late is heard', () async {
+    var ready = false;
+    var asked = 0;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      asked++;
+      return ready;
+    });
+    final speech = SpeechService(channel: channel);
+
+    expect(await speech.canSpeak('en-US'), isFalse);
+    ready = true;
+    expect(await speech.canSpeak('en-US'), isTrue, reason: 'the first no was not kept');
+    expect(await speech.canSpeak('en-US'), isTrue);
+    expect(asked, 2, reason: 'the yes is kept');
+  });
+
   test('speaks the text in the language and reports whether it was spoken', () async {
     final calls = <MethodCall>[];
     messenger.setMockMethodCallHandler(channel, (call) async {

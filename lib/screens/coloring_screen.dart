@@ -142,12 +142,19 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
     unawaited(_load());
     unawaited(_sound.preload());
     unawaited(SystemGestures.deferEdgeGestures(true));
+    // An Android speech engine takes a moment to start: asking now has it
+    // ready by the time the page is finished.
+    if (widget.image.hasWord && context.read<AppProvider>().settings.wordCard) {
+      unawaited(_wordVoice.canSay(widget.image));
+    }
   }
 
   @override
   void dispose() {
     _hintTimer?.cancel();
     _livelinessTimer?.cancel();
+    // A word still being said stops with the page, not on the next screen.
+    if (_wordTimer != null) unawaited(_wordVoice.stop());
     _wordTimer?.cancel();
     _liveliness.dispose();
     WidgetsBinding.instance.removeObserver(this);

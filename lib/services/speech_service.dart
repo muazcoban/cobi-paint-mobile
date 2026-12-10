@@ -30,8 +30,20 @@ class SpeechService {
   static const _timeout = Duration(seconds: 3);
 
   /// Whether an offline voice for [language] (a BCP 47 tag such as "en-US")
-  /// is on this device. Asked once per language.
-  Future<bool> canSpeak(String language) => _canSpeak[language] ??= _ask('canSpeak', {'language': language});
+  /// is on this device. A yes is kept; a no is asked again next time, since
+  /// an Android engine that starts slowly answers no (time-out) at first.
+  Future<bool> canSpeak(String language) {
+    final known = _canSpeak[language];
+    if (known != null) return known;
+    final asked = _ask('canSpeak', {'language': language});
+    _canSpeak[language] = asked;
+    unawaited(
+      asked.then((yes) {
+        if (!yes && identical(_canSpeak[language], asked)) _canSpeak.remove(language);
+      }),
+    );
+    return asked;
+  }
 
   /// Speaks [text] in [language], cutting off what was being said. False when
   /// nothing could be spoken.

@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.os.Build
+import android.os.SystemClock
 import android.provider.MediaStore
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
@@ -135,24 +136,41 @@ class MainActivity : FlutterActivity() {
  * The word card's English word (lib/services/speech_service.dart), spoken by
  * the device's own TextToSpeech. Only an installed voice that needs no
  * network is used; without one the card shows the word and stays silent.
- * The engine starts on the first request, not with the app.
+ * The engine starts on the first request, not with the app (the colouring
+ * screen asks early, so it is up by the time a page is finished). An engine
+ * that could not start is tried again on the next request.
  */
 private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitListener {
     private var engine: TextToSpeech? = null
     private var ready = false
-    private var failed = false
+    private var starting = false
     private val waiting = mutableListOf<() -> Unit>()
+
+    /** Moves on with every stop, so a word still waiting for the engine is dropped. */
+    private var speechTurn = 0
 
     fun canSpeak(language: String, answer: (Boolean) -> Unit) = whenReady {
         answer(offlineVoice(language) != null)
     }
 
-    fun speak(text: String, language: String, answer: (Boolean) -> Unit) = whenReady {
+    fun speak(text: String, language: String, answer: (Boolean) -> Unit) {
+        val turn = speechTurn
+        val asked = SystemClock.elapsedRealtime()
+        whenReady { say(text, language, turn, asked, answer) }
+    }
+
+    private fun say(text: String, language: String, turn: Int, asked: Long, answer: (Boolean) -> Unit) {
+        // A word asked for before a stop, or so long ago that the child has
+        // moved on (the Dart side gave up after 3 s), is not said late.
+        if (turn != speechTurn || SystemClock.elapsedRealtime() - asked > STALE_MS) {
+            answer(false)
+            return
+        }
         val tts = engine
         val voice = offlineVoice(language)
         if (tts == null || voice == null || text.isBlank()) {
             answer(false)
-            return@whenReady
+            return
         }
         tts.setVoice(voice)
         // A little slower and brighter than the default, for a small child.
@@ -162,6 +180,7 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
     }
 
     fun stop() {
+        speechTurn++
         if (ready) engine?.stop()
     }
 
@@ -169,28 +188,34 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
         engine?.shutdown()
         engine = null
         ready = false
+        starting = false
     }
 
     private fun whenReady(action: () -> Unit) {
-        if (ready || failed) {
+        if (ready) {
             action()
             return
         }
         waiting.add(action)
-        if (engine == null) {
-            engine = try {
-                TextToSpeech(context, this)
-            } catch (e: Exception) {
-                null
-            }
-            if (engine == null) onInit(TextToSpeech.ERROR)
+        if (starting) return
+        starting = true
+        val created = try {
+            TextToSpeech(context, this)
+        } catch (e: Exception) {
+            null
+        }
+        when {
+            created == null -> onInit(TextToSpeech.ERROR)
+            // An engine that cannot bind says so from inside the constructor.
+            !starting -> created.shutdown()
+            else -> engine = created
         }
     }
 
     /** Called on the main thread once the engine is up (or could not start). */
     override fun onInit(status: Int) {
+        starting = false
         ready = status == TextToSpeech.SUCCESS && engine != null
-        failed = !ready
         if (ready) {
             // Like the sound effects: a game sound that never takes audio focus.
             engine?.setAudioAttributes(
@@ -202,7 +227,12 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
         }
         val actions = waiting.toList()
         waiting.clear()
+        // Not ready: the waiting requests hear no, and the next one starts a new engine.
         actions.forEach { it() }
+        if (!ready) {
+            engine?.shutdown()
+            engine = null
+        }
     }
 
     /** An installed, offline voice for the language, the exact country first, then the best quality. */
@@ -226,5 +256,6 @@ private class WordSpeaker(private val context: Context) : TextToSpeech.OnInitLis
 
     private companion object {
         const val UTTERANCE = "cobi-word"
+        const val STALE_MS = 3000L
     }
 }
