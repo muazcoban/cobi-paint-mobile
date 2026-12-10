@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cobi_paint_mobile/models/saved_artwork.dart';
+import 'package:cobi_paint_mobile/models/user_settings.dart';
 import 'package:cobi_paint_mobile/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,5 +74,50 @@ void main() {
     File('${docs.path}/artworks/a1/doc.json').writeAsStringSync('{not json');
 
     expect(await storage.readArtworkDocument('a1'), isNull);
+  });
+
+  group('a stored value that cannot be read (D4)', () {
+    Map<String, Object?> entry(String id) => SavedArtwork(
+          id: id,
+          originalImageId: 'animals_1f408',
+          originalImagePath: 'assets/pages/animals/1f408.png',
+          savedImagePath: 'artworks/$id/image.png',
+          thumbnailPath: 'artworks/$id/thumb.png',
+          name: 'Kedi',
+          createdAt: DateTime(2026, 11, 1),
+          updatedAt: DateTime(2026, 11, 1),
+        ).toJson();
+
+    Future<StorageService> storageWith(Map<String, Object> values) async {
+      SharedPreferences.setMockInitialValues(values);
+      final s = StorageService(documentsDirectory: () async => docs);
+      await s.init();
+      return s;
+    }
+
+    test('one bad gallery entry is skipped, the others stay, and the text is kept', () async {
+      final raw = jsonEncode([entry('a'), entry('bad')..remove('name'), entry('b')]);
+      final s = await storageWith({'saved_artworks': raw});
+      expect((await s.getSavedArtworks()).map((a) => a.id), ['a', 'b']);
+      expect((await SharedPreferences.getInstance()).getString('saved_artworks_unreadable'), raw);
+    });
+
+    test('a gallery list that is not JSON reads as empty and saving works again', () async {
+      final s = await storageWith({'saved_artworks': '[{not json'});
+      expect(await s.getSavedArtworks(), isEmpty);
+      await s.saveArtwork(SavedArtwork.fromJson(entry('new')));
+      expect((await s.getSavedArtworks()).map((a) => a.id), ['new']);
+      expect((await SharedPreferences.getInstance()).getString('saved_artworks_unreadable'), '[{not json');
+    });
+
+    test('settings that are not JSON or have a wrong type give the defaults', () async {
+      expect((await (await storageWith({'user_settings': '{oops'})).getUserSettings()).soundEnabled, isTrue);
+      final wrongType = await storageWith({'user_settings': jsonEncode({'soundEnabled': 'yes'})});
+      expect((await wrongType.getUserSettings()).ageMode, UserSettings().ageMode);
+    });
+
+    test('imported pages that cannot be read read as none', () async {
+      expect(await (await storageWith({'imported_images': '{oops'})).getImportedImages(), isEmpty);
+    });
   });
 }

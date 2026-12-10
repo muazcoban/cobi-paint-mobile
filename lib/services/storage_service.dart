@@ -21,6 +21,7 @@ class StorageService {
       : _documentsDirectory = documentsDirectory ?? getApplicationDocumentsDirectory;
 
   static const String _artworksKey = 'saved_artworks';
+  static const String _artworksBackupKey = 'saved_artworks_unreadable';
   static const String _settingsKey = 'user_settings';
   static const String _importedImagesKey = 'imported_images';
   static const String _firstLaunchKey = 'first_launch_at';
@@ -44,12 +45,17 @@ class StorageService {
   }
 
   // User Settings
+  /// Settings that cannot be read (a value of the wrong type from another
+  /// version) give the defaults instead of an app that never starts.
   Future<UserSettings> getUserSettings() async {
     final data = _prefs.getString(_settingsKey);
-    if (data != null) {
-      return UserSettings.fromJson(jsonDecode(data));
+    if (data == null) return UserSettings();
+    try {
+      return UserSettings.fromJson(jsonDecode(data) as Map<String, dynamic>);
+    } catch (e) {
+      debugPrint('Settings unreadable, using the defaults: $e');
+      return UserSettings();
     }
-    return UserSettings();
   }
 
   Future<void> saveUserSettings(UserSettings settings) async {
@@ -94,13 +100,32 @@ class StorageService {
   }
 
   // Saved Artworks
+  /// The gallery, newest first. One entry that cannot be read is skipped
+  /// instead of emptying the gallery, and a list that cannot be read at
+  /// all reads as empty instead of failing every later save (D4, 10 Dec
+  /// 2026). The unread text is kept once under [_artworksBackupKey], so
+  /// the next save, which writes the readable entries back, loses nothing
+  /// that could still be recovered by hand.
   Future<List<SavedArtwork>> getSavedArtworks() async {
     final data = _prefs.getString(_artworksKey);
-    if (data != null) {
-      final List<dynamic> jsonList = jsonDecode(data);
-      return jsonList.map((json) => SavedArtwork.fromJson(json)).toList();
+    if (data == null) return [];
+    final artworks = <SavedArtwork>[];
+    var skipped = false;
+    try {
+      for (final json in jsonDecode(data) as List<dynamic>) {
+        try {
+          artworks.add(SavedArtwork.fromJson(json as Map<String, dynamic>));
+        } catch (e) {
+          skipped = true;
+          debugPrint('Artwork entry unreadable, skipped: $e');
+        }
+      }
+    } catch (e) {
+      skipped = true;
+      debugPrint('Artwork list unreadable: $e');
     }
-    return [];
+    if (skipped && !_prefs.containsKey(_artworksBackupKey)) await _prefs.setString(_artworksBackupKey, data);
+    return artworks;
   }
 
   Future<void> saveArtwork(SavedArtwork artwork) async {
@@ -226,10 +251,14 @@ class StorageService {
   // Pages imported before the photo import freeze (read-only)
   Future<List<ColoringImage>> getImportedImages() async {
     final data = _prefs.getString(_importedImagesKey);
-    if (data != null) {
-      final List<dynamic> jsonList = jsonDecode(data);
-      return jsonList.map((json) => ColoringImage.fromJson(json)).toList();
+    if (data == null) return [];
+    try {
+      return [
+        for (final json in jsonDecode(data) as List<dynamic>) ColoringImage.fromJson(json as Map<String, dynamic>),
+      ];
+    } catch (e) {
+      debugPrint('Imported pages unreadable: $e');
+      return [];
     }
-    return [];
   }
 }
