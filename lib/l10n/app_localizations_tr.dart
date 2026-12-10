@@ -51,6 +51,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get celebrations => 'Kutlamalar';
 
   @override
+  String get house => 'Ev';
+
+  @override
   String get pageLevel => 'Sayfa zorluğu';
 
   @override

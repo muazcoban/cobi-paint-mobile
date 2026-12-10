@@ -256,8 +256,8 @@ void main() {
     await tester.scrollUntilVisible(find.text('My Words'), 300);
     await tester.pumpAndSettle();
     final words = tester.getRect(find.text('My Words'));
-    final celebrations = tester.getRect(find.text('Celebrations'));
-    expect(words.top >= celebrations.top, isTrue, reason: 'My Words never moves a category card');
+    final lastCategory = tester.getRect(find.text('House'));
+    expect(words.top >= lastCategory.top, isTrue, reason: 'My Words never moves a category card');
     await tester.tap(find.text('My Words'));
     await tester.pumpAndSettle();
 

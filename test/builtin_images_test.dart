@@ -69,11 +69,11 @@ void main() {
   });
 
   group('categories', () {
-    test('ten coloring categories, the older nine keep their places on the home screen', () {
+    test('eleven coloring categories, the older ten keep their places on the home screen', () {
       // A child finds a card by where it is, so new categories only ever go last.
       expect(
         coloringCategories.map((c) => c.id),
-        ['animals', 'plants', 'vehicles', 'nature', 'food', 'things', 'space', 'music', 'clothes', 'celebrations'],
+        ['animals', 'plants', 'vehicles', 'nature', 'food', 'things', 'space', 'music', 'clothes', 'celebrations', 'house'],
       );
     });
 
@@ -115,7 +115,7 @@ void main() {
     });
 
     test('the new categories start with easy pages: most free pages are level 1', () {
-      for (final id in ['space', 'music', 'clothes', 'celebrations']) {
+      for (final id in ['space', 'music', 'clothes', 'celebrations', 'house']) {
         final pages = builtInImages.where((page) => page.category == id).toList();
         expect(pages.length, greaterThanOrEqualTo(12), reason: id);
         final freeLevel1 = pages.where((page) => page.free && page.level == 1);

@@ -17,6 +17,10 @@
   "@celebrations": {
     "description": "Home screen card: winter, new year and other celebration pages"
   },
+  "house": "House",
+  "@house": {
+    "description": "Home screen card: things in a house (bed, door, spoon, toothbrush). Not the Home button, which is the key home"
+  },
   "pageLevel": "Page difficulty",
   "pageLevelDesc": "Harder pages move to the front as your child colours. Levels never lock a page.",
   "levelAuto": "Automatic",

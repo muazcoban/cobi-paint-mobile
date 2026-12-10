@@ -247,7 +247,7 @@ Levels come from the page check (same rule in `PageCheck.level` and `level_for`)
 4 finger-sized areas and 10 regions, 3 = 8+ finger areas or 16+ regions, else 2. Pages are never
 locked; a category lists the child's current level first (`lib/data/page_order.dart`).
 
-Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov): an entry that cannot ship keeps
+Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov; eleven categories, 467 pages on 11 Dec): an entry that cannot ship keeps
 `"skip": "<reason>"` and `test/builtin_images_test.dart` keeps the catalog and the bundle identical.
 A page id is `<category>_<code>` and saved artworks store it with the asset path, so a shipped page
 never changes category. A new category goes last on the home screen (children find cards by
@@ -267,6 +267,17 @@ generated): the lent page keeps its id, its folder and its own category, so save
 and it is free or not where it lives; the 8-free rule counts only the category's own pages.
 `getImagesForCategory` lists the own pages first, then the lent ones. The three subjects dropped on 8 Nov
 (sparkler, confetti ball, disco ball) keep their `skip` reasons.
+
+House (11 Dec 2026): the eleventh card, `house` 🏠 (Ev / House), last after Celebrations: things in a
+house (bed, door, spoon, toothbrush, toilet). Its English name is House, not Home: `home` is already the
+Home button's l10n key and VoiceOver label, and every draft language names a category under its id.
+School things (book, pencil, ruler, scissors) went to Things, because a School card would have had fewer
+than 16 pages. That round added 131 pages and 131 new words (318 to 449), each reviewed one by one: the
+word a parent says to a 3-year-old (alarm clock became clock, ox became bull, brick became wall), no word
+the catalog already has, no near-duplicate of a page in the app (cup next to drink, bagel next to donut,
+motorboat next to boat were dropped). A few pages keep dashed inner detail lines (light bulb filament,
+cheese holes), like the older fries and medal pages; their outer outlines are closed and they pass the
+page check. `fluent_urls` also finds a skin-tone subject's default art (`Default/Flat/..._flat_default.svg`).
 
 For hand-drawn art, run the check before adding a page:
 

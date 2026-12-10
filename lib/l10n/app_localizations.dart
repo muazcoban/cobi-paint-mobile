@@ -182,6 +182,12 @@ abstract class AppLocalizations {
   /// **'Kutlamalar'**
   String get celebrations;
 
+  /// Home screen card: things in a house (bed, door, spoon, toothbrush). Not the Home button, which is the key home
+  ///
+  /// In tr, this message translates to:
+  /// **'Ev'**
+  String get house;
+
   /// No description provided for @pageLevel.
   ///
   /// In tr, this message translates to:

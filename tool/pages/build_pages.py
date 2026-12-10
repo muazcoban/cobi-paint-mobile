@@ -53,16 +53,17 @@ def fluent_urls(source, name):
     folder name in lower case with spaces as underscores, hyphens and
     accented letters kept (Yo-yo/yo-yo_flat.svg; the pinata file keeps its
     accented n). The old rule, every other character an underscore, is
-    tried first.
+    tried first. A subject with skin tones has no Flat folder of its own;
+    its default (yellow) art is Default/Flat/<file>_flat_default.svg.
     """
     seen = set()
     for variant in (name, name.replace("-", " ")):
         folder = variant[0].upper() + variant[1:]
         for file in (re.sub(r"[^a-z0-9]+", "_", variant.lower()).strip("_"), variant.lower().replace(" ", "_")):
-            path = f"assets/{folder}/Flat/{file}_flat.svg"
-            if path not in seen:
-                seen.add(path)
-                yield f"https://raw.githubusercontent.com/{source['repo']}/{source['commit']}/{urllib.parse.quote(path)}"
+            for path in (f"assets/{folder}/Flat/{file}_flat.svg", f"assets/{folder}/Default/Flat/{file}_flat_default.svg"):
+                if path not in seen:
+                    seen.add(path)
+                    yield f"https://raw.githubusercontent.com/{source['repo']}/{source['commit']}/{urllib.parse.quote(path)}"
 
 
 def fetch(url, path):

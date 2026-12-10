@@ -50,6 +50,10 @@
   "@celebrations": {
     "description": "Home screen card: winter, new year and other celebration pages"
   },
+  "house": "Ev",
+  "@house": {
+    "description": "Home screen card: things in a house (bed, door, spoon, toothbrush). Not the Home button, which is the key home"
+  },
   "@clothes": {
     "description": "Clothes category: things a child wears, hats, shoes and bags included"
   },

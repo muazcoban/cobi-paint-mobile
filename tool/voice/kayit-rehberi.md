@@ -2,7 +2,7 @@
 
 Cobi Paint'in sesli adlarını kendi sesinizle ya da bir seslendirmenle kaydetmek için. 5. bölümdeki
 tablolar `tool/voice/README.md` tablolarının kopyasıdır; `python3 tool/voice/build_guide.py` onları
-README'den yeniden yazar, elle düzeltilmez (son kopya 8 Kasım 2026). Kaynak her zaman README'dir.
+README'den yeniden yazar, elle düzeltilmez (son kopya 11 Aralık 2026). Kaynak her zaman README'dir.
 
 ## 1. Ne kaydediyoruz, neden insan sesi
 
@@ -14,9 +14,9 @@ sıcak ton, lisansı temiz kayıt. Klip yoksa uygulama susar; kayıtlar olmadan 
 Tek istisna, bitmiş sayfanın İngilizce kelimesidir (sahip kararı, 10 Aralık 2026): kaydı yoksa cihazın
 çevrimdışı İngilizce sesi okur. 9. bölüme bakın.
 
-Bugünkü liste 55 anahtar: ana listede 45, Manzara modunda 10 (`scene` ve 9
-kelime). `undo` şimdilik kaydedilmez (kodda çağrılmıyor); kalan 54 anahtar iki dilde okunur,
-toplam 108 kayıt.
+Bugünkü liste 56 anahtar: ana listede 46, Manzara modunda 10 (`scene` ve 9
+kelime). `undo` şimdilik kaydedilmez (kodda çağrılmıyor); kalan 55 anahtar iki dilde okunur,
+toplam 110 kayıt.
 
 ## 2. Ortam ve cihaz
 
@@ -84,37 +84,38 @@ Tablo README'nin iki tablosudur; numara kayıt sırasıdır. "Türkçe" sütunu 
 | 12 | `category_music` | Müzik | Music |
 | 13 | `category_clothes` | Giysiler | Clothes |
 | 14 | `category_celebrations` | Kutlamalar | Celebrations |
-| 15 | `color_0` | Kırmızı | Red |
-| 16 | `color_1` | Turuncu | Orange |
-| 17 | `color_2` | Sarı | Yellow |
-| 18 | `color_3` | Yeşil | Green |
-| 19 | `color_4` | Mavi | Blue |
-| 20 | `color_5` | Mor | Purple |
-| 21 | `color_6` | Pembe | Pink |
-| 22 | `color_7` | Kahverengi | Brown |
-| 23 | `color_8` | Siyah | Black |
-| 24 | `color_9` | Açık mavi | Light blue |
-| 25 | `color_10` | Açık yeşil | Light green |
-| 26 | `color_11` | Şeftali | Peach |
-| 27 | `color_12` | Açık sarı | Light yellow |
-| 28 | `color_13` | Lacivert | Navy |
-| 29 | `color_14` | Koyu yeşil | Dark green |
-| 30 | `color_15` | Gri | Grey |
-| 31 | `color_16` | Karamel | Caramel |
-| 32 | `color_17` | Kakao | Cocoa |
-| 33 | `eraser` | Silgi | Eraser |
-| 34 | `fill` | Boya | Paint |
-| 35 | `fill_dots` | Benekli | Dots |
-| 36 | `fill_stripes` | Çizgili | Stripes |
-| 37 | `brush` | Fırça | Brush |
-| 38 | `mirror` | Ayna | Mirror |
-| 39 | `sticker` | Çıkartma | Sticker |
-| 40 | `rainbow` | Gökkuşağı | Rainbow |
-| 41 | `crayon` | Pastel | Crayon |
-| 42 | `spray` | Sprey | Spray |
-| 43 | `glitter` | Sim | Glitter |
-| 44 | `neon` | Neon | Neon |
-| 45 | `undo` (*) | Geri al | Undo |
+| 15 | `category_house` | Ev | House |
+| 16 | `color_0` | Kırmızı | Red |
+| 17 | `color_1` | Turuncu | Orange |
+| 18 | `color_2` | Sarı | Yellow |
+| 19 | `color_3` | Yeşil | Green |
+| 20 | `color_4` | Mavi | Blue |
+| 21 | `color_5` | Mor | Purple |
+| 22 | `color_6` | Pembe | Pink |
+| 23 | `color_7` | Kahverengi | Brown |
+| 24 | `color_8` | Siyah | Black |
+| 25 | `color_9` | Açık mavi | Light blue |
+| 26 | `color_10` | Açık yeşil | Light green |
+| 27 | `color_11` | Şeftali | Peach |
+| 28 | `color_12` | Açık sarı | Light yellow |
+| 29 | `color_13` | Lacivert | Navy |
+| 30 | `color_14` | Koyu yeşil | Dark green |
+| 31 | `color_15` | Gri | Grey |
+| 32 | `color_16` | Karamel | Caramel |
+| 33 | `color_17` | Kakao | Cocoa |
+| 34 | `eraser` | Silgi | Eraser |
+| 35 | `fill` | Boya | Paint |
+| 36 | `fill_dots` | Benekli | Dots |
+| 37 | `fill_stripes` | Çizgili | Stripes |
+| 38 | `brush` | Fırça | Brush |
+| 39 | `mirror` | Ayna | Mirror |
+| 40 | `sticker` | Çıkartma | Sticker |
+| 41 | `rainbow` | Gökkuşağı | Rainbow |
+| 42 | `crayon` | Pastel | Crayon |
+| 43 | `spray` | Sprey | Spray |
+| 44 | `glitter` | Sim | Glitter |
+| 45 | `neon` | Neon | Neon |
+| 46 | `undo` (*) | Geri al | Undo |
 <!-- END README TABLE main -->
 
 ### 5b. Manzara kelimeleri
@@ -122,16 +123,16 @@ Tablo README'nin iki tablosudur; numara kayıt sırasıdır. "Türkçe" sütunu 
 <!-- BEGIN README TABLE scene -->
 | # | Anahtar | Türkçe | English |
 |---|---|---|---|
-| 46 | `scene` | Manzara! | Scene! |
-| 47 | `word_sun` | Güneş | sun |
-| 48 | `word_house` | Ev | house |
-| 49 | `word_tree` | Ağaç | tree |
-| 50 | `word_flower` | Çiçek | flower |
-| 51 | `word_cloud` | Bulut | cloud |
-| 52 | `word_bird` | Kuş | bird |
-| 53 | `word_sky` | Gökyüzü | sky |
-| 54 | `word_grass` | Çimen | grass |
-| 55 | `word_river` | Nehir | river |
+| 47 | `scene` | Manzara! | Scene! |
+| 48 | `word_sun` | Güneş | sun |
+| 49 | `word_house` | Ev | house |
+| 50 | `word_tree` | Ağaç | tree |
+| 51 | `word_flower` | Çiçek | flower |
+| 52 | `word_cloud` | Bulut | cloud |
+| 53 | `word_bird` | Kuş | bird |
+| 54 | `word_sky` | Gökyüzü | sky |
+| 55 | `word_grass` | Çimen | grass |
+| 56 | `word_river` | Nehir | river |
 <!-- END README TABLE scene -->
 
 ## 6. İngilizce klipler
@@ -179,7 +180,7 @@ Komutlar depo kökünden çalışır. ffmpeg yoksa `brew install ffmpeg`.
 
 ## 9. İkinci aşama: kelime şeridinin İngilizce kelimeleri
 
-Yalnız İngilizce, 318 ayrı kelime, anahtar `word_<kelime>` (ör. `word_ice_cream`), metin
+Yalnız İngilizce, 449 ayrı kelime, anahtar `word_<kelime>` (ör. `word_ice_cream`), metin
 `tool/pages/catalog.json` içindeki `nameEn`. Kayıt gelene kadar cihazın çevrimdışı İngilizce sesi okur,
 bu yüzden acil değildir. Önce cihaz sesinin yanlış okuyabileceği kelimeler kaydedilir (Desert,
 Piñata, T-Rex, Yo-yo). O aşamada bu rehbere ayrı bir tablo eklenir ve aynı betik işler.
