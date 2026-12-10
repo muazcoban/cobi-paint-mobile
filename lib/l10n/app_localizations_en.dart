@@ -368,7 +368,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordCardDesc =>
-      'When a picture is finished, its English name appears in big letters. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.';
+      'When a picture is finished, its English name appears in large print. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.';
 
   @override
   String wordInEnglish(String word) {
@@ -390,7 +390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sayTogetherIntro =>
-      'These are the English names of the pictures your child has finished. Pick a word and say it together. Then point at the picture and ask: “What is it?”';
+      'These are the English names of the pictures your child has finished. Pick a word and say it together. Then point at the picture and ask: “What is this?”';
 
   @override
   String get sayTogetherDue => 'Good to say today';

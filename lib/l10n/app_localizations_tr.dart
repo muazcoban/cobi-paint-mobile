@@ -369,7 +369,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wordCardDesc =>
-      'Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.';
+      'Bir resim bitince adı İngilizce olarak iri harflerle, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.';
 
   @override
   String wordInEnglish(String word) {
@@ -391,7 +391,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sayTogetherIntro =>
-      'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is it?”';
+      'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is this?”';
 
   @override
   String get sayTogetherDue => 'Bugün söylemek için';

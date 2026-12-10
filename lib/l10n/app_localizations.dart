@@ -791,7 +791,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordCardDesc.
   ///
   /// In tr, this message translates to:
-  /// **'Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.'**
+  /// **'Bir resim bitince adı İngilizce olarak iri harflerle, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.'**
   String get wordCardDesc;
 
   /// Screen reader announcement when the word card appears
@@ -827,7 +827,7 @@ abstract class AppLocalizations {
   /// Say Together: the paragraph above the list, a suggestion for the parent
   ///
   /// In tr, this message translates to:
-  /// **'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is it?”'**
+  /// **'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is this?”'**
   String get sayTogetherIntro;
 
   /// Say Together: heading over the words due to come back today (no number)
