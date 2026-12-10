@@ -296,6 +296,7 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   /// rainbow, crayon (Büyük), spray, glitter, neon (Büyük), then stickers.
   /// No menu, no extra button; every state has its own glyph and its name.
   void _tapBrush(bool big) {
+    _closeWord();
     if (_tool != CanvasTool.marker && _tool != CanvasTool.sticker) {
       _selectTool(CanvasTool.marker);
       return;
@@ -335,6 +336,7 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   /// on or off. Büyük cycles off, two, four and six. The tool, the colour
   /// and the page stay as they are.
   void _tapMirror(bool big) {
+    _closeWord();
     unawaited(_sound.playClickSound());
     final next = big
         ? symmetryWays[(symmetryWays.indexOf(_symmetry) + 1) % symmetryWays.length]
@@ -361,6 +363,7 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   /// First tap picks the bucket; the next taps change its pattern. No menu,
   /// no extra button: the glyph, the badge and the VoiceOver name say which.
   void _tapFill(bool big) {
+    _closeWord();
     if (_tool != CanvasTool.fill) {
       _selectTool(CanvasTool.fill);
       return;
@@ -402,8 +405,8 @@ class _ColoringScreenState extends State<ColoringScreen> with WidgetsBindingObse
   }
 
   void _selectPaletteItem(int index, List<Color> colors) {
-    // VoiceOver's double tap is no touch outside the word card, so the
-    // controls close it themselves.
+    // VoiceOver's double tap is no touch outside the word card, so every
+    // control (palette, fill, brush, mirror, undo, redo) closes it itself.
     _closeWord();
     if (index < colors.length) {
       unawaited(_sound.playColorSelectSound());
