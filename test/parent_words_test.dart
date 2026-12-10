@@ -334,12 +334,15 @@ void main() {
       expect(word, [...word]..sort());
     });
 
-    testWidgets('has no heading over an empty group', (tester) async {
+    testWidgets('has no heading over an empty group, and none at all when nothing is due', (tester) async {
       seed([pages[0], pages[1]], {pages[0]: today, pages[1]: today});
       final app = await provider(tester);
       await openList(tester, app);
       expect(find.text('Good to say today'), findsNothing, reason: 'nothing is due');
-      expect(find.text('Other words'), findsOneWidget);
+      expect(find.text('Other words'), findsNothing, reason: '"other" with nothing above it would hang in the air');
+      for (final p in [pages[0], pages[1]]) {
+        expect(find.text(WordCard.wordOf(p)), findsOneWidget);
+      }
 
       seed([pages[0], pages[1]]);
       final fresh = await provider(tester);

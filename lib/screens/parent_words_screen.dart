@@ -150,7 +150,9 @@ class _ParentWordsScreenState extends State<ParentWordsScreen> {
               if (answer != null && answer.last && answer.ids.isEmpty) (_) => _NoVoiceNote(_silentNote(l10n)),
               if (_due.isNotEmpty) (_) => _Heading(l10n.sayTogetherDue),
               for (final page in _due) (_) => row(page),
-              if (_others.isNotEmpty) (_) => _Heading(l10n.sayTogetherOthers),
+              // "Other words" only means something under the due ones; alone
+              // it would hang in the air, so a list with nothing due has no heading.
+              if (_due.isNotEmpty && _others.isNotEmpty) (_) => _Heading(l10n.sayTogetherOthers),
               for (final page in _others) (_) => row(page),
             ];
             // The whole width scrolls; the content keeps a readable width
