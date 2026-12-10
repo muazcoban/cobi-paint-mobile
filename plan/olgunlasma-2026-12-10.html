@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olgunlaşma turu ve kelime şeridi</title>
+<style>
+:root {
+  --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f3f1ec; --text: #1f2328; --muted: #5d6470;
+  --border: #e2ded6; --accent: #d9480f; --accent-soft: #fff1e8; --link: #0b62c4;
+  --p0: #c92a2a; --p0-soft: #ffe9e9; --p1: #b35c00; --p1-soft: #fff3e0; --p2: #2f6f3e; --p2-soft: #e8f5ec;
+  --info: #1864ab; --info-soft: #e7f1fb; --code-bg: #f1efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --surface: #1d2024; --surface-2: #24282d; --text: #e8e6e3; --muted: #a3a9b3;
+    --border: #343a41; --accent: #ff8a4c; --accent-soft: #3a2418; --link: #6cb4ff;
+    --p0: #ff8787; --p0-soft: #3b1f1f; --p1: #ffb84d; --p1-soft: #3a2c16; --p2: #8ce99a; --p2-soft: #1d3324;
+    --info: #74c0fc; --info-soft: #182a3b; --code-bg: #26292e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+header.top h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+.meta { color: var(--muted); font-size: .92rem; }
+a { color: var(--link); }
+h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+p { margin: 8px 0 12px; }
+.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.callout.info { background: var(--info-soft); border-left-color: var(--info); }
+.callout ul { margin: 6px 0; padding-left: 20px; }
+.table-wrap { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font: .86em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-p0 { background: var(--p0-soft); color: var(--p0); }
+.b-p1 { background: var(--p1-soft); color: var(--p1); }
+.b-p2 { background: var(--p2-soft); color: var(--p2); }
+.b-ok { background: var(--p2-soft); color: var(--p2); }
+.b-info { background: var(--info-soft); color: var(--info); }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 16px 0 20px; }
+.flow .step { flex: 1 1 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+.flow .step strong { display: block; margin-bottom: 4px; }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 1.3rem; }
+details { margin: 8px 0 16px; }
+summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Olgunlaşma turu: inceleme, plan ve İngilizce kelime şeridi</h1>
+<p class="meta">10 Aralık 2026 · Cobi Paint · temel <code>7ff9c4c</code> (master, PR #20 sonrası) · dal <code>feat/kelime-karti</code> · inceleme beş ajanla (Fable), geliştirme Opus ile, onay bağımsız bir inceleme ajanıyla</p>
+</header>
+
+<div class="callout">
+<p><strong>Sonuç.</strong> Uygulamayı beş açıdan inceledim, 5 yaş altı ve 6–8 yaş kurallarını kıran bir şey bulmadım. Sahibin istediği kelime şeridini yaptım: çocuk bir sayfayı bitirince sayfanın İngilizce adı büyük yazıyla, altında Türkçesiyle çıkıyor ve cihazın internetsiz İngilizce sesiyle okunuyor. Ses yoksa yalnız yazı görünüyor. Kelimeler "Kelimelerim" ekranında toplanıyor. 336 sayfanın adını tek tek gözden geçirdim; 91 sayfada emoji setinin tarif adı yerine çocuğun söylediği kelimeyi koydum ("Lady beetle" yerine "Ladybug", "Sheaf of rice" yerine "Wheat").</p>
+<p>Aynı dalda on düzeltme var. En önemlileri: Android'de ödemesi tamamlanmamış satın alma Tam Sürüm'ü açıyordu; Ebeveyn alanı uygulama arka plandan dönünce kapısız açık kalıyordu; sayfadan çıkarken süren kayıt beklenmiyordu. Testler 289'dan 336'a çıktı, hepsi geçiyor; <code>flutter analyze</code> temiz.</p>
+<p><strong>Cihazda denenmedi.</strong> Konuşma köprüsü iOS simülatörü ve Android için derleniyor, ama sesi bir cihazda dinlemedim. Ayrıntı 11. bölümde.</p>
+</div>
+
+<h2>1. Yöntem</h2>
+<p>İnceleme, <code>7ff9c4c</code> commit'inin salt okunur bir kopyasında beş ayrı ajanla yapıldı. Her ajan yalnız kendi alanına baktı ve bulgusunu dosya ve satırla verdi:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ajan</th><th>Alan</th><th>Kaynaklar</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>3–8 yaş kullanılabilirlik, Apple HIG, Apple Kids (44×44 pt, Dynamic Type, VoiceOver, Reduce Motion, iPad)</td><td>HIG sayfalarının güncel JSON sürümleri: Accessibility (9 Haziran 2025), Buttons (16 Aralık 2025), Layout (9 Eylül 2026), Typography, Motion, Playing audio, VoiceOver, Multitasking; developer.apple.com/kids; App Review 1.3, 5.1.4, 2.1</td></tr>
+<tr><td>B</td><td>Öğretici içerik: sayfa adları, kelime kartı için dil ve telaffuz</td><td><code>tool/pages/catalog.json</code>, 117 sayfanın çizimi</td></tr>
+<tr><td>C</td><td>Baskı kurmadan geri dönüş: çıkartma, albüm, Kelimelerim</td><td>developer.apple.com/kids, Play Families ve Teacher Approved, Radesky 2022, UNICEF-LEGO RITEC</td></tr>
+<tr><td>D</td><td>Teknik olgunluk: test, kapsam, performans, bağımlılık, TTS seçenekleri</td><td><code>flutter analyze</code>, <code>flutter test</code>, kapsam ölçümü, eklenti kaynakları</td></tr>
+<tr><td>E</td><td>Hata taraması</td><td><code>lib/</code> altındaki bütün Dart kodu, <code>MainActivity.kt</code>, <code>AppDelegate.swift</code>, satın alma eklentisi kaynakları</td></tr>
+</tbody></table></div>
+<p>Satır numaraları <code>7ff9c4c</code>'ye göredir. "Bu tur" sütunundaki düzeltmeler bu daldadır.</p>
+
+<h2>2. Sahip kararı: kelime şeridi kurul şartlarını bu özellik için değiştirir</h2>
+<p>Kurul kararlarında üç şart bu özellikle çelişiyordu: çocuk ekranında yazı yok (Manzara, 5 Kasım), yalnız kaydedilmiş insan sesi (<code>tool/voice/README.md</code>), bitişte hiçbir şey sayılmaz ve biriktirilmez (P8 şart 12, 8 Kasım). Kelime şeridi sahibin isteğidir, kurul oyu değildir. Bu yüzden kararı kayda geçirdim ve sınırlarını yazdım:</p>
+<ul>
+<li>Değişen: bitmiş sayfada İngilizce kelime yazılı görünür; kayıt yoksa cihazın internetsiz İngilizce sesi okur; kelimeler Kelimelerim'de durur.</li>
+<li>Değişmeyen: sayaç yok, toplam yok, boş yuva yok, "kaç kaldı" yok, rozet yok, sınav yok, "sonraki sayfa" yok. Kilitli sayfaların kelimesi görünmez. Ağ isteyen ses hiç kullanılmaz.</li>
+<li>Mağaza metni "İngilizce adını görür ve duyar" der; "İngilizce öğretir" demez.</li>
+</ul>
+<p>Kayıt yerleri: <code>.claude/skills/cobi-toddler-ux/SKILL.md</code> (yeni madde), <code>tool/voice/README.md</code> ve <code>tool/voice/kayit-rehberi.md</code> (istisna paragrafı). Kurul JSON dosyalarına dokunmadım; onlar o günün oylarının kaydı.</p>
+
+<h2>3. Kelime şeridi ve Kelimelerim</h2>
+<div class="flow">
+<div class="step"><strong>Sayfa biter</strong>Her parmak büyüklüğündeki alan boyalı; konfeti ve nefes animasyonu.</div>
+<div class="arrow">→</div>
+<div class="step"><strong>1,1 sn sonra</strong>Sayfa hâlâ bitmişse (arada geri alma yoksa) şerit gelir. Ebeveyn anahtarı kapalıysa gelmez.</div>
+<div class="arrow">→</div>
+<div class="step"><strong>Ses</strong>Paketteki <code>word_&lt;kelime&gt;</code> kaydı → cihazın internetsiz İngilizce sesi → ses yoksa yalnız yazı. VoiceOver açıksa VoiceOver İngilizce sesle okur.</div>
+<div class="arrow">→</div>
+<div class="step"><strong>Kelimelerim</strong>Kelime listenin başına geçer. Ana ekranda son kategoriden sonra bir kart çıkar.</div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Konu</th><th>Karar</th><th>Gerekçe</th></tr></thead>
+<tbody>
+<tr><td>Biçim</td><td>Pencere değil şerit: resmin alt kenarında beyaz şerit, telefonda 88 pt, iPad'de 128 pt, en çok 560 pt geniş</td><td>Ajan A önerisi. Geri al, ev ve palet hep erişilebilir; çocuk boyamayı sürdürebilir.</td></tr>
+<tr><td>Kapatma</td><td>Kapat düğmesi ve zamanlayıcı yok; şerit dışındaki ilk dokunuş kapatır ve geldiği işi de yapar (<code>TapRegion</code>)</td><td>3 yaş için ikinci bir hedef yok; bekleme yok.</td></tr>
+<tr><td>Tekrar dinleme</td><td>Şeridin tamamı düğme; sarı hoparlör yalnız ses varken görünür</td><td>Büyük hedef; ses yoksa düğme gibi görünmez.</td></tr>
+<tr><td>Yazı</td><td>İngilizce 34 pt (iPad 56), Türkçe 20 pt (iPad 28), <code>#2D3142</code> beyaz üstünde; İngilizce uygulamada tek satır; iki dilde aynı yazılan adda (Koala) ikinci satır yok</td><td>Okunaklı; büyük metin boyunda şerit büyümez, yazı küçülür.</td></tr>
+<tr><td>Büyük harf</td><td>Baş harf büyük ("Elephant")</td><td>Sahibin örneği. Ajan B küçük harf önerdi (Türkçe okuyan "Ice"daki I'yı ı okuyabilir); sonraki tura not edildi.</td></tr>
+<tr><td>Ses yolu</td><td>Kendi platform kanalımız <code>cobi.paint/speech</code>: iOS <code>AVSpeechSynthesizer</code>, Android <code>TextToSpeech</code> yalnız kurulu ve ağ istemeyen seslerle; yeni paket yok</td><td>Ajan D karşılaştırması: <code>flutter_tts</code> Android'de ağ isteyen sesi elemiyor; çevrimdışı zorlamayı zaten yerel kodda yazmak gerekiyordu.</td></tr>
+<tr><td>Kayıt anahtarı</td><td><code>word_&lt;kelime&gt;</code> (ör. <code>word_ice_cream</code>), yalnız İngilizce</td><td>Aynı kelimeli sayfalar (iki balina) ve Manzara modu (<code>word_tree</code>) aynı kaydı paylaşır. 336 sayfada 323 ayrı kelime.</td></tr>
+<tr><td>Kelimelerim</td><td>Her İngilizce kelime için bir kart, çocuğun kendi resmiyle; dokununca söyler; en yeni başta</td><td>Ajan C: kendi resminin sesli duvarı. Sayaç, boş yuva, kilitli kelime yok.</td></tr>
+<tr><td>Mevcut kullanıcı</td><td>Güncellemeden sonra Kelimelerim daha önce bitirilmiş resimlerle başlar</td><td>Ajan D önerisi; <code>isCompleted</code> alanı yazılıyor ama okunmuyordu.</td></tr>
+<tr><td>Ebeveyn anahtarı</td><td>"İngilizce kelime kartı", varsayılan açık; kapalıyken şerit de Kelimelerim kartı da görünmez</td><td>Ebeveyn tercihi.</td></tr>
+</tbody></table></div>
+
+<h3>Apple HIG ve Kids denetimi</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Konu</th><th>Durum</th><th>Ayrıntı</th></tr></thead>
+<tbody>
+<tr><td>Dokunma hedefi (en az 44×44 pt)</td><td><span class="badge b-ok">uyumlu</span></td><td>Şeridin tamamı hedef (88×en az 300 pt). Kelimelerim kartları ızgara hücresi boyunda. Testte <code>iOSTapTargetGuideline</code> geçiyor.</td></tr>
+<tr><td>Güvenli alan</td><td><span class="badge b-ok">uyumlu</span></td><td>Şerit tuval yuvasının içinde, <code>SafeArea</code> altında; hiçbir düğmenin üstüne binmiyor (testte geri al düğmesiyle çakışmıyor).</td></tr>
+<tr><td>Renk kontrastı</td><td><span class="badge b-ok">uyumlu</span></td><td><code>#2D3142</code> beyaz üstünde yaklaşık 12:1; testte <code>textContrastGuideline</code> geçiyor.</td></tr>
+<tr><td>Dynamic Type</td><td><span class="badge b-info">gerekçeli sapma</span></td><td>Şerit sabit yükseklikte; en büyük boyda yazı alanına sığacak kadar küçülür, hiç kesilmez. Gerekçe: şerit büyürse resmi örter. Test: 375×667 pt ve 13 inç iPad, %100 ve %200.</td></tr>
+<tr><td>Reduce Motion</td><td><span class="badge b-ok">uyumlu</span></td><td>Kayma yerine 150 ms solma.</td></tr>
+<tr><td>VoiceOver</td><td><span class="badge b-ok">uyumlu</span></td><td>Tek düğüm; İngilizce kelime <code>LocaleStringAttribute(en-US)</code> ile İngilizce sesle; Türkçe ad değer, "Tekrar dinle" ipucu. Şerit gelince duyuru yapılır, cihaz sesi aynı anda konuşmaz.</td></tr>
+<tr><td>Standart jestler</td><td><span class="badge b-ok">uyumlu</span></td><td>Yalnız dokunma; yeni jest yok.</td></tr>
+<tr><td>Ses ve haptik</td><td><span class="badge b-info">gerekçeli sapma</span></td><td>Uygulamanın ses oturumu ambient: iOS'ta Sessiz anahtarı açıkken kelime de duyulmaz, uygulamanın öbür sesleri gibi. Efekt sesi anahtarı kelimeyi de susturur. Yeni haptik yok. Cihazda dinlenmedi.</td></tr>
+<tr><td>iPad, yön, çoklu pencere</td><td><span class="badge b-ok">uyumlu</span></td><td>iPad'de 128 pt; dört yön ve dar Split View bölmesi mevcut testlerde. Pencereli kip (A4) sonraki tura kaldı.</td></tr>
+<tr><td>Kids: ağ, veri, dış bağlantı, reklam</td><td><span class="badge b-ok">uyumlu</span></td><td>Ağ yok (Android'de ağ isteyen ses elenir), veri toplanmaz, kelime listesi cihazda <code>SharedPreferences</code> içinde; dış bağlantı ve satın alma yok.</td></tr>
+</tbody></table></div>
+
+<h2>4. Bu turda yapılanlar</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Kalem</th><th>Kaynak bulgu</th><th>Ne değişti</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Kelime şeridi ve Kelimelerim</td><td>Sahip isteği</td><td>Bölüm 3</td><td><code>test/word_card_test.dart</code>, <code>test/my_words_test.dart</code>, <code>test/widgets/word_card_layout_test.dart</code>, <code>test/services/speech_service_test.dart</code></td></tr>
+<tr><td>Sayfa adları</td><td>B1, B3, B4, C5</td><td>91 sayfa; bölüm 6</td><td><code>test/builtin_images_test.dart</code>: en çok 3 kelime ve 18 harf, "with/of/face" yok</td></tr>
+<tr><td>Tuval bitişte sıfırdan kuruluyordu</td><td>E3</td><td>Nefes animasyonu çocuğu <code>GlobalKey</code> ile taşıyor; yakınlaştırma korunuyor</td><td><code>test/widgets/liveliness_test.dart</code></td></tr>
+<tr><td>Ödemesi tamamlanmamış Play satın alması kilit açıyordu</td><td>E1 (P0, Android)</td><td>Yalnız ödenmiş Play satın alması açar; ödenmemiş olan "onay bekliyor" gösterir</td><td><code>test/services/purchase_service_test.dart</code></td></tr>
+<tr><td>Uygulama kapalıyken tamamlanan Play satın alması gelmiyordu</td><td>E2</td><td>Android'de açılışta bir kez sessiz geri yükleme</td><td>aynı dosya</td></tr>
+<tr><td>Mağaza hatasında Tam Sürüm ekranı sonsuz dönüyordu</td><td>D2</td><td>Hata "mağazaya ulaşılamıyor" ve "Tekrar dene"ye düşer</td><td>aynı dosya</td></tr>
+<tr><td>Ebeveyn alanı arka plandan dönünce açık kalıyordu</td><td>A3, E6</td><td>Uygulama gizlenince alan, içinden açılan sayfalarla kapanır; ödeme sayfası açıkken kapanmaz</td><td><code>test/widgets/grown_up_area_guard_test.dart</code></td></tr>
+<tr><td>Sayfadan çıkarken süren kayıt beklenmiyordu</td><td>E5, D3</td><td><code>flush()</code> süren kaydı ve ardındakini bekler; <code>doc.json</code> resimlerden önce yazılır</td><td><code>test/artwork_autosaver_test.dart</code> (eski kodda kalıyor)</td></tr>
+<tr><td>Tek bozuk kayıt galeriyi boşaltıyordu</td><td>D4</td><td>Kayıt başına toleranslı okuma; okunamayan metin bir kez yedek anahtara kopyalanır; ayar ve içe aktarılan sayfa da toleranslı</td><td><code>test/services/storage_service_test.dart</code></td></tr>
+<tr><td>iOS güncellemesinden sonra içe aktarılan sayfalar açılmıyordu</td><td>E4</td><td>Eski mutlak yol dosya adıyla bugünkü <code>imported/</code> klasöründe bulunur; boş sayfa yazdırma da dosyadan okur</td><td>aynı dosya</td></tr>
+<tr><td>Son boyanan resim başta değildi</td><td>C10-A</td><td>Kaydetmek resmi listenin başına taşır; liste <code>updatedAt</code>'e göre okunur</td><td>aynı dosya</td></tr>
+<tr><td>VoiceOver kartları iki kez okuyordu</td><td>A6</td><td>Etiketli kart tek düğüm; uzun basma eylemi düğümde</td><td><code>test/widgets/kid_controls_test.dart</code> (eski kodda kalıyor)</td></tr>
+<tr><td>Kategori ızgarası sayfaları tam boy çözüyordu</td><td>D6</td><td>Kartta 512 px</td><td><code>test/category_screen_test.dart</code></td></tr>
+<tr><td>Paylaşım konusu ve yazdırma adı her dilde Türkçeydi</td><td>E10, D10</td><td>Uygulamanın dilindeki sayfa adı</td><td><code>test/app_test.dart</code></td></tr>
+</tbody></table></div>
+<p><strong>Paket.</strong> Yeni paket yok. <code>in_app_purchase_android</code> zaten <code>in_app_purchase</code> üzerinden uygulamadaydı; Play satın almasının ödeme durumunu okumak için <code>pubspec.yaml</code>'a kilitli sürümüyle (<code>0.5.0</code>) adıyla yazıldı.</p>
+
+<h2>5. Bulgular</h2>
+<p>Önem: <span class="badge b-p0">P0</span> mağaza reddi, para ya da güvenlik; <span class="badge b-p1">P1</span> çocuğun ya da ebeveynin gördüğü hata, veri kaybı riski; <span class="badge b-p2">P2</span> iyileştirme.</p>
+
+<h3>A. Kullanılabilirlik, HIG ve Kids</h3>
+<p>Mağaza onayını düşürecek kod bulgusu yok. Uyumlu bulunanlar: dokunma hedefleri, çocuk ekranlarında güvenli alan, %200 metin sınırı, ambient ses, haptik, ebeveyn kapısı, dış bağlantıların kapı arkasında olması, iPad'de dört yön.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kimlik</th><th>Önem</th><th>Bulgu</th><th>Kanıt</th><th>Bu tur</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td><span class="badge b-p0">P0</span></td><td>Kelime anının sesi yok: <code>VoiceService</code> yalnız kayıt çalar, pakette kayıt yok</td><td><code>voice_service.dart:8-11,60</code></td><td>Yapıldı: cihaz sesi köprüsü</td></tr>
+<tr><td>A2</td><td><span class="badge b-p1">P1</span></td><td>Üç kurul şartı değişiyor; sahip kararı kayda geçmeli</td><td><code>kurul-2026-11-08.json:302-312</code></td><td>Yapıldı: bölüm 2</td></tr>
+<tr><td>A3</td><td><span class="badge b-p1">P1</span></td><td>Ebeveyn alanı arka plandan dönünce açık</td><td><code>parents_screen.dart:19,45,189</code></td><td>Yapıldı</td></tr>
+<tr><td>A4</td><td><span class="badge b-p1">P1</span></td><td>iPadOS pencereli kipte ev düğmesi pencere denetimlerinin altında kalabilir; çok dar pencerede palet hücresi 44 pt altına iner (doğrulanmadı)</td><td><code>kid_palette.dart:83</code></td><td>Sonraki tur</td></tr>
+<tr><td>A5</td><td><span class="badge b-p1">P1</span></td><td>Kapı "bir büyüğüne sor" demiyor; <code>gate</code> kaydı yok</td><td><code>parental_gate.dart:22-26</code></td><td>Sonraki tur (kayıt)</td></tr>
+<tr><td>A6</td><td><span class="badge b-p2">P2</span></td><td>VoiceOver ana ekran kartlarını çift okur; başlıklar <code>header</code> değil</td><td><code>kid_button.dart:258</code></td><td>Çift okuma yapıldı; başlıklar sonraki tur</td></tr>
+<tr><td>A7</td><td><span class="badge b-p2">P2</span></td><td>Reduce Motion açıkken sayfa geçişleri yandan kayar</td><td><code>app_theme.dart:153-253</code></td><td>Sonraki tur</td></tr>
+<tr><td>A8</td><td><span class="badge b-p2">P2</span></td><td>Kapıda yanlış cevabın tek işareti sallanma; Reduce Motion'da işaret yok</td><td><code>parental_gate.dart:123-131,174</code></td><td>Sonraki tur</td></tr>
+<tr><td>A9</td><td><span class="badge b-p2">P2</span></td><td>Ebeveynler, Gizlilik, Tam Sürüm ekranlarında yatay güvenli alan yok</td><td><code>parents_screen.dart:33-34,254-255</code></td><td>Sonraki tur</td></tr>
+<tr><td>A10</td><td><span class="badge b-p2">P2</span></td><td>Yüklenemeyen sayfada üzgün yüz 1,9:1 kontrast, etiket yok</td><td><code>coloring_screen.dart:728-730</code></td><td>Sonraki tur</td></tr>
+</tbody></table></div>
+
+<h3>B. Öğretici içerik</h3>
+<p>336 adın 243'ü olduğu gibi kalabiliyordu; 93'ünde sorun vardı, 49'u düzeltilmeliydi. Uygunsuz sayfa yok. İleri düzey ama doğru 22 ad (Dodo, Mammoth, Banjo, Milky Way, Piñata gibi) değişmedi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kimlik</th><th>Önem</th><th>Bulgu</th><th>Bu tur</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td><span class="badge b-p0">P0</span></td><td><code>nameEn</code> kelime kartına hazır değil; aynı emojiye iki ad (çıkartmada "ladybug", sayfada "Lady beetle")</td><td>Yapıldı</td></tr>
+<tr><td>B2</td><td><span class="badge b-p0">P0</span></td><td>TTS dili ve çevrimdışılığı tanımsız; Türkçe ses İngilizce kelimeyi Türkçe okur</td><td>Yapıldı: <code>en-US</code>, yalnız kurulu ses</td></tr>
+<tr><td>B3</td><td><span class="badge b-p1">P1</span></td><td>Yazım: küçük harf, çizim çoğulsa çoğul; özel adlar büyük</td><td>Çoğul yapıldı; küçük harf sonraki tur (sahip örneği büyük harf)</td></tr>
+<tr><td>B4</td><td><span class="badge b-p1">P1</span></td><td>En çok iki kelime; İngilizce arayüzde ikinci satır yok; iki dil aynıysa ikinci satır yok</td><td>Yapıldı</td></tr>
+<tr><td>B5</td><td><span class="badge b-p1">P1</span></td><td>Cihaz sesinin yanlış okuyabileceği kelimeler: dove, desert, bow; Piñata, T-Rex, Yo-yo</td><td>"bow" yerine "ribbon" kaldı; dinleme sonraki tur</td></tr>
+<tr><td>B6</td><td><span class="badge b-p1">P1</span></td><td>Kelimelerim biriktirme yemine dönebilir</td><td>Yapıldı: sayaç ve boş yuva yok</td></tr>
+<tr><td>B7</td><td><span class="badge b-p1">P1</span></td><td>Yalnız spreyle boyanan sayfa bitmez, kelime duyulmaz</td><td>Sonraki tur</td></tr>
+<tr><td>B8</td><td><span class="badge b-p1">P1</span></td><td>Renk adları İngilizce de söylenebilir (ebeveyn ayarı)</td><td>Sonraki tur</td></tr>
+<tr><td>B9</td><td><span class="badge b-p2">P2</span></td><td>İngilizce çeşidi karışık (lorry, fire engine, doughnut)</td><td>Yapıldı: ABD yazımı</td></tr>
+<tr><td>B10</td><td><span class="badge b-p2">P2</span></td><td>Şekil sayfaları yok</td><td>Sonraki tur</td></tr>
+<tr><td>B12</td><td><span class="badge b-p2">P2</span></td><td>Belgeler yeni kararla çelişiyor</td><td>Yapıldı</td></tr>
+</tbody></table></div>
+
+<h3>C. Baskı kurmadan geri dönüş</h3>
+<p>Baskı kuran ya da Families kurallarına aykırı öğe yok (C1). Biten sayfaya ödül çıkartması önerilmedi: beklenen somut ödül iç motivasyonu düşürür ve kurulun veto çizgisine girer (C9).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kimlik</th><th>Önem</th><th>Bulgu</th><th>Bu tur</th></tr></thead>
+<tbody>
+<tr><td>C2</td><td><span class="badge b-p1">P1</span></td><td>Kelimelerim çocuğun kendi resmi ve kelimesi olsun; sahip kararı kayda</td><td>Yapıldı</td></tr>
+<tr><td>C3</td><td><span class="badge b-p0">P0</span></td><td>Sayaç, boş yuva, "kaç kaldı" baskı kurar; ücretsiz sürümde dolaylı satın alma yemi olur</td><td>Yapıldı: yalnız kazanılan kelimeler</td></tr>
+<tr><td>C4</td><td><span class="badge b-p0">P0</span></td><td>Ses kaynağı yok; cihaz sesi kurul kararıyla çelişir</td><td>Yapıldı: sahip kararı</td></tr>
+<tr><td>C5</td><td><span class="badge b-p1">P1</span></td><td>98 ad çok kelimeli; aynı kelimeli sayfalar tek kart olsun</td><td>Yapıldı</td></tr>
+<tr><td>C6</td><td><span class="badge b-p1">P1</span></td><td>Bitiş anı dokunuşu engellememeli; bitmiş sayfa yeniden açılıp bitirilince an tekrar çalar</td><td>Yapıldı (tekrar çalması bilerek: kelime yeniden duyulur, liste küme)</td></tr>
+<tr><td>C7</td><td><span class="badge b-p1">P1</span></td><td>Gökkuşağı, sprey, sim, neon ile boyanan sayfa bitmez</td><td>Sonraki tur (karar gerekir)</td></tr>
+<tr><td>C8</td><td><span class="badge b-p1">P1</span></td><td>Giriş yeri: ana ekran üst satırını bölmek kurul oyu ister</td><td>Izgaranın sonuna kart kondu, hiçbir kart yer değiştirmedi</td></tr>
+<tr><td>C10</td><td><span class="badge b-p1">P1</span></td><td>Ana ekran kartı son boyananı değil son oluşturulanı gösteriyor</td><td>A seçeneği yapıldı; B (kart resmi doğrudan açsın) oy ister</td></tr>
+<tr><td>C12</td><td><span class="badge b-p2">P2</span></td><td>Yazdırmada sayfa altına kelime</td><td>Sonraki tur</td></tr>
+</tbody></table></div>
+
+<h3>D. Teknik olgunluk</h3>
+<p>Ölçümler (temel commit): <code>flutter analyze</code> 0 bulgu; 289 test, hepsi geçiyor (77 sn, 37 dosya); satır kapsamı %87,1 (4.101 / 4.706). <code>COBI_IAP=true</code> ile 284 geçiyor, 5 kalıyor. Paketlenen varlık 5,59 MB: sayfalar 2,56 MB, <code>app_icon.png</code> 1,34 MB, <code>images/categories</code> 1,14 MB. <code>lib/</code> içinde ağ kodu yok.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kimlik</th><th>Önem</th><th>Bulgu</th><th>Kanıt</th><th>Bu tur</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td><span class="badge b-p1">P1</span></td><td>Mağaza yapılandırması (<code>COBI_IAP=true</code>) testlerde hiç koşmuyor</td><td><code>purchase_service.dart:22</code>, <code>.github/workflows/ci.yml:28</code></td><td>Sonraki tur</td></tr>
+<tr><td>D2</td><td><span class="badge b-p1">P1</span></td><td>Mağaza çağrısı hata atarsa Tam Sürüm ekranı sonsuz döner</td><td><code>full_version_screen.dart:38-47</code></td><td>Yapıldı</td></tr>
+<tr><td>D3</td><td><span class="badge b-p1">P1</span></td><td>Süren kayıt beklenmiyor (E5 ile aynı)</td><td><code>artwork_autosaver.dart:56-62</code></td><td>Yapıldı</td></tr>
+<tr><td>D4</td><td><span class="badge b-p1">P1</span></td><td>Tek bozuk kayıt bütün eser listesini düşürür</td><td><code>storage_service.dart:79-88</code></td><td>Yapıldı</td></tr>
+<tr><td>D5</td><td><span class="badge b-p1">P1</span></td><td>Bölge önbelleği sıkıştırılmamış ve sınırsız: sayfa başına 2,1 MB (gzip ile 9,8 KB); 336 sayfa 705 MB eder</td><td><code>region_service.dart:30-65</code></td><td>Sonraki tur</td></tr>
+<tr><td>D6</td><td><span class="badge b-p1">P1</span></td><td>Kategori ızgarası sayfayı tam boy çözüyor (kart başına 4,2 MB)</td><td><code>category_screen.dart:141-149</code></td><td>Yapıldı</td></tr>
+<tr><td>D7</td><td><span class="badge b-p2">P2</span></td><td>Her değişiklikten sonra tam kayıt: 200 çizgide 408 ms (test makinesi)</td><td><code>artwork_renderer.dart:28-31</code></td><td>Sonraki tur</td></tr>
+<tr><td>D8</td><td><span class="badge b-p2">P2</span></td><td>Paketin %44'ü simge ve kullanılmayan resim</td><td><code>pubspec.yaml:55-64</code></td><td>Sonraki tur</td></tr>
+<tr><td>D9</td><td><span class="badge b-p2">P2</span></td><td>Test boşlukları: <code>ArtworkAutosaver</code>, <code>AppProvider</code>, <code>ShareService</code></td><td>kapsam dosyası</td><td><code>ArtworkAutosaver</code> ve <code>AppProvider</code> testleri eklendi</td></tr>
+<tr><td>D10</td><td><span class="badge b-p2">P2</span></td><td>Kayıt adı hep Türkçe (E10 ile aynı)</td><td><code>artwork_autosaver.dart:95</code></td><td>Yapıldı</td></tr>
+<tr><td>D11</td><td><span class="badge b-p2">P2</span></td><td>56 paketin yeni sürümü var; Play Billing INTERNET izni ekliyor; kullanılmayan <code>FileProvider</code></td><td><code>AndroidManifest.xml:36-45</code></td><td>Sonraki tur</td></tr>
+</tbody></table></div>
+
+<h3>E. Hata taraması</h3>
+<p>Ana akışta çökme yok; boyama motoru, geri al ve yinele, dosya yazımı sağlam. İki ARB dosyası eşit.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kimlik</th><th>Önem</th><th>Bulgu</th><th>Kanıt</th><th>Bu tur</th></tr></thead>
+<tbody>
+<tr><td>E1</td><td><span class="badge b-p0">P0</span></td><td>Android'de "Geri yükle" ödemesi bekleyen satın almayı Tam Sürüm sayar</td><td><code>purchase_service.dart:88-91</code></td><td>Yapıldı</td></tr>
+<tr><td>E2</td><td><span class="badge b-p1">P1</span></td><td>Android'de uygulama kapalıyken tamamlanan satın alma açılışta gelmez</td><td><code>purchase_service.dart:65-82</code></td><td>Yapıldı</td></tr>
+<tr><td>E3</td><td><span class="badge b-p1">P1</span></td><td>Resim bitince tuval sıfırdan kurulur; yakınlaştırma sıfırlanır</td><td><code>liveliness.dart:177,199,200</code></td><td>Yapıldı</td></tr>
+<tr><td>E4</td><td><span class="badge b-p1">P1</span></td><td>iOS'ta içe aktarılan sayfalar mutlak yolla okunuyor</td><td><code>category_screen.dart:147-149</code></td><td>Yapıldı</td></tr>
+<tr><td>E5</td><td><span class="badge b-p1">P1</span></td><td>Süren kayıt beklenmiyor; <code>doc.json</code> resimlerden sonra yazılıyor</td><td><code>artwork_autosaver.dart:58-83</code></td><td>Yapıldı</td></tr>
+<tr><td>E6</td><td><span class="badge b-p1">P1</span></td><td>Ebeveyn alanı arka plandan dönünce açık (A3 ile aynı)</td><td><code>home_screen.dart:93-96</code></td><td>Yapıldı</td></tr>
+<tr><td>E7</td><td><span class="badge b-p2">P2</span></td><td>Kapının 20 sn zamanlayıcısı ikinci kez <code>pop</code> çağırabilir</td><td><code>parental_gate.dart:87-89,162</code></td><td>Sonraki tur</td></tr>
+<tr><td>E8</td><td><span class="badge b-p2">P2</span></td><td>iOS'ta Ask to Buy reddinde "onay bekliyor" takılır</td><td><code>purchase_service.dart:92-96</code></td><td>Sonraki tur</td></tr>
+<tr><td>E9</td><td><span class="badge b-p2">P2</span></td><td>"Geri yükle" bir şey bulamazsa sessiz kalır</td><td><code>full_version_screen.dart:108-112</code></td><td>Sonraki tur</td></tr>
+<tr><td>E10</td><td><span class="badge b-p2">P2</span></td><td>Paylaşım konusu ve yazdırma adı her dilde Türkçe</td><td><code>my_artworks_screen.dart:231-280</code></td><td>Yapıldı</td></tr>
+<tr><td>E11</td><td><span class="badge b-p2">P2</span></td><td>İpucu halkası hedeften kayar</td><td><code>idle_hint.dart:45</code></td><td>Sonraki tur</td></tr>
+</tbody></table></div>
+<details><summary>Olası bulgular (senaryosu kanıtlanmadı)</summary>
+<ul>
+<li>Eski kullanıcı hakkı yalnız cihaz ayarlarında: silip yeniden kuran 2.3.0 kullanıcısı 80 sayfaya düşer. Kalıcı çözüm StoreKit'in <code>AppTransaction.originalAppVersion</code> değeri; küçük bir Swift kanalı ister.</li>
+<li>Kayıtlı fırça çizgilerinin bölge numarası, algoritma sürümü değişirse yeniden eşlenmiyor. Bugün tetikleyici yok.</li>
+<li><code>doc.json</code> okunamazsa sayfa boş açılır; ilk dokunuş eski resmin üstüne yazar.</li>
+<li>Minik modda tuvalde duran avuç sonraki dokunuşları kapatır (Ç5 kararının sınırında).</li>
+<li>iOS'ta arka plana geçerken başlayan kayıt GPU ister; bu turda <code>doc.json</code> önce yazıldığı için çizim verisi korunuyor.</li>
+</ul>
+</details>
+
+<h2>6. Sayfa adları</h2>
+<p>Ajan B 336 sayfanın adını çizimlere bakarak tek tek denetledi ve 93 satırlık bir tablo çıkardı. Bu tabloyu kendim gözden geçirip kararı verdim. 88 öneriyi uyguladım, 5'ini bilerek uygulamadım (Tropical fish, Hibiscus, Tangerine, Ribbon, Flying disc: ya doğru ya da önerilen kelime eşyazımlı). Tablo dışında 3 sayfayı da düzelttim: "Sosisli sandviç" yerine "Sosisli", "Racing car" yerine "Race car", "Tennis" yerine "Tennis ball / Tenis topu". Toplam 91 sayfa.</p>
+<ul>
+<li>Kaynak: <code>tool/pages/catalog.json</code>. Dart dosyası üreticiyle yeniden yazıldı: <code>python3 tool/pages/build_pages.py --names-only</code> (yeni seçenek: sayfaları yeniden çizmeden yalnız adları yazar).</li>
+<li>Sonuç: 334 kelimelik sayfanın 287'si tek kelime, 47'si iki kelime; üç kelimeli yalnız "Sun and cloud" ve "Sun and rain". 321 ayrı İngilizce kelime; 14 kelime iki ya da üç sayfada ortak (whale, apple, umbrella gibi), Kelimelerim'de tek kart olur.</li>
+<li>Mağaza metinlerindeki (<code>store_listing.md</code>) örnek adlara dokunmadım.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Sayfa</th><th>Eski (EN / TR)</th><th>Uygulanan (EN / TR)</th><th>Ajan B</th><th>Gerekçe (ajan B)</th></tr></thead>
+<tbody>
+<tr><td><code>animals_1f41d</code></td><td>Honeybee / Bal arısı</td><td>Bee / Arı</td><td><span class="badge b-p1">düzelt</span></td><td>Temel kelime &quot;bee/arı&quot;; &quot;honeybee&quot; tür adı.</td></tr>
+<tr><td><code>animals_1f41e</code></td><td>Lady beetle / Uğur böceği</td><td>Ladybug / Uğur böceği</td><td><span class="badge b-p1">düzelt</span></td><td>CLDR adı. Uygulamanın kendi çıkartması aynı böceğe &quot;ladybug&quot; diyor (stickers.dart:25). İngiltere: ladybird.</td></tr>
+<tr><td><code>animals_1f420</code></td><td>Tropical fish / Tropikal balık</td><td>değişmedi</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Çizimde sıradan yuvarlak balık; &quot;tropical&quot; niteleyicisi çocuk için boş.</td></tr>
+<tr><td><code>animals_1f423</code></td><td>Hatching chick / Yumurtadan çıkan civciv</td><td>Chick / Civciv</td><td><span class="badge b-p1">düzelt</span></td><td>TR 23 harf, listenin en uzun adı. Öğretilecek kelime &quot;chick/civciv&quot;.</td></tr>
+<tr><td><code>animals_1f433</code></td><td>Spouting whale / Su püskürten balina</td><td>Whale / Balina</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Spouting&quot; CLDR niteleyicisi; çocuk &quot;whale&quot; der.</td></tr>
+<tr><td><code>animals_1f43f</code></td><td>Chipmunk / Sincap</td><td>Squirrel / Sincap</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;sincap&quot; = squirrel; &quot;chipmunk&quot; Türkçede çizgili sincap. Resim fındık tutan sincap (PNG&#x27;ye baktım).</td></tr>
+<tr><td><code>animals_1f995</code></td><td>Sauropod / Soropod</td><td>Dinosaur / Dinozor</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Sauropod/soropod&quot; bilim terimi. &quot;Dinosaur&quot; hiçbir sayfada yok.</td></tr>
+<tr><td><code>animals_1f98f</code></td><td>Rhinoceros / Gergedan</td><td>Rhino / Gergedan</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>10 harf, 4 hece; çocuk kitaplarında &quot;rhino&quot;.</td></tr>
+<tr><td><code>animals_1f99b</code></td><td>Hippopotamus / Hipopotam</td><td>Hippo / Hipopotam</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>12 harf, 5 hece; çocuk kitaplarında &quot;hippo&quot;.</td></tr>
+<tr><td><code>plants_1f331</code></td><td>Seedling / Filizlenme</td><td>Sprout / Filiz</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;filizlenme&quot; eylem adı, nesne &quot;filiz&quot;. &quot;Seedling&quot; 3-5 yaş için ileri.</td></tr>
+<tr><td><code>plants_1f332</code></td><td>Evergreen tree / Yaprak dökmeyen ağaç</td><td>Pine tree / Çam ağacı</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Evergreen / yaprak dökmeyen&quot; botanik terim. Kutlamalar&#x27;a da ödünç veriliyor.</td></tr>
+<tr><td><code>plants_1f333</code></td><td>Deciduous tree / Yaprak döken ağaç</td><td>Tree / Ağaç</td><td><span class="badge b-p1">düzelt</span></td><td>Kurul 5 Kasım koşul 13 aynı örneği verdi: &quot;tree (deciduous tree değil)&quot;.</td></tr>
+<tr><td><code>plants_1f33a</code></td><td>Hibiscus / Çingülü</td><td>değişmedi</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR yazım: CLDR Türkçe adı iki kelime. TDK yazımı doğrulanmadı. Kelime ileri düzey.</td></tr>
+<tr><td><code>plants_1f33e</code></td><td>Sheaf of rice / Başak</td><td>Wheat / Buğday</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;başak&quot; ile EN &quot;sheaf of rice&quot; aynı şey değil; çizimde tahıl sapı.</td></tr>
+<tr><td><code>plants_1f33f</code></td><td>Herb / Yapraklı dal</td><td>Branch / Dal</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Herb&quot; (ot, baharat) ile TR &quot;yapraklı dal&quot; uyuşmuyor; çizim yapraklı dal.</td></tr>
+<tr><td><code>plants_1f340</code></td><td>Four leaf clover / Dört yapraklı yonca</td><td>Clover / Yonca</td><td><span class="badge b-p1">düzelt</span></td><td>3 kelime; öğretilecek kelime &quot;clover/yonca&quot;.</td></tr>
+<tr><td><code>plants_2618</code></td><td>Shamrock / Yonca</td><td>Clover / Yonca</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Shamrock&quot; İrlanda&#x27;ya özgü; TR zaten &quot;yonca&quot;.</td></tr>
+<tr><td><code>plants_1f341</code></td><td>Maple leaf / Akçaağaç yaprağı</td><td>Leaf / Yaprak</td><td><span class="badge b-p1">düzelt</span></td><td>Temel kelime &quot;leaf/yaprak&quot; yok; &quot;maple/akçaağaç&quot; ileri.</td></tr>
+<tr><td><code>plants_1f342</code></td><td>Fallen leaves / Sonbahar yaprakları</td><td>Leaves / Yapraklar</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;sonbahar&quot; ile EN &quot;fallen&quot; farklı şey söylüyor.</td></tr>
+<tr><td><code>plants_1f343</code></td><td>Leaves in the wind / Rüzgârda yapraklar</td><td>Leaves / Yapraklar</td><td><span class="badge b-p1">düzelt</span></td><td>4 kelime, 18 harf.</td></tr>
+<tr><td><code>plants_1f3f5</code></td><td>Rosette / Rozet</td><td>Flower / Çiçek</td><td><span class="badge b-p1">düzelt</span></td><td>Rozet bitki değil, çocuk bilmez. Çizim çiçek (PNG&#x27;ye baktım). &quot;Flower/çiçek&quot; başka sayfada yok.</td></tr>
+<tr><td><code>plants_1f490</code></td><td>Bouquet / Buket</td><td>Flowers / Çiçekler</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Bouquet&quot; Fransızca yazımlı, ileri kelime.</td></tr>
+<tr><td><code>plants_1fab4</code></td><td>Potted plant / Saksı bitkisi</td><td>Plant / Bitki</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Temel kelime &quot;plant&quot;.</td></tr>
+<tr><td><code>plants_1faba</code></td><td>Nest with eggs / Yumurta bulunan yuva</td><td>Nest / Yuva</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;yumurta bulunan yuva&quot; yapay; 3 kelime.</td></tr>
+<tr><td><code>food_1f33d</code></td><td>Ear of corn / Mısır koçanı</td><td>Corn / Mısır</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Ear of corn&quot; CLDR dili; çocuk &quot;corn&quot; der.</td></tr>
+<tr><td><code>food_1f34a</code></td><td>Tangerine / Mandalina</td><td>değişmedi</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Orange&quot; temel kelime ve hiçbir sayfada yok; çizim ayırt edilmiyor. Kış sayfası olarak &quot;mandalina&quot; kalacaksa çift doğru, karar sahibin.</td></tr>
+<tr><td><code>food_1f34e</code></td><td>Red apple / Kırmızı elma</td><td>Apple / Elma</td><td><span class="badge b-p1">düzelt</span></td><td>Çocuk elmayı mora boyayabilir; kart &quot;red apple&quot; dememeli. Çıkartma zaten &quot;apple/elma&quot; (stickers.dart:32).</td></tr>
+<tr><td><code>food_1f34f</code></td><td>Green apple / Yeşil elma</td><td>Apple / Elma</td><td><span class="badge b-p1">düzelt</span></td><td>Aynı gerekçe.</td></tr>
+<tr><td><code>food_1f355</code></td><td>Pizza / Pizza dilimi</td><td>Pizza / Pizza</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;pizza dilimi&quot;, EN &quot;pizza&quot;: iki satır farklı.</td></tr>
+<tr><td><code>food_1f35f</code></td><td>French fries / Patates kızartması</td><td>Fries / Patates kızartması</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>İngiltere&#x27;de &quot;chips&quot;; &quot;fries&quot; iki tarafta anlaşılır ve kısa.</td></tr>
+<tr><td><code>food_1f366</code></td><td>Soft ice cream / Yumuşak dondurma</td><td>Ice cream / Dondurma</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Yumuşak dondurma&quot; Türkçede kullanılmaz; &quot;soft ice cream&quot; 3 kelime.</td></tr>
+<tr><td><code>food_1f369</code></td><td>Doughnut / Donut</td><td>Donut / Donut</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>ABD yazımı; TR adıyla aynı, 3 harf kısa.</td></tr>
+<tr><td><code>food_1f36b</code></td><td>Chocolate bar / Çikolata</td><td>Chocolate / Çikolata</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;çikolata&quot; ile birebir olsun.</td></tr>
+<tr><td><code>food_1f36c</code></td><td>Candy / Şekerleme</td><td>Candy / Şeker</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Çocuk &quot;şeker&quot; der; &quot;şekerleme&quot; kısa uyku anlamına da gelir.</td></tr>
+<tr><td><code>food_1f95b</code></td><td>Glass of milk / Süt bardağı</td><td>Milk / Süt</td><td><span class="badge b-p1">düzelt</span></td><td>Temel kelime &quot;milk/süt&quot;; 3 kelime.</td></tr>
+<tr><td><code>food_1f95d</code></td><td>Kiwi fruit / Kivi</td><td>Kiwi / Kivi</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Kiwi fruit&quot; CLDR adı.</td></tr>
+<tr><td><code>food_1f95e</code></td><td>Pancakes / Krep</td><td>Pancakes / Pankek</td><td><span class="badge b-p1">düzelt</span></td><td>Krep = crêpe (ince). Çizim üst üste kalın pankek (PNG&#x27;ye baktım).</td></tr>
+<tr><td><code>food_1f96c</code></td><td>Leafy green / Yeşil yapraklı sebze</td><td>Lettuce / Marul</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Leafy green / yeşil yapraklı sebze&quot; CLDR dili; çizim marul yaprağı.</td></tr>
+<tr><td><code>food_1f9cb</code></td><td>Bubble tea / Bubble tea</td><td>Drink / İçecek</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR çevrilmemiş; 3 yaş bilmez; Türkçe TTS yabancı yazımı yanlış okur (B5).</td></tr>
+<tr><td><code>vehicles_1f692</code></td><td>Fire engine / İtfaiye arabası</td><td>Fire truck / İtfaiye arabası</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>ABD biçimi; README:83 kelimeler için ABD İngilizcesi diyor.</td></tr>
+<tr><td><code>vehicles_1f697</code></td><td>Automobile / Araba</td><td>Car / Araba</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Automobile&quot; CLDR adı; en temel araç kelimesi &quot;car&quot;.</td></tr>
+<tr><td><code>vehicles_1f699</code></td><td>Sport utility vehicle / Cip</td><td>Off-road car / Cip</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Sport utility vehicle&quot; 3 kelime, 21 harf. TR &quot;cip&quot; doğal; EN &quot;Jeep&quot; tescilli marka, kullanma.</td></tr>
+<tr><td><code>vehicles_1f69a</code></td><td>Delivery truck / Nakliye kamyonu</td><td>Truck / Kamyon</td><td><span class="badge b-p1">düzelt</span></td><td>Temel kelime &quot;truck/kamyon&quot;.</td></tr>
+<tr><td><code>vehicles_1f69b</code></td><td>Articulated lorry / Tır</td><td>Big truck / Tır</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Articulated lorry&quot; İngiliz ve teknik; ABD&#x27;de bilinmez.</td></tr>
+<tr><td><code>vehicles_1f6e9</code></td><td>Small airplane / Küçük uçak</td><td>Small plane / Küçük uçak</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Airplane&quot; (ABD) / &quot;aeroplane&quot; (İng.) ayrışır; &quot;plane&quot; ortak.</td></tr>
+<tr><td><code>vehicles_2708</code></td><td>Airplane / Uçak</td><td>Plane / Uçak</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Aynı gerekçe.</td></tr>
+<tr><td><code>vehicles_1f6f4</code></td><td>Kick scooter / Scooter</td><td>Scooter / Scooter</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Kick scooter&quot; CLDR adı. TR &quot;scooter&quot; yabancı yazım (B5).</td></tr>
+<tr><td><code>vehicles_1f6f5</code></td><td>Motor scooter / Mobilet</td><td>Moped / Mobilet</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Motor scooter&quot; doğal değil; &quot;mobilet&quot; eski, marka kökenli. TR öneri doğrulanmadı.</td></tr>
+<tr><td><code>nature_1f304</code></td><td>Sunrise over mountains / Dağda gün doğumu</td><td>Sunrise / Gün doğumu</td><td><span class="badge b-p1">düzelt</span></td><td>3 kelime, 22 harf: en uzun EN ad.</td></tr>
+<tr><td><code>nature_1f30a</code></td><td>Water wave / Dalga</td><td>Wave / Dalga</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Water wave&quot; CLDR adı.</td></tr>
+<tr><td><code>nature_1f327</code></td><td>Cloud with rain / Yağmur bulutu</td><td>Rain / Yağmur</td><td><span class="badge b-p1">düzelt</span></td><td>Temel kelime &quot;rain/yağmur&quot; yok; 3 kelime.</td></tr>
+<tr><td><code>nature_1f328</code></td><td>Cloud with snow / Kar bulutu</td><td>Snow / Kar</td><td><span class="badge b-p1">düzelt</span></td><td>Temel kelime &quot;snow/kar&quot; yok; 3 kelime.</td></tr>
+<tr><td><code>nature_1f329</code></td><td>Cloud with lightning / Şimşekli bulut</td><td>Lightning / Şimşek</td><td><span class="badge b-p1">düzelt</span></td><td>3 kelime, 20 harf.</td></tr>
+<tr><td><code>nature_1f3d6</code></td><td>Beach with umbrella / Plaj ve şemsiye</td><td>Beach / Plaj</td><td><span class="badge b-p1">düzelt</span></td><td>3 kelime.</td></tr>
+<tr><td><code>nature_1f3de</code></td><td>Mountain lake / Dağ ve göl</td><td>Lake / Göl</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;dağ ve göl&quot; ile EN &quot;mountain lake&quot; farklı; &quot;lake/göl&quot; temel kelime.</td></tr>
+<tr><td><code>nature_1f302</code></td><td>Closed umbrella / Kapalı şemsiye</td><td>Umbrella / Şemsiye</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Closed umbrella&quot; bir kelime değil, tarif.</td></tr>
+<tr><td><code>nature_2614</code></td><td>Umbrella in the rain / Yağmurda şemsiye</td><td>Umbrella / Şemsiye</td><td><span class="badge b-p1">düzelt</span></td><td>4 kelime.</td></tr>
+<tr><td><code>things_1f380</code></td><td>Ribbon / Kurdele</td><td>değişmedi</td><td><span class="badge b-p1">düzelt</span></td><td>Çizim fiyonk. celebrations_1f49d aynı şekle &quot;bow/fiyonk&quot; diyor. &quot;Bow&quot; eşyazımlı, TTS denenmeli (B5).</td></tr>
+<tr><td><code>things_1f381</code></td><td>Wrapped gift / Paketlenmiş hediye</td><td>Gift / Hediye</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Wrapped / paketlenmiş&quot; gereksiz. Test adı sabitliyor (builtin_images_test.dart:77).</td></tr>
+<tr><td><code>things_1f384</code></td><td>Christmas tree / Noel ağacı</td><td>Christmas tree / Yılbaşı ağacı</td><td><span class="badge b-p1">düzelt</span></td><td>Türkiye&#x27;de yaygın ve nötr ad. Mağaza metni de &quot;kış ve yılbaşı sayfaları&quot; diyor (store_listing.md:209).</td></tr>
+<tr><td><code>things_1f389</code></td><td>Party popper / Parti konfetisi</td><td>Confetti / Konfeti</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;parti konfetisi&quot; ile EN &quot;party popper&quot; farklı; popper Türkiye&#x27;de bilinmez.</td></tr>
+<tr><td><code>things_1f3a0</code></td><td>Carousel horse / Atlıkarınca</td><td>Carousel / Atlıkarınca</td><td><span class="badge b-p1">düzelt</span></td><td>TR &quot;atlıkarınca&quot; = carousel; EN yalnız atı söylüyor.</td></tr>
+<tr><td><code>things_1f3a8</code></td><td>Artist palette / Boya paleti</td><td>Palette / Palet</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Artist&quot; niteleyicisi gereksiz.</td></tr>
+<tr><td><code>things_1f3aa</code></td><td>Circus tent / Sirk çadırı</td><td>Circus / Sirk</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Öğretilecek kelime &quot;circus/sirk&quot;.</td></tr>
+<tr><td><code>things_1f3c0</code></td><td>Basketball / Basketbol</td><td>Basketball / Basketbol topu</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Çizim top. Diğer toplar &quot;voleybol topu&quot;, &quot;futbol topu&quot;, &quot;ragbi topu&quot;.</td></tr>
+<tr><td><code>things_26be</code></td><td>Baseball / Beyzbol</td><td>Baseball / Beyzbol topu</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Aynı tutarlılık.</td></tr>
+<tr><td><code>things_26bd</code></td><td>Soccer ball / Futbol topu</td><td>Ball / Top</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Soccer ball&quot; ABD, &quot;football&quot; İng. &quot;Ball/top&quot; temel kelime ve hiçbir sayfada yok.</td></tr>
+<tr><td><code>things_1f45f</code></td><td>Running shoe / Koşu ayakkabısı</td><td>Sneaker / Spor ayakkabı</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Türkçede &quot;spor ayakkabı&quot; denir. İngiltere: trainer.</td></tr>
+<tr><td><code>things_1f6dd</code></td><td>Playground slide / Kaydırak</td><td>Slide / Kaydırak</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Playground slide&quot; CLDR adı.</td></tr>
+<tr><td><code>things_1f9e9</code></td><td>Puzzle piece / Yapboz</td><td>Puzzle / Yapboz</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;yapboz&quot; ile birebir.</td></tr>
+<tr><td><code>things_1fa84</code></td><td>Magic wand / Sihirli asa</td><td>Magic wand / Sihirli değnek</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Çocuk masallarında &quot;sihirli değnek&quot;; &quot;asa&quot; uzun sopa.</td></tr>
+<tr><td><code>things_1fae7</code></td><td>Bubbles / Baloncuk</td><td>Bubbles / Baloncuklar</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>EN çoğul, çizimde üç baloncuk.</td></tr>
+<tr><td><code>things_1f3d3</code></td><td>Ping pong / Masa tenisi</td><td>Table tennis / Masa tenisi</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;masa tenisi&quot; ile birebir. &quot;Ping-Pong&quot; ABD&#x27;de tescilli marka: doğrulanmadı.</td></tr>
+<tr><td><code>space_1f30e</code></td><td>Globe / Yerküre</td><td>Earth / Dünya</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>İki sayfa aynı gezegen; çocuk &quot;Earth&quot; ile &quot;globe&quot;u çizimden ayıramaz. &quot;Yerküre&quot; ileri.</td></tr>
+<tr><td><code>space_1f319</code></td><td>Crescent moon / Hilal</td><td>Moon / Ay</td><td><span class="badge b-p1">düzelt</span></td><td>Kurul koşul 13: &quot;moon (crescent moon değil); ay (hilal değil)&quot;. Çıkartma zaten &quot;moon/ay&quot; (stickers.dart:34).</td></tr>
+<tr><td><code>space_1f31f</code></td><td>Glowing star / Parlayan yıldız</td><td>Star / Yıldız</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Glowing&quot; niteleyici.</td></tr>
+<tr><td><code>space_2728</code></td><td>Sparkles / Parıltı</td><td>Sparkles / Pırıltı</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Aynı emoji çıkartmada &quot;pırıltı&quot; (stickers.dart:35), sayfada &quot;parıltı&quot;. Tek yazım seçilmeli.</td></tr>
+<tr><td><code>music_1f399</code></td><td>Studio microphone / Stüdyo mikrofonu</td><td>Microphone / Mikrofon</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>17 harf; niteleyici.</td></tr>
+<tr><td><code>music_1fa98</code></td><td>Long drum / Uzun davul</td><td>Drum / Davul</td><td><span class="badge b-p1">düzelt</span></td><td>&quot;Long drum / uzun davul&quot; CLDR çevirisi, iki dilde de söylenmez.</td></tr>
+<tr><td><code>music_1f4ef</code></td><td>Horn / Boru</td><td>Horn / Borazan</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Boru&quot; çalgı adı olarak doğru ama çocuk için su borusu. Çizim nefesli çalgı (PNG&#x27;ye baktım).</td></tr>
+<tr><td><code>music_1f514</code></td><td>Bell / Zil</td><td>Bell / Çan</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Çizim çan biçiminde (PNG&#x27;ye baktım); &quot;zil&quot; kapı ya da okul zili. Kutlamalar&#x27;a da ödünç.</td></tr>
+<tr><td><code>things_1f94f</code></td><td>Flying disc / Frizbi</td><td>değişmedi</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Değişiklik yok: &quot;flying disc&quot; jenerik ad, &quot;Frisbee&quot; tescilli marka. Doğal kelime değil; kayıt ve tanıtımda öne alma.</td></tr>
+<tr><td><code>clothes_1f452</code></td><td>Hat with a bow / Kurdeleli şapka</td><td>Hat / Şapka</td><td><span class="badge b-p1">düzelt</span></td><td>4 kelime. &quot;Hat/şapka&quot; temel kelime ve yalın sayfası yok.</td></tr>
+<tr><td><code>clothes_1f456</code></td><td>Jeans / Pantolon</td><td>Jeans / Kot pantolon</td><td><span class="badge b-p1">düzelt</span></td><td>Jeans = kot. EN doğru seçim: &quot;pants/trousers&quot; ayrışır, &quot;jeans&quot; ortak.</td></tr>
+<tr><td><code>clothes_1f45b</code></td><td>Purse / Cüzdan</td><td>Coin purse / Cüzdan</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>ABD&#x27;de &quot;purse&quot; = el çantası (yanındaki 1f45c); İngiltere&#x27;de bozukluk cüzdanı.</td></tr>
+<tr><td><code>clothes_1f45c</code></td><td>Handbag / El çantası</td><td>Bag / Çanta</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Temel kelime &quot;bag/çanta&quot;.</td></tr>
+<tr><td><code>clothes_1f460</code></td><td>High-heeled shoe / Topuklu ayakkabı</td><td>High heel / Topuklu ayakkabı</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>16 harf, tireli.</td></tr>
+<tr><td><code>clothes_1f454</code></td><td>Necktie / Kravat</td><td>Tie / Kravat</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Gündelik kelime &quot;tie&quot;.</td></tr>
+<tr><td><code>clothes_1f97c</code></td><td>Lab coat / Önlük</td><td>Lab coat / Doktor önlüğü</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>&quot;Önlük&quot; tek başına mutfak ya da okul önlüğü; çizim yakalı beyaz önlük.</td></tr>
+<tr><td><code>celebrations_2615</code></td><td>Hot cocoa / Sıcak çikolata</td><td>Hot chocolate / Sıcak çikolata</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;sıcak çikolata&quot; ile birebir; iki İngilizcede de aynı.</td></tr>
+<tr><td><code>celebrations_1f370</code></td><td>Cake slice / Pasta dilimi</td><td>Cake / Pasta</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>Öğretilecek kelime &quot;cake/pasta&quot;.</td></tr>
+<tr><td><code>celebrations_1f372</code></td><td>Cooking pot / Tencere</td><td>Pot / Tencere</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>TR &quot;tencere&quot; tek kelime.</td></tr>
+<tr><td><code>celebrations_1f49d</code></td><td>Heart with bow / Fiyonklu kalp</td><td>Heart / Kalp</td><td><span class="badge b-p2">isteğe bağlı</span></td><td>3 kelime.</td></tr>
+</tbody></table></div>
+
+<h2>7. Sonraki tur</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Kalem</th><th>Kaynak</th><th>Neden bu turda değil</th></tr></thead>
+<tbody>
+<tr><td>Telaffuzu belirsiz kelimeleri iOS ve Android sesiyle dinlemek; yanlış okunana insan sesi kaydı (<code>word_&lt;kelime&gt;</code>)</td><td>B5</td><td>Cihaz ve dinleyen kişi gerekir</td></tr>
+<tr><td>Kapı cümlesi ve kategori adları için kayıt (<code>gate</code>, 108 kayıt)</td><td>A5, A1</td><td>Seslendirmen gerekir</td></tr>
+<tr><td>Yalnız sprey, sim, neon ya da gökkuşağıyla boyanan sayfanın da bitmesi</td><td>B7, C7</td><td>Bitiş ölçütü kurul kararı; oy ister</td></tr>
+<tr><td>Kelimede küçük harf ("elephant") ya da büyük harf ("Elephant")</td><td>B3</td><td>Sahibin örneği büyük harf; Türkçe okuyan için "I" sorunu notu</td></tr>
+<tr><td>Renk adlarını İngilizce de söyleme (ebeveyn ayarı)</td><td>B8</td><td>Kayıt ya da cihaz sesi kararı</td></tr>
+<tr><td>Mağaza yapılandırmasını (<code>COBI_IAP=true</code>) CI'da koşmak; satın al akışı testi</td><td>D1</td><td>Orta efor; derleme sabitini test için açmak gerekir</td></tr>
+<tr><td>Bölge önbelleğini gzip'le yazmak ve sınırlamak</td><td>D5</td><td>Önbellek biçimi değişir; geçiş testi ister</td></tr>
+<tr><td>Kayıt sıklığı: 400 ms'de yalnız <code>doc.json</code>, PNG çıkışta</td><td>D7</td><td>Orta efor</td></tr>
+<tr><td>Paket boyutu: 512 px uygulama içi simge, kullanılmayan kategori resimleri</td><td>D8</td><td>Ayrı küçük iş</td></tr>
+<tr><td>Reduce Motion'da sayfa geçişlerini soldurmak; başlıklara <code>header</code></td><td>A6, A7</td><td>Küçük, kelime işinden bağımsız</td></tr>
+<tr><td>Ebeveyn, gizlilik ve Tam Sürüm ekranlarında yatay güvenli alan</td><td>A9</td><td>Küçük</td></tr>
+<tr><td>iPadOS pencereli kip ve çok dar pencere</td><td>A4</td><td>Cihazda doğrulama gerekir</td></tr>
+<tr><td>Kapı zamanlayıcısı (E7), Ask to Buy reddi (E8), boş geri yükleme mesajı (E9), ipucu halkası (E11)</td><td>E</td><td>Küçük; satın alma ekranına ayrı bir tur</td></tr>
+<tr><td>Yazdırmada sayfa altına kelime</td><td>C12</td><td>Özellik</td></tr>
+<tr><td>Eski kullanıcı hakkını StoreKit'in ilk sürüm bilgisiyle doğrulamak</td><td>E (olası)</td><td>Swift kanalı ve App Store sandbox gerekir</td></tr>
+<tr><td>Kelime kayıtları gelince <code>process_clips.py --check</code>'in <code>word_</code> kliplerini tanıması</td><td>bu tur</td><td>Kayıt yokken gerekmez</td></tr>
+</tbody></table></div>
+
+<h2>8. Test ve ölçümler</h2>
+<ul>
+<li><code>flutter analyze</code>: 0 bulgu (temelde de 0).</li>
+<li><code>flutter test</code>: 336 test, hepsi geçiyor (temelde 289).</li>
+<li>Yeni test dosyaları: <code>test/word_card_test.dart</code>, <code>test/my_words_test.dart</code>, <code>test/widgets/word_card_layout_test.dart</code>, <code>test/services/speech_service_test.dart</code>, <code>test/artwork_autosaver_test.dart</code>, <code>test/widgets/grown_up_area_guard_test.dart</code>.</li>
+<li>Üç düzeltmenin testini eski kodda da koştum, üçü de kaldı: nefes animasyonu (E3), kayıt yarışı (E5), çift okuma (A6).</li>
+<li>Derleme: <code>flutter build ios --simulator --debug --no-codesign</code> ve <code>flutter build apk --debug</code> geçti (yerel konuşma köprüsü Swift ve Kotlin'de derleniyor). <span class="builds"></span></li>
+</ul>
+
+<h2>9. Bağımsız inceleme</h2>
+<p id="review">İNCELEME_TURLARI</p>
+
+<h2>10. Dokunulmayanlar</h2>
+<p>Sürüm numarası, App Store Connect, Play Console ve yayın. Mağaza metinleri değişmedi.</p>
+
+<h2>11. Doğrulanmayanlar</h2>
+<ul>
+<li>Kelimenin cihaz sesiyle okunuşu: iOS'ta <code>AVSpeechSynthesizer</code>, Android'de <code>TextToSpeech</code> hiçbir cihazda dinlenmedi. Android emülatöründe ve gerçek cihazlarda kurulu İngilizce ses olup olmadığı cihaza göre değişir; yoksa şerit yalnız yazı gösterir.</li>
+<li>iOS'ta Sessiz anahtarı açıkken kelimenin duyulmaması beklenen davranış (ambient oturum); cihazda denenmedi.</li>
+<li>Android Play satın alma düzeltmeleri gerçek Play faturalandırmasıyla denenmedi; eklentinin sınıflarıyla birim testi var.</li>
+<li>Ebeveyn alanının kapanması gerçek cihazda ana ekran tuşuyla denenmedi; Android Play faturalandırma penceresinin uygulamayı yalnız "inactive" yaptığı varsayıldı (alan açık kalır).</li>
+<li>Bellek ölçümü (D6) hesap; cihazda ölçülmedi.</li>
+</ul>
+</div>
+</body>
+</html>
