@@ -29,10 +29,16 @@ import 'home_screen.dart' show gridColumns;
 /// For the little ones its picture is ringed at once: they look, hear and
 /// touch, with nothing to get wrong. For the big ones the ring waits for a
 /// second press, so the child can first look for it; recalling a word
-/// teaches more than hearing it again (Leonard et al. 2019). Every picture
-/// still says its own word when touched; touching the asked one makes it
-/// grow once. No score, no rounds, no timer, no next question by itself,
-/// no sound or text for a picture that is not the one asked.
+/// teaches more than hearing it again (Leonard et al. 2019). Until then the
+/// ear button shows that a word is waiting (its selected look, which
+/// VoiceOver reads as selected) without telling which one, so a press is
+/// never silent on screen, also with the Silent switch on. A press within
+/// 800 ms of the last one only squishes and ticks: a double or mashed press
+/// of a three-year-old asks no new word and does not show the ring.
+/// Every picture still says its own word when touched; touching the asked
+/// one makes it grow once, or, with Reduce Motion, wear the ring and the
+/// ear badge for a moment. No score, no rounds, no timer, no next question
+/// by itself, no sound or text for a picture that is not the one asked.
 class MyWordsScreen extends StatefulWidget {
   const MyWordsScreen({super.key, this.random});
 
@@ -70,6 +76,16 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
   int _finds = 0;
   String? _lastAsked;
 
+  /// Takes the found mark away a moment after a find, so a tile built again
+  /// (scrolled away and back) does not grow again.
+  Timer? _foundTimer;
+  static const _foundFor = Duration(milliseconds: 700);
+
+  /// Runs for a moment after each press the ear button acts on; a press
+  /// meanwhile does nothing but the button's own squish and tick.
+  Timer? _cooldown;
+  static const _cooldownFor = Duration(milliseconds: 800);
+
   /// Counts the ear button's presses. A press whose scroll was cut short by
   /// a newer press, or by leaving the screen, says nothing: the word heard
   /// is always the one asked now, never an older one under a new ring.
@@ -97,6 +113,8 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
 
   @override
   void dispose() {
+    _foundTimer?.cancel();
+    _cooldown?.cancel();
     _scroll.dispose();
     unawaited(_voice.stop());
     super.dispose();
@@ -116,6 +134,10 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
         _found = page.id;
         _finds++;
       });
+      _foundTimer?.cancel();
+      _foundTimer = Timer(_foundFor, () {
+        if (mounted) setState(() => _found = null);
+      });
     }
     unawaited(app.hearWord(page));
     unawaited(_say(page));
@@ -124,11 +146,16 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
   /// The ear button: a new word, or, for the big ones, the same word again
   /// with its picture ringed when it was not shown yet.
   Future<void> _listen(AppProvider app, List<ColoringImage> words) async {
+    // A double or mashed press: the button has squished and ticked, and
+    // that is all. Without this a quick double press in Big showed the ring
+    // before the child could look.
+    if (_cooldown?.isActive ?? false) return;
+    _cooldown = Timer(_cooldownFor, () {});
     final press = ++_presses;
     final asked = _asked;
     if (asked != null && !_ringed) {
       setState(() => _ringed = true);
-      await _bringIntoView(words.indexOf(asked));
+      await _bringIntoView(words.indexOf(asked), press);
       if (!mounted || press != _presses) return;
       // The first press may have been cut short before it was recorded.
       unawaited(app.hearWord(asked));
@@ -142,39 +169,53 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
     final due = [for (final p in fresh) if (app.isWordDue(p)) p];
     final pool = due.isNotEmpty ? due : fresh;
     final pick = pool[_random.nextInt(pool.length)];
+    // With one word the pick is the word already asked; once its ring is
+    // shown it stays, it does not blink away.
+    final keepRing = _ringed && _asked?.id == pick.id;
+    _foundTimer?.cancel();
     setState(() {
       _asked = pick;
-      _ringed = app.settings.ageMode == AgeMode.little;
+      _ringed = app.settings.ageMode == AgeMode.little || keepRing;
       _found = null;
     });
     _lastAsked = pick.id;
-    await _bringIntoView(words.indexOf(pick));
+    await _bringIntoView(words.indexOf(pick), press);
     if (!mounted || press != _presses) return;
     unawaited(app.hearWord(pick));
     await _voice.say(pick);
   }
 
   /// Scrolls just enough for the picture at [index] to be whole on screen:
-  /// a child of three does not scroll to look for it.
-  Future<void> _bringIntoView(int index) async {
+  /// a child of three does not scroll to look for it. A picture taller than
+  /// the grid (a phone in landscape) shows its top, where the ear badge and
+  /// the top of the ring are.
+  Future<void> _bringIntoView(int index, int press) async {
     if (index < 0 || !_scroll.hasClients || _gridSize.isEmpty) return;
     final width = (_gridSize.width - 2 * _gap - _gap * (_columns - 1)) / _columns;
     final height = width / _tileAspect;
     final top = _gap + (index ~/ _columns) * (height + _gap);
+    final view = _gridSize.height;
+    final tall = height + 2 * _gap > view;
     final position = _scroll.position;
     var target = position.pixels;
-    if (top < target) {
+    final cutBelow = top + height > target + view;
+    if (top < target || (tall && cutBelow)) {
       target = top - _gap;
-    } else if (top + height > target + _gridSize.height) {
-      target = top + height + _gap - _gridSize.height;
+    } else if (cutBelow) {
+      target = top + height + _gap - view;
     }
     target = target.clamp(position.minScrollExtent, position.maxScrollExtent);
     if (target == position.pixels) return;
     if (reduceMotion(context)) {
       _scroll.jumpTo(target);
-    } else {
-      await _scroll.animateTo(target, duration: const Duration(milliseconds: 350), curve: Curves.easeInOut);
+      return;
     }
+    await _scroll.animateTo(target, duration: const Duration(milliseconds: 350), curve: Curves.easeInOut);
+    // A finger landing on the grid stops the scroll half way (and Flutter
+    // drops that touch for the tiles); the word is still said, so the
+    // picture must be on screen. Not when a newer press moves the grid.
+    if (!mounted || press != _presses || !_scroll.hasClients) return;
+    if ((_scroll.position.pixels - target).abs() > 0.5) _scroll.jumpTo(target);
   }
 
   @override
@@ -214,6 +255,9 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
                                 key: MyWordsScreen.listenKey,
                                 icon: Icons.hearing_rounded,
                                 color: const Color(0xFF4FC3F7),
+                                // Big: a word is waiting to be found. Which
+                                // one stays hidden, so recall is not spoiled.
+                                selected: _asked != null && !_ringed,
                                 semanticLabel: l10n.hearAWord,
                                 onTap: () => unawaited(_listen(app, words)),
                               ),
@@ -270,14 +314,19 @@ class _MyWordsScreenState extends State<MyWordsScreen> {
           itemCount: words.length,
           itemBuilder: (context, index) {
             final page = words[index];
+            final asked = _ringed && _asked?.id == page.id;
+            final found = _found == page.id;
             return FutureBuilder<bool>(
               future: _canSayFor(page),
               builder: (context, canSay) => _WordTile(
                 page: page,
                 artwork: latestArtworkFor(app.savedArtworks, page),
                 languageCode: languageCode,
-                ringed: _ringed && _asked?.id == page.id,
-                found: _found == page.id && !calm ? _finds : null,
+                // With Reduce Motion the picture found does not grow: it
+                // wears the ring for a moment instead, standing still.
+                ringed: asked || (found && calm),
+                selected: asked,
+                found: found && !calm ? _finds : null,
                 onTap: canSay.data == true ? () => _tap(app, page) : null,
               ),
             );
@@ -312,6 +361,7 @@ class _WordTile extends StatelessWidget {
     required this.artwork,
     required this.languageCode,
     required this.ringed,
+    required this.selected,
     required this.found,
     required this.onTap,
   });
@@ -320,9 +370,15 @@ class _WordTile extends StatelessWidget {
   final SavedArtwork? artwork;
   final String languageCode;
 
-  /// The word the ear button asked for: a thick ring and the ear badge, so
-  /// it never rests on colour alone.
+  /// The word the ear button asked for, or, with Reduce Motion, the picture
+  /// just found: a thick ring and the ear badge, so it never rests on
+  /// colour alone.
   final bool ringed;
+
+  /// The word the ear button asked for, with its ring shown: VoiceOver
+  /// reads it as selected. Not the picture just found, which is no longer
+  /// asked.
+  final bool selected;
 
   /// Which find this is, when this picture was just found: it grows once.
   /// Null otherwise and with Reduce Motion.
@@ -332,6 +388,8 @@ class _WordTile extends StatelessWidget {
   final VoidCallback? onTap;
 
   static const _ring = Color(0xFFFFB300);
+  static const _ringWidth = 6.0;
+  static const _ink = Color(0xFF2D3142);
 
   @override
   Widget build(BuildContext context) {
@@ -379,7 +437,10 @@ class _WordTile extends StatelessWidget {
       ),
     );
     if (ringed) {
+      // Expand: a loose Stack let the card shrink to its widest line, which
+      // opened a gap inside the ring and moved the picture.
       card = Stack(
+        fit: StackFit.expand,
         children: [
           card,
           Positioned.fill(
@@ -387,7 +448,18 @@ class _WordTile extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: _ring, width: 6),
+                  border: Border.all(color: _ring, width: _ringWidth),
+                ),
+                // Amber alone is about 1.8:1 on the white card; a thin dark
+                // line on its inside edge keeps the ring easy to see.
+                child: Padding(
+                  padding: const EdgeInsets.all(_ringWidth),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24 - _ringWidth),
+                      border: Border.all(color: _ink, width: 2),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -399,7 +471,7 @@ class _WordTile extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: const BoxDecoration(color: _ring, shape: BoxShape.circle),
-              child: const Icon(Icons.hearing_rounded, size: 26, color: Color(0xFF2D3142)),
+              child: const Icon(Icons.hearing_rounded, size: 26, color: _ink),
             ),
           ),
         ],
@@ -417,7 +489,7 @@ class _WordTile extends StatelessWidget {
     }
     return Semantics(
       button: tap != null,
-      selected: ringed,
+      selected: selected,
       attributedLabel: WordCard.englishLabel(word),
       value: translation,
       onTap: tap,

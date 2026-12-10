@@ -97,13 +97,19 @@ void main() {
     return app;
   }
 
-  Future<void> open(WidgetTester tester, AppProvider app, {int seed = 1, bool ear = true}) async {
+  Future<void> open(
+    WidgetTester tester,
+    AppProvider app, {
+    int seed = 1,
+    bool ear = true,
+    Locale locale = const Locale('en'),
+  }) async {
     await tester.pumpWidget(
       ChangeNotifierProvider<AppProvider>.value(
         value: app,
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('en'),
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: MyWordsScreen(key: ValueKey('words-$seed'), random: math.Random(seed)),
@@ -120,10 +126,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// The ear button's pause after a press it acts on: a press meanwhile
+  /// only squishes and ticks.
+  const cooldown = Duration(milliseconds: 800);
+
+  /// One press of the ear button, then a pause longer than [cooldown], as a
+  /// child's next press comes; a quicker press is tested on its own.
   Future<void> press(WidgetTester tester) async {
     await tester.tap(find.byKey(MyWordsScreen.listenKey));
     await tester.pumpAndSettle();
+    await tester.pump(cooldown);
   }
+
+  /// How far the grid is scrolled.
+  double offset(WidgetTester tester) => tester.widget<GridView>(find.byType(GridView)).controller!.offset;
+
+  /// Whether the ear button shows that a word is waiting to be found.
+  bool earWaiting(WidgetTester tester) => tester.widget<KidButton>(find.byKey(MyWordsScreen.listenKey)).selected;
 
   Future<void> tapWord(WidgetTester tester, ColoringImage page) async {
     await tester.tap(find.text(WordCard.wordOf(page)));
@@ -153,6 +172,25 @@ void main() {
       };
 
   Finder growing() => find.byWidgetPredicate((w) => w is TweenAnimationBuilder && '${w.key}'.contains('found-'));
+
+  /// The white card of [page], inside the ring.
+  Finder cardOf(ColoringImage page) => find.descendant(
+        of: tileOf(page),
+        matching: find.byWidgetPredicate(
+          (w) => w is Container && w.decoration is BoxDecoration && (w.decoration! as BoxDecoration).color == Colors.white,
+        ),
+      );
+
+  /// The ear badge on the tile of [page].
+  Finder badgeOn(ColoringImage page) => find.descendant(of: tileOf(page), matching: find.byIcon(Icons.hearing_rounded));
+
+  /// The borders drawn on the tile of [page], as (colour, width).
+  List<(Color, double)> bordersOn(WidgetTester tester, ColoringImage page) => [
+        for (final box in tester.widgetList<DecoratedBox>(
+          find.descendant(of: tileOf(page), matching: find.byType(DecoratedBox)),
+        ))
+          if (box.decoration case BoxDecoration(border: final Border border)) (border.top.color, border.top.width),
+      ];
 
   testWidgets('the ear button shows only when a word can be heard; without a voice the tiles are pictures',
       (tester) async {
@@ -197,7 +235,10 @@ void main() {
     final words = pages.take(3).toList();
     final app = await provider(tester, words);
     await open(tester, app);
-    await press(tester);
+    await tester.tap(find.byKey(MyWordsScreen.listenKey));
+    await tester.pump();
+    expect(earWaiting(tester), isFalse, reason: 'little: the ring comes at once, nothing waits');
+    await tester.pumpAndSettle();
 
     expect(speeches, hasLength(1));
     expect(speeches.single['language'], 'en-US');
@@ -205,7 +246,13 @@ void main() {
     expect(words.map((p) => p.nameEn), contains(word));
     expect(badges(), findsOneWidget);
     expect(ringed(tester), [word], reason: 'the ringed tile is the word just heard');
-    expect(find.descendant(of: tileOf(pageOf(word)), matching: find.byIcon(Icons.hearing_rounded)), findsOneWidget);
+    expect(badgeOn(pageOf(word)), findsOneWidget);
+    expect(earWaiting(tester), isFalse);
+    expect(
+      bordersOn(tester, pageOf(word)),
+      containsAll([(const Color(0xFFFFB300), 6.0), (const Color(0xFF2D3142), 2.0)]),
+      reason: 'the amber ring has a thin dark line inside: amber alone is about 1.8:1 on white',
+    );
   });
 
   testWidgets('touching the ringed picture says its word, takes the ring away and adds nothing', (tester) async {
@@ -231,6 +278,7 @@ void main() {
     expect(after.where((t) => RegExp(r'\d').hasMatch(t)), isEmpty, reason: 'no score');
     await tester.pump(const Duration(seconds: 3));
     expect(spoken(), [asked.nameEn], reason: 'no next word by itself');
+    expect(growing(), findsNothing, reason: 'grown once, then the found mark goes');
   });
 
   testWidgets('touching another picture says only its own word and the ring stays', (tester) async {
@@ -254,25 +302,36 @@ void main() {
 
   testWidgets('big: the ring waits for a second press, which says the same word; the next press asks a new one',
       (tester) async {
+    final handle = tester.ensureSemantics();
     withVoice();
     final words = pages.take(3).toList();
     final app = await provider(tester, words, mode: AgeMode.big);
     await open(tester, app);
+    expect(earWaiting(tester), isFalse, reason: 'nothing asked yet');
 
     await press(tester);
     final first = spoken().single;
     expect(badges(), findsNothing, reason: 'the child looks for it first');
     expect(ringed(tester), isEmpty);
+    expect(earWaiting(tester), isTrue, reason: 'the press shows on screen, also with the Silent switch on');
+    expect(
+      tester.getSemantics(find.byKey(MyWordsScreen.listenKey)),
+      containsSemantics(label: 'Hear a word', isSelected: true, isButton: true),
+      reason: 'VoiceOver reads a word as waiting; which one stays hidden',
+    );
 
     await press(tester);
     expect(spoken(), [first, first]);
     expect(ringed(tester), [first]);
     expect(badges(), findsOneWidget);
+    expect(earWaiting(tester), isFalse, reason: 'the ring shows the word now');
 
     await press(tester);
     expect(spoken(), hasLength(3));
     expect(spoken().last, isNot(first));
     expect(ringed(tester), isEmpty, reason: 'a new word, and again no ring at first');
+    expect(earWaiting(tester), isTrue);
+    handle.dispose();
   });
 
   testWidgets('big: finding the word before the ring means the next press asks a new word', (tester) async {
@@ -282,10 +341,12 @@ void main() {
     await open(tester, app);
     await press(tester);
     final asked = pageOf(spoken().single);
+    expect(earWaiting(tester), isTrue);
 
     await tester.tap(find.text(WordCard.wordOf(asked)));
     await tester.pump();
     expect(growing(), findsOneWidget);
+    expect(earWaiting(tester), isFalse, reason: 'found: nothing waits any more');
     await tester.pumpAndSettle();
     expect(spoken(), [asked.nameEn, asked.nameEn]);
 
@@ -293,6 +354,78 @@ void main() {
     expect(spoken(), hasLength(3));
     expect(spoken().last, isNot(asked.nameEn), reason: 'found: no ring for it, a new word');
     expect(ringed(tester), isEmpty);
+  });
+
+  testWidgets('big, one word: a press after the ring says it again and the ring stays', (tester) async {
+    withVoice();
+    final word = pages.first;
+    final app = await provider(tester, [word], mode: AgeMode.big);
+    await open(tester, app);
+    await press(tester);
+    expect(ringed(tester), isEmpty);
+    await press(tester);
+    expect(ringed(tester), [word.nameEn]);
+
+    await press(tester);
+    expect(spoken(), [word.nameEn, word.nameEn, word.nameEn]);
+    expect(ringed(tester), [word.nameEn], reason: 'the only word, already shown: the ring does not blink away');
+    expect(badges(), findsOneWidget);
+    expect(earWaiting(tester), isFalse);
+  });
+
+  testWidgets('a quick second press only squishes and ticks; a press after the pause asks again', (tester) async {
+    withVoice();
+    final ticks = <Object?>[];
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'HapticFeedback.vibrate') ticks.add(call.arguments);
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    final app = await provider(tester, pages.take(3).toList());
+    await open(tester, app);
+    final ear = find.byKey(MyWordsScreen.listenKey);
+
+    await tester.tap(ear); // at 0 ms
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    final first = spoken().single;
+    expect(ringed(tester), [first]);
+
+    await tester.tap(ear); // at 300 ms: inside the pause
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(ticks, hasLength(2), reason: 'the button still answers the finger');
+    expect(spoken(), [first], reason: 'no new word, the word is not started again');
+    expect(ringed(tester), [first], reason: 'the ring does not move');
+
+    await tester.tap(ear); // at 900 ms: after the pause
+    await tester.pumpAndSettle();
+    expect(ticks, hasLength(3));
+    expect(spoken(), hasLength(2));
+    expect(spoken().last, isNot(first));
+    expect(ringed(tester), [spoken().last]);
+  });
+
+  testWidgets('big: a quick double press does not show the ring; a press after the pause does', (tester) async {
+    withVoice();
+    final app = await provider(tester, pages.take(3).toList(), mode: AgeMode.big);
+    await open(tester, app);
+    final ear = find.byKey(MyWordsScreen.listenKey);
+
+    await tester.tap(ear);
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.tap(ear);
+    await tester.pumpAndSettle();
+    final first = spoken().single;
+    expect(ringed(tester), isEmpty, reason: 'a double press is one press: the child still looks first');
+    expect(badges(), findsNothing);
+    expect(earWaiting(tester), isTrue);
+
+    await tester.pump(cooldown);
+    await press(tester);
+    expect(spoken(), [first, first]);
+    expect(ringed(tester), [first]);
+    expect(earWaiting(tester), isFalse);
   });
 
   testWidgets('never the same word twice in a row', (tester) async {
@@ -390,33 +523,104 @@ void main() {
       expect(spoken(), [due.nameEn], reason: 'said at once, no scroll to wait for');
     });
 
-    testWidgets('a second press during the scroll: only the word asked last is heard', (tester) async {
-      final app = await fortyWords(tester);
+    /// Starts a press and pumps until the grid is half way to the asked
+    /// picture: moved, not there yet, nothing said.
+    Future<void> pressAndScrollHalfWay(WidgetTester tester) async {
       await tester.tap(find.byKey(MyWordsScreen.listenKey));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(speeches, isEmpty, reason: 'still scrolling to the first word');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(offset(tester), greaterThan(0), reason: 'the grid is moving');
+      expect(speeches, isEmpty, reason: 'still scrolling to the word');
+    }
+
+    testWidgets('a second press during the scroll does nothing: the first word is heard once, ringed',
+        (tester) async {
+      final app = await fortyWords(tester);
+      await pressAndScrollHalfWay(tester);
       await tester.tap(find.byKey(MyWordsScreen.listenKey));
       await tester.pumpAndSettle();
 
-      final asked = ringed(tester);
-      expect(asked, hasLength(1));
-      expect(asked.single, isNot(due.nameEn));
-      expect(spoken(), asked, reason: 'the ringed picture and the voice always agree');
-      expect(app.isWordDue(due), isTrue, reason: 'never said, so not heard');
+      expect(spoken(), [due.nameEn], reason: 'the ringed picture and the voice always agree');
+      expect(ringed(tester), [due.nameEn]);
+      expectWhole(tester);
+      expect(app.isWordDue(due), isFalse, reason: 'heard');
     });
 
-    testWidgets('big: a second press during the scroll says the word once, ringed, and still records it',
+    testWidgets('big: a second press during the scroll does nothing: the word is said once and the ring waits',
         (tester) async {
       final app = await fortyWords(tester, mode: AgeMode.big);
-      await tester.tap(find.byKey(MyWordsScreen.listenKey));
-      await tester.pump(const Duration(milliseconds: 100));
+      await pressAndScrollHalfWay(tester);
       await tester.tap(find.byKey(MyWordsScreen.listenKey));
       await tester.pumpAndSettle();
 
       expect(spoken(), [due.nameEn]);
-      expect(ringed(tester), [due.nameEn]);
+      expect(ringed(tester), isEmpty, reason: 'a quick second press does not show the ring');
+      expect(earWaiting(tester), isTrue);
       expectWhole(tester);
       expect(app.isWordDue(due), isFalse, reason: 'heard');
+    });
+
+    testWidgets('a touch on the grid during the scroll does not leave the asked picture off screen',
+        (tester) async {
+      await fortyWords(tester);
+      await pressAndScrollHalfWay(tester);
+      // Flutter stops a driven scroll when a finger lands on the list and
+      // drops that touch for the tiles.
+      final gesture = await tester.startGesture(tester.getCenter(find.byType(GridView)));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      expect(spoken(), [due.nameEn]);
+      expectWhole(tester);
+      expect(ringed(tester), [due.nameEn]);
+    });
+
+    testWidgets('the picture found grows once: not again when it scrolls away and back', (tester) async {
+      await fortyWords(tester);
+      await press(tester);
+      expect(spoken(), [due.nameEn]);
+      await tester.tap(find.text(WordCard.wordOf(due)));
+      await tester.pump();
+      expect(growing(), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 750));
+      expect(growing(), findsNothing, reason: 'the found mark goes after a moment');
+
+      final scroll = tester.widget<GridView>(find.byType(GridView)).controller!;
+      final at = scroll.offset;
+      scroll.jumpTo(0);
+      await tester.pump();
+      expect(find.text(WordCard.wordOf(due)), findsNothing, reason: 'its tile was let go');
+      scroll.jumpTo(at);
+      await tester.pump();
+      expect(find.text(WordCard.wordOf(due)), findsOneWidget);
+      expect(growing(), findsNothing, reason: 'built again, it does not grow again');
+    });
+
+    testWidgets('big, a phone in landscape: a picture taller than the grid shows its top, and the second press '
+        'does not move the grid', (tester) async {
+      tester.view.devicePixelRatio = 3.0;
+      tester.view.physicalSize = const Size(852 * 3, 393 * 3); // 852 x 393 pt: an iPhone in landscape
+      addTearDown(tester.view.reset);
+      await fortyWords(tester, mode: AgeMode.big);
+
+      await press(tester);
+      expect(spoken(), [due.nameEn]);
+      final grid = tester.getRect(find.byType(GridView));
+      var tile = tester.getRect(tileOf(due));
+      expect(tile.height + 32, greaterThan(grid.height), reason: 'the case under test: taller than the grid');
+      expect(tile.top - grid.top, closeTo(16, 1), reason: 'its top shows, one gap below the grid top');
+      final after = offset(tester);
+
+      await press(tester);
+      expect(spoken(), [due.nameEn, due.nameEn]);
+      expect(ringed(tester), [due.nameEn]);
+      expect(offset(tester), after, reason: 'the ring comes where the child is already looking');
+      tile = tester.getRect(tileOf(due));
+      expect(tile.top - grid.top, closeTo(16, 1));
+      final badge = tester.getRect(badgeOn(due));
+      expect(badge.top, greaterThanOrEqualTo(grid.top), reason: 'the ear badge is on screen');
+      expect(badge.bottom, lessThanOrEqualTo(grid.bottom));
     });
 
     testWidgets('leaving during the scroll says nothing afterwards', (tester) async {
@@ -429,24 +633,60 @@ void main() {
     });
   });
 
-  testWidgets('with Reduce Motion the picture found does not grow and the ring still shows', (tester) async {
+  testWidgets('with Reduce Motion the picture found does not grow: it wears the ring and ear badge for a moment',
+      (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     withVoice();
     final words = pages.take(3).toList();
-    final app = await provider(tester, words);
-    await open(tester, app);
-    await press(tester);
-    final asked = pageOf(spoken().single);
-    expect(ringed(tester), [asked.nameEn]);
-    expect(badges(), findsOneWidget);
+    for (final mode in AgeMode.values) {
+      final app = await provider(tester, words, mode: mode);
+      await open(tester, app, seed: mode.index + 1);
+      speeches.clear();
+      await press(tester);
+      final asked = pageOf(spoken().single);
+      expect(ringed(tester), mode == AgeMode.little ? [asked.nameEn] : isEmpty, reason: '$mode');
 
-    await tester.tap(find.text(WordCard.wordOf(asked)));
-    await tester.pump();
-    expect(growing(), findsNothing);
-    await tester.pumpAndSettle();
-    expect(spoken(), [asked.nameEn, asked.nameEn]);
-    expect(ringed(tester), isEmpty);
+      await tester.tap(find.text(WordCard.wordOf(asked)));
+      await tester.pump();
+      expect(growing(), findsNothing, reason: '$mode');
+      expect(badgeOn(asked), findsOneWidget, reason: '$mode: the find shows, standing still');
+      expect(bordersOn(tester, asked), contains((const Color(0xFFFFB300), 6.0)), reason: '$mode');
+      expect(ringed(tester), isEmpty, reason: '$mode: no longer the word asked, so VoiceOver does not say selected');
+      await tester.pump(const Duration(milliseconds: 750));
+      expect(spoken(), [asked.nameEn, asked.nameEn], reason: '$mode');
+      expect(badges(), findsNothing, reason: '$mode: then it goes');
+      expect(bordersOn(tester, asked), isEmpty, reason: '$mode');
+    }
+  });
+
+  testWidgets('the ring does not change the card: in Turkish on a phone the card keeps its size and place',
+      (tester) async {
+    tester.view.devicePixelRatio = 3.0;
+    tester.view.physicalSize = const Size(393 * 3, 852 * 3); // 393 x 852 pt: an iPhone in portrait
+    addTearDown(tester.view.reset);
+    withVoice();
+    final words = pages.take(4).toList();
+    for (final mode in AgeMode.values) {
+      final app = await provider(tester, words, mode: mode);
+      await open(tester, app, seed: mode.index + 1, locale: const Locale('tr'));
+      speeches.clear();
+      final cards = {for (final p in words) p.id: tester.getRect(cardOf(p))};
+      expect(find.text(WordCard.translationOf(words.first, 'tr')!), findsOneWidget, reason: 'two lines of text');
+
+      await press(tester);
+      if (mode == AgeMode.big) await press(tester);
+      final asked = pageOf(spoken().last);
+      expect(ringed(tester), [asked.nameEn], reason: '$mode');
+      for (final p in words) {
+        expect(tester.getRect(cardOf(p)), cards[p.id], reason: '$mode, ${p.nameEn} with the ring on ${asked.nameEn}');
+      }
+
+      await tester.tap(find.text(WordCard.wordOf(asked)));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 750));
+      expect(tester.getRect(cardOf(asked)), cards[asked.id], reason: '$mode, after the find');
+    }
   });
 
   testWidgets('with the ring shown the screen meets the tap target, label and contrast guidelines', (tester) async {
