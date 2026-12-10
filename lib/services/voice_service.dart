@@ -16,6 +16,11 @@ class VoiceService {
 
   factory VoiceService() => _instance;
 
+  /// A service that sees only [assets] as bundled and is not the app's
+  /// one; tests subclass it to record what would be played.
+  @visibleForTesting
+  VoiceService.bundling(Iterable<String> assets) : _assets = assets.toSet();
+
   AudioPlayer? _player;
   Set<String>? _assets;
   bool enabled = true;
@@ -39,10 +44,14 @@ class VoiceService {
     }
   }
 
-  /// Whether any clip is bundled for [languageCode].
+  /// Whether any name clip is bundled for [languageCode]; it shows the
+  /// spoken-names switch. Word clips (`word_*`) do not count: English word
+  /// clips alone would show the switch in the English app only, and the
+  /// sound switch already silences the word in both languages.
   Future<bool> hasVoice(String languageCode) async {
     _assets ?? await _loadManifest();
-    return _assets!.any((a) => a.startsWith('assets/voice/$languageCode/'));
+    final folder = 'assets/voice/$languageCode/';
+    return _assets!.any((a) => a.startsWith(folder) && !a.startsWith('${folder}word_'));
   }
 
   /// Whether every one of [paths] is bundled.

@@ -61,7 +61,7 @@ Tablo README'nin iki tablosudur; numara kayıt sırasıdır. "Türkçe" sütunu 
 
 - `gate` cümlesinde rakam yoktur ve rakam okunmaz: kapı ekranı çarpım sorar, ses asla sayı söylemez.
 - (*) işaretli anahtar (`undo`) tabloda kalır ama şimdilik kaydedilmez: kodda çağrılmıyor.
-- `color_9`–`color_15` yalnız Büyük modda duyulur; yine de kaydedilir.
+- `color_9`–`color_17` yalnız Büyük modda duyulur; yine de kaydedilir.
 - Manzara kelimelerinde (`word_*`) Türkçe uygulama önce Türkçe kelimeyi, yarım saniye sonra İngilizce
   kelimeyi çalar; ikisi ayrı dosyadır. Türkçe klipte yalnız Türkçe kelime okunur ("Çiçek!").
 

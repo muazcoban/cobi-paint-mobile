@@ -22,9 +22,16 @@ ebur128 meter for the loudness. A duration outside 0.5-1.5 s (3.0 s upper
 limit for `gate` and `scene`) or a loudness more than 1 LU off -16 is a
 WARNING, never an error.
 
-Only keys listed in tool/voice/README.md are processed; the two tables there
-(main list and scene words) are the list of record. A raw file whose name is
-not in them is skipped with a warning.
+The keys listed in tool/voice/README.md are processed; the two tables there
+(main list and scene words) are the list of record. English only, the word
+card's clips are processed too: `word_<word>`, one per English page name in
+lib/data/builtin_images.dart, keyed by the rule of WordVoice.clipKey. A word
+that is also a README key (the scene's word_sun) is that README key. Any other
+raw file is skipped with a warning; a word clip outside raw/en is an error.
+
+--check wants every README key in every language. Word clips are optional and
+counted; a word_*.mp3 that is neither a page word nor a README key is an error
+(an orphan, for example after a page was renamed).
 
 Usage, from the repo root:
   python3 tool/voice/process_clips.py                 process every raw clip
@@ -35,7 +42,7 @@ Options: --raw DIR (default tool/voice/raw), --out DIR (default assets/voice),
 --silence-db N (trim threshold in dBFS, default -40).
 
 Exit code: 0 when everything went through; 1 when a clip failed, or, with
---check, when a clip is missing or has the wrong format; 2 for a usage or
+--check, when a clip is missing, an orphan or has the wrong format; 2 for a usage or
 setup error (no ffmpeg, a broken README table, --pubspec with another --out).
 
 Needs ffmpeg and ffprobe (brew install ffmpeg); looks in PATH, then in
@@ -53,12 +60,17 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 README = os.path.join(HERE, "README.md")
+# The generated page list; its nameEn values are the word card's words.
+PAGES = os.path.join(ROOT, "lib", "data", "builtin_images.dart")
 PUBSPEC = os.path.join(ROOT, "pubspec.yaml")
 RAW_DEFAULT = os.path.join(HERE, "raw")
 OUT_DEFAULT = os.path.join(ROOT, "assets", "voice")
 HOMEBREW_BIN = "/opt/homebrew/bin"
 
 LANGS_DEFAULT = ["tr", "en"]
+# Word clips exist in this language only (WordVoice._clipLanguage).
+WORD_LANG = "en"
+WORD_PREFIX = "word_"
 INPUT_EXTENSIONS = (".wav", ".m4a", ".aiff", ".aif", ".mp3", ".caf", ".flac")
 
 TARGET_I = -16.0
@@ -76,6 +88,8 @@ LONG_KEYS = {"gate": 3.0, "scene": 3.0}
 
 # The README's table rows: | key | Turkish | English |
 ROW = re.compile(r"^\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*$")
+# A page's English name in the generated Dart: nameEn: 'Ice cream'
+NAME_EN = re.compile(r"\bnameEn: '((?:[^'\\]|\\.)*)'")
 
 MONO = "aformat=channel_layouts=mono"
 # 50 ms of silence before (adelay) and after (apad) the clip.
@@ -148,6 +162,31 @@ def readme_entries(path=README):
     if not entries:
         die("no table rows found in %s" % relative(path))
     return entries
+
+
+# Page words -----------------------------------------------------------------
+
+
+def word_key(name_en):
+    """WordVoice.clipKey (lib/services/word_voice.dart), rule for rule: lower
+    case, n for n-tilde, every run of other characters one `_`, no `_` at
+    either end."""
+    word = re.sub(r"[^a-z0-9]+", "_", name_en.lower().replace("\u00f1", "n"))
+    return WORD_PREFIX + word.strip("_")
+
+
+def page_words(path=PAGES):
+    """key -> English word for every page with a word. Two pages with one
+    word share a key, so there are fewer keys than pages."""
+    with open(path, encoding="utf-8") as handle:
+        names = [re.sub(r"\\(.)", r"\1", name) for name in NAME_EN.findall(handle.read())]
+    words = {}
+    for name in names:
+        if name:
+            words.setdefault(word_key(name), name)
+    if not words:
+        die("no nameEn values found in %s" % relative(path))
+    return words
 
 
 # Raw files ------------------------------------------------------------------
@@ -309,9 +348,15 @@ def readme_order(entries):
 # Modes ----------------------------------------------------------------------
 
 
+def known_keys(order, words, lang):
+    """The keys a clip in lang may have: the README's, and in English the page words."""
+    return set(order) | (set(words) if lang == WORD_LANG else set())
+
+
 def process(args, ffmpeg, ffprobe):
     entries = readme_entries()
     order = readme_order(entries)
+    words = page_words()
     only = set(args.only.split(",")) if args.only else None
     done = warnings = errors = 0
 
@@ -326,10 +371,11 @@ def process(args, ffmpeg, ffprobe):
         print("error: " + message, file=sys.stderr)
 
     if only:
-        for key in sorted(only - set(order)):
-            warn("%s: not in %s; nothing will match it" % (key, relative(README)))
+        for key in sorted(only - set(order) - set(words)):
+            warn("%s: neither in %s nor a page word; nothing will match it" % (key, relative(README)))
 
     for lang in args.langs:
+        known = known_keys(order, words, lang)
         clips, problems = raw_clips(args.raw, lang)
         for problem in problems:
             fail(problem)
@@ -338,14 +384,23 @@ def process(args, ffmpeg, ffprobe):
             continue
         if only:
             for key in sorted(only - set(clips)):
-                if key in order:
+                if key in known:
                     warn("%s/%s: no raw file" % (lang, key))
+        # README keys first, in table order, then the page words A-Z. A word
+        # that is also a README key (word_sun) is in order, so it comes once.
         for key in sorted(clips, key=lambda k: (order.get(k, len(order)), k)):
             if only and key not in only:
                 continue
-            if key not in order:
-                warn("%s/%s: not in %s; skipped (fix the file name or add the row first)"
-                     % (lang, key, relative(README)))
+            if key not in known:
+                if key.startswith(WORD_PREFIX) and lang != WORD_LANG:
+                    fail("%s/%s (%s): word clips are English only; move the file to %s"
+                         % (lang, key, os.path.basename(clips[key]), relative(os.path.join(args.raw, WORD_LANG))))
+                elif key.startswith(WORD_PREFIX):
+                    warn("%s/%s: no page has this English word and %s does not list it; skipped "
+                         "(check the page's nameEn in %s)" % (lang, key, relative(README), relative(PAGES)))
+                else:
+                    warn("%s/%s: not in %s; skipped (fix the file name or add the row first)"
+                         % (lang, key, relative(README)))
                 continue
             dst_dir = os.path.join(args.out, lang)
             os.makedirs(dst_dir, exist_ok=True)
@@ -378,19 +433,34 @@ def check(args, ffmpeg, ffprobe):
     entries = readme_entries()
     keys = [entry[0] for entry in entries]
     order = readme_order(entries)
+    words = page_words()
     failed = False
     for lang in args.langs:
         folder = os.path.join(args.out, lang)
         present = set()
         if os.path.isdir(folder):
             present = {os.path.splitext(name)[0] for name in os.listdir(folder) if name.lower().endswith(".mp3")}
+        lang_words = set(words) if lang == WORD_LANG else set()
         missing = [key for key in keys if key not in present]
-        extra = sorted(present - set(keys))
-        print("%s: %d of %d clips present, %d missing, %d extra (%s)"
-              % (lang, len(present) - len(extra), len(keys), len(missing), len(extra), relative(folder)))
+        unknown = present - known_keys(order, words, lang)
+        # A word clip nothing speaks: a renamed page, or English in another folder.
+        orphans = sorted(key for key in unknown if key.startswith(WORD_PREFIX))
+        extra = sorted(unknown - set(orphans))
+        print("%s: %d of %d README clips present, %d missing, %d extra (%s)"
+              % (lang, len(present & set(keys)), len(keys), len(missing), len(extra), relative(folder)))
+        if lang_words:
+            print("%s: %d of %d word clips present (optional)" % (lang, len(present & lang_words), len(lang_words)))
         if missing:
             failed = True
             print("  missing: " + ", ".join(missing))
+        if orphans:
+            failed = True
+            if lang == WORD_LANG:
+                print("  orphan word clips, no page has the word and %s does not list it: %s"
+                      % (relative(README), ", ".join(orphans)))
+            else:
+                print("  word clips are English only, move them to %s: %s"
+                      % (relative(os.path.join(args.out, WORD_LANG)), ", ".join(orphans)))
         if extra:
             print("  extra, not in %s: %s" % (relative(README), ", ".join(extra)))
         for key in sorted(present, key=lambda k: (order.get(k, len(order)), k)):

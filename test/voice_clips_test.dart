@@ -1,9 +1,11 @@
 import 'dart:io';
 
+import 'package:cobi_paint_mobile/data/builtin_images.dart';
 import 'package:cobi_paint_mobile/data/builtin_scenes.dart';
 import 'package:cobi_paint_mobile/engine/document/stroke.dart';
 import 'package:cobi_paint_mobile/models/category.dart';
 import 'package:cobi_paint_mobile/screens/coloring_screen.dart' show bigPalette;
+import 'package:cobi_paint_mobile/services/word_voice.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// tool/voice/README.md is the list of record for the spoken clips. These
@@ -11,6 +13,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// file reads and no widget tree, so they pass before a single clip exists.
 void main() {
   final readmeKeys = _readmeKeys(File('tool/voice/README.md'));
+  // The word card's clip keys. They are not in the README and may be
+  // recorded a few at a time; six of them are also Scene keys (word_sun).
+  final pageWords = {for (final page in builtInImages.where((p) => p.hasWord)) WordVoice.clipKey(page)};
 
   test('the README lists both tables, with unique keys of lower-case letters, digits and underscores', () {
     expect(readmeKeys, contains('gate'), reason: 'the main table was read');
@@ -44,23 +49,61 @@ void main() {
     }
   });
 
+  test('every page word is a clip file name', () {
+    expect(pageWords, isNotEmpty);
+    final shape = RegExp(r'^word_[a-z0-9]+(_[a-z0-9]+)*$');
+    for (final key in pageWords) {
+      expect(shape.hasMatch(key), isTrue, reason: '"$key" is not a clip file name');
+    }
+  });
+
   for (final lang in ['tr', 'en']) {
-    test('assets/voice/$lang is either complete and declared, or absent and undeclared', () {
-      final folder = Directory('assets/voice/$lang');
+    // Word clips are English only.
+    final words = lang == 'en' ? pageWords : const <String>{};
+
+    test('assets/voice/$lang: clips mean a pubspec line, and the README clips are all there or none', () {
+      final clips = _clipsIn(Directory('assets/voice/$lang'));
       final pubspec = File('pubspec.yaml').readAsStringSync();
-      if (!folder.existsSync()) {
-        expect(pubspec, isNot(contains('assets/voice/$lang/')), reason: 'no folder, so no pubspec line');
+      if (clips.isEmpty) {
+        expect(pubspec, isNot(contains('assets/voice/$lang/')), reason: 'no clips, so no pubspec line');
         return;
       }
-      final missing = readmeKeys.where((key) => !File('${folder.path}/$key.mp3').existsSync()).toList();
-      expect(missing, isEmpty, reason: 'clips still to record for $lang');
       expect(
         pubspec,
         contains('    - assets/voice/$lang/\n'),
         reason: 'run python3 tool/voice/process_clips.py --pubspec',
       );
+      // Word clips alone do not start the README set; a README clip that is
+      // not also a page word does, and then every README clip must be there.
+      if (!readmeKeys.any((key) => clips.contains(key) && !words.contains(key))) return;
+      final missing = readmeKeys.where((key) => !clips.contains(key)).toList();
+      expect(missing, isEmpty, reason: 'clips still to record for $lang');
+    });
+
+    test('every word clip in assets/voice/$lang belongs to a page or to the README', () {
+      final orphans = [
+        for (final key in _clipsIn(Directory('assets/voice/$lang')))
+          if (key.startsWith('word_') && !readmeKeys.contains(key) && !words.contains(key))
+            'assets/voice/$lang/$key.mp3',
+      ]..sort();
+      expect(
+        orphans,
+        isEmpty,
+        reason: lang == 'en'
+            ? 'no page has this English word (a renamed page?) and the README does not list it'
+            : 'word clips are English only: assets/voice/en/',
+      );
     });
   }
+}
+
+/// The keys of the MP3 files in [folder]; empty when it does not exist.
+Set<String> _clipsIn(Directory folder) {
+  if (!folder.existsSync()) return {};
+  return {
+    for (final file in folder.listSync().whereType<File>())
+      if (file.path.endsWith('.mp3')) file.uri.pathSegments.last.replaceFirst(RegExp(r'\.mp3$'), ''),
+  };
 }
 
 /// The first cell of every data row of the README's tables, in order.
