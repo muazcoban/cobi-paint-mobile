@@ -102,7 +102,8 @@ class AppProvider extends ChangeNotifier {
         ..sort((a, b) => a.order.compareTo(b.order));
 
       // Load saved artworks
-      _savedArtworks = await _storageService.getSavedArtworks();
+      _savedArtworks = (await _storageService.getSavedArtworks())
+        ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
       // A child who finished pictures before the word card came finds
       // those words in My Words too, the newest first.
       _learnedWordIds = _storageService.getLearnedWords() ??
@@ -170,13 +171,13 @@ class AppProvider extends ChangeNotifier {
   }
 
   // Saved artworks management
+  /// The picture painted last comes first, in My Artworks and on the home
+  /// card that leads back to it (C10, 10 Dec 2026): the gallery used to keep
+  /// the order the pictures were started in.
   Future<void> saveArtwork(SavedArtwork artwork) async {
-    final index = _savedArtworks.indexWhere((a) => a.id == artwork.id);
-    if (index >= 0) {
-      _savedArtworks[index] = artwork;
-    } else {
-      _savedArtworks.insert(0, artwork);
-    }
+    _savedArtworks
+      ..removeWhere((a) => a.id == artwork.id)
+      ..insert(0, artwork);
     await _storageService.saveArtwork(artwork);
     notifyListeners();
   }

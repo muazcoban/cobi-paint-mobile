@@ -128,15 +128,11 @@ class StorageService {
     return artworks;
   }
 
+  /// Stores [artwork] first: the list is kept newest painted first.
   Future<void> saveArtwork(SavedArtwork artwork) async {
-    final artworks = await getSavedArtworks();
-    final index = artworks.indexWhere((a) => a.id == artwork.id);
-
-    if (index >= 0) {
-      artworks[index] = artwork;
-    } else {
-      artworks.insert(0, artwork);
-    }
+    final artworks = await getSavedArtworks()
+      ..removeWhere((a) => a.id == artwork.id)
+      ..insert(0, artwork);
 
     await _prefs.setString(
       _artworksKey,

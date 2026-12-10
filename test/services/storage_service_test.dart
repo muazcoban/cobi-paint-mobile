@@ -107,6 +107,30 @@ void main() {
     expect(File(app.pagesById['imported_p1']!.imagePath).existsSync(), isTrue);
   });
 
+  test('the picture painted last comes first, also after a restart (C10)', () async {
+    SavedArtwork art(String id, DateTime created, DateTime updated) => SavedArtwork(
+          id: id,
+          originalImageId: 'animals_1f408',
+          originalImagePath: 'assets/pages/animals/1f408.png',
+          savedImagePath: 'artworks/$id/image.png',
+          thumbnailPath: 'artworks/$id/thumb.png',
+          name: 'Kedi',
+          createdAt: created,
+          updatedAt: updated,
+        );
+    AppProvider provider() => AppProvider(storage: StorageService(documentsDirectory: () async => docs), cacheDirectory: () async => docs);
+    final app = provider();
+    await app.init();
+    await app.saveArtwork(art('a', DateTime(2026, 12, 1), DateTime(2026, 12, 1)));
+    await app.saveArtwork(art('b', DateTime(2026, 12, 2), DateTime(2026, 12, 2)));
+    await app.saveArtwork(art('a', DateTime(2026, 12, 1), DateTime(2026, 12, 3))); // painted on today
+    expect(app.savedArtworks.map((a) => a.id), ['a', 'b']);
+
+    final again = provider();
+    await again.init();
+    expect(again.savedArtworks.map((a) => a.id), ['a', 'b'], reason: 'kept that way on the device');
+  });
+
   group('a stored value that cannot be read (D4)', () {
     Map<String, Object?> entry(String id) => SavedArtwork(
           id: id,
