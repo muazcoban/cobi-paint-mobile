@@ -126,11 +126,13 @@ void main() {
     });
 
     test('the new categories start with easy pages: most free pages are level 1', () {
-      // Body has 11 pages of its own. Places is the exception: only two of
+      // Body has 10 pages of its own, fewer than the other cards: body words
+      // are core vocabulary for 2-5 year olds (an exception in the
+      // cobi-toddler-ux skill). Places is the other exception: only two of
       // its pages are level 1 (buildings have many windows), so its free
       // set is the eight easiest place pages instead.
       for (final (id, size) in [
-        ('space', 12), ('music', 12), ('clothes', 12), ('celebrations', 12), ('house', 12), ('numbers', 12), ('body', 8),
+        ('space', 12), ('music', 12), ('clothes', 12), ('celebrations', 12), ('house', 12), ('numbers', 12), ('body', 10),
       ]) {
         final pages = builtInImages.where((page) => page.category == id).toList();
         expect(pages.length, greaterThanOrEqualTo(size), reason: id);

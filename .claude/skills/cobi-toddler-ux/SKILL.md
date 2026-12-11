@@ -248,13 +248,19 @@ Levels come from the page check (same rule in `PageCheck.level` and `level_for`)
 locked; a category lists the child's current level first (`lib/data/page_order.dart`).
 
 Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov; eleven categories, 467 pages on 11 Dec; fourteen
-categories, 574 pages and 552 words after the second batch the same day): an entry that cannot ship keeps
-`"skip": "<reason>"` and `test/builtin_images_test.dart` keeps the catalog and the bundle identical.
-A page id is `<category>_<code>` and saved artworks store it with the asset path, so a shipped page
-never changes category. A new category goes last on the home screen (children find cards by
-place), gets exactly 8 free pages, mostly level 1, and a spoken-name row in `tool/voice/README.md`.
+categories, 566 pages and 545 words after the second batch and its review the same day): an entry that
+cannot ship keeps `"skip": "<reason>"` and `test/builtin_images_test.dart` keeps the catalog and the bundle
+identical. A page id is `<category>_<code>` and saved artworks store it with the asset path, so a shipped
+page never changes category. A new category goes last on the home screen (children find cards by
+place), needs about 16 pages on its card (its own and lent ones), gets exactly 8 free pages, mostly
+level 1, and a spoken-name row in `tool/voice/README.md`. School and Sports did not become cards
+because they were under this 16-page bar. Body is the one exception, with 10 pages: body words (ear,
+nose, mouth, eyes, foot) are core vocabulary for 2-5 year olds, and the page test checks Body at its
+real size.
 Passing the page check is not enough: look at the new pages and drop the ones a 3-year-old would not
-recognise (abstract tiles, text inside the art, near-duplicates of a page already in the app).
+recognise (abstract tiles, text inside the art, near-duplicates of a page already in the app). A page
+may share a subject with another page only when the outline is clearly different; a near-copy is
+dropped even when its word is new.
 On 6 Nov the owner had 13 subjects this rule had dropped added anyway (Milky Way, desert, mountain
 lake, snowy mountain, umbrella in the rain, leaves in the wind, Ferris wheel, roller coaster,
 joystick, game controller, necktie, lab coat, horn); they ship, do not remove them.
@@ -290,16 +296,24 @@ Fluent subjects (score 2) plus body parts, numbers, shapes, tools, sports equipm
 non-human faces (robot, alien, ghost, pumpkin, sun and moon faces). Not allowed: hand gestures, animal
 faces, weapon-like things (karate, boxing glove, target), frightening animals, medical objects (the hospital
 stays as a building), underwear and cosmetics, alcohol, pork. 293 rows were reviewed one by one, 110 pages
-and 106 words kept. Batch 1 drops came back when the word is new even if the picture is close (envelope next
-to letter, subway next to train, cup next to drink, buffalo next to bull). Four pages share a word the
-catalog has because the picture is clearly different (sun and moon with a face, desk bell, Japanese castle).
+and 106 words kept. An independent review the same day dropped eight of them (rope, ram, buffalo, sunset,
+fog, lungs, train station, Japanese castle; each keeps its reason in `skip`), which leaves 102 pages and 99
+words. The rule both reviews used, the same as the catalog's: a page may share a subject with another page
+only when the outline is clearly different. Envelope (next to letter), subway (next to train) and cup (next
+to drink) came back from the batch 1 drops on that ground; ram (88-94% the sheep's outline) and buffalo
+(72-74% the bull's) stayed out although their words were new. Three pages share a word the catalog has
+because the outline is clearly different (sun and moon with a face, desk bell).
 Three cards came after At Home: Numbers & Shapes 🔢 (`numbers`: 0-10 on keycaps, circle, square, triangle,
 rhombus, arrow, spiral; borrows the heart and the star), Body 👂 (`body`: ear, nose, mouth, tooth, eyes,
-lungs) and Places 🏙️ (`places`: hut, bridge, hospital, shop, train station; borrows the house, the school
-and the castle). Places has only two level-1 pages (buildings have many windows), so its 8 free pages are the
-eight easiest. Sports equipment stayed in Things with the older balls: a Sports card would have had 7 pages
-of its own. Fluent UI Emoji has no more subjects that pass these rules: the rest are people, hand gestures,
-flags, money, weapons or abstract symbols, so 636 words needs a second art source.
+foot; 10 pages, the exception to the 16-page bar above) and Places 🏙️ (`places`: hut, bridge, hospital,
+museum, shop; borrows the house, the school and the castle). The free numbers pages are 0-5, ten and the
+arrow: circle, square and triangle are one-tap pages (one finger-sized area), so they left the free set
+like door, key and toothbrush in At Home, and the nose in Body gave its free place to the footprints. Places has only two level-1 pages (buildings have many windows),
+so its 8 free pages are the easiest ones without text in the picture (the shop's sign says 24 H): hut,
+fountain, tower, hospital, building, museum, post office, stadium. Sports equipment stayed in Things with
+the older balls: a Sports card would have had 7 pages of its own. Fluent UI Emoji has no more subjects that
+pass these rules: the rest are people, hand gestures, flags, money, weapons or abstract symbols, so 636
+words needs a second art source.
 
 For hand-drawn art, run the check before adding a page:
 

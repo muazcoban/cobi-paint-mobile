@@ -7,7 +7,7 @@
   "licenseFile": "assets/licenses/fluentui-emoji.txt",
   "style": "Flat"
  },
- "notes": "Subjects chosen for 3-8 year olds (the youngest first): everyday animals, plants, food, vehicles, weather, toys, school things, space, music, clothes, things in a house, numbers and shapes, body parts and places. No people, human faces, flags, brands, weapons, alcohol, religious symbols or frightening subjects; on 11 Dec 2026 the owner allowed body parts, numbers, shapes, tools, sports equipment, buildings and a few non-human faces (robot, alien, ghost, pumpkin, sun and moon faces). Pages marked free:true are the fixed free subset (8 per category, spread over the levels; mostly level 1 in space, music, clothes, celebrations, house, numbers and body; places has only two level-1 pages); once free, a page stays free. A page id is <category>_<code> and saved artworks keep it, so a page that has shipped never changes category. A page with \"skip\" is not built; the value says why. A page may list extra categories in \"also\": it keeps its id and its own category and is shown in those categories too (the celebrations category gathers the winter and new year pages this way; numbers borrows the heart and the star, places the house, the school and the castle; a category's free subset counts only its own pages). The name (nameEn, nameTr) is the everyday word a parent says to a child, not the emoji set's description; a new page brings a word the catalog does not have yet, except a few pages whose picture is clearly different (the sun and the moon with a face, the desk bell, the Japanese castle), and its picture is not a near-duplicate of a page already in the app (reviewed one by one on 11 Dec 2026, two batches).",
+ "notes": "Subjects chosen for 3-8 year olds (the youngest first): everyday animals, plants, food, vehicles, weather, toys, school things, space, music, clothes, things in a house, numbers and shapes, body parts and places. No people, human faces, flags, brands, weapons, alcohol, religious symbols or frightening subjects; on 11 Dec 2026 the owner allowed body parts, numbers, shapes, tools, sports equipment, buildings and a few non-human faces (robot, alien, ghost, pumpkin, sun and moon faces). Pages marked free:true are the fixed free subset (8 per category, spread over the levels; mostly level 1 in space, music, clothes, celebrations, house, numbers and body; places has only two level-1 pages, so its free pages are the easiest ones without text in the picture); a one-tap page (one finger-sized area, such as the door or the circle) is not added to a new free set; once free, a page stays free. A page id is <category>_<code> and saved artworks keep it, so a page that has shipped never changes category. A page with \"skip\" is not built; the value says why. A page may list extra categories in \"also\": it keeps its id and its own category and is shown in those categories too (the celebrations category gathers the winter and new year pages this way; numbers borrows the heart and the star, places the house, the school and the castle; a category's free subset counts only its own pages). The name (nameEn, nameTr) is the everyday word a parent says to a child, not the emoji set's description; a new page brings a word the catalog does not have yet, except a few pages whose outline is clearly different (the sun and the moon with a face, the desk bell). A page may share a subject with another page only when the outline is clearly different: a near-copy of a page already in the app is not added even when its word is new (the ram next to the sheep, the buffalo next to the bull). Reviewed one by one on 11 Dec 2026 in two batches, then an independent review of the second batch: 566 pages, 545 words.",
  "pages": [
   {
    "code": "1f401",
@@ -4028,7 +4028,8 @@
    "nameTr": "koç",
    "nameEn": "ram",
    "category": "animals",
-   "subgroup": "animal-mammal"
+   "subgroup": "animal-mammal",
+   "skip": "ram: near-copy of the sheep page, 88-94% the same outline (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f403",
@@ -4036,7 +4037,8 @@
    "nameTr": "manda",
    "nameEn": "buffalo",
    "category": "animals",
-   "subgroup": "animal-mammal"
+   "subgroup": "animal-mammal",
+   "skip": "buffalo: near-copy of the bull page, 72-74% the same outline (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f6e5",
@@ -4092,7 +4094,8 @@
    "nameTr": "sis",
    "nameEn": "fog",
    "category": "nature",
-   "subgroup": "sky & weather"
+   "subgroup": "sky & weather",
+   "skip": "fog: the bottom arc is broken (five ink crumbs, the region does not close) and the picture does not read as fog (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f307",
@@ -4100,7 +4103,8 @@
    "nameTr": "gün batımı",
    "nameEn": "sunset",
    "category": "nature",
-   "subgroup": "place-other"
+   "subgroup": "place-other",
+   "skip": "sunset: the same skyline as the city and night pages (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f31e",
@@ -4196,7 +4200,8 @@
    "nameTr": "ip",
    "nameEn": "rope",
    "category": "things",
-   "subgroup": "arts & crafts"
+   "subgroup": "arts & crafts",
+   "skip": "rope: 94 regions and the rope itself cannot be coloured; the page finishes by filling the gaps between the loops (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f6e2",
@@ -4601,7 +4606,8 @@
    "nameTr": "on",
    "nameEn": "ten",
    "category": "numbers",
-   "subgroup": "keycap"
+   "subgroup": "keycap",
+   "free": true
   },
   {
    "code": "0030_20e3",
@@ -4609,7 +4615,8 @@
    "nameTr": "sıfır",
    "nameEn": "zero",
    "category": "numbers",
-   "subgroup": "keycap"
+   "subgroup": "keycap",
+   "free": true
   },
   {
    "code": "1f534",
@@ -4617,8 +4624,7 @@
    "nameTr": "daire",
    "nameEn": "circle",
    "category": "numbers",
-   "subgroup": "geometric",
-   "free": true
+   "subgroup": "geometric"
   },
   {
    "code": "1f7e5",
@@ -4626,8 +4632,7 @@
    "nameTr": "kare",
    "nameEn": "square",
    "category": "numbers",
-   "subgroup": "geometric",
-   "free": true
+   "subgroup": "geometric"
   },
   {
    "code": "1f53a",
@@ -4635,8 +4640,7 @@
    "nameTr": "üçgen",
    "nameEn": "triangle",
    "category": "numbers",
-   "subgroup": "geometric",
-   "free": true
+   "subgroup": "geometric"
   },
   {
    "code": "1f536",
@@ -4652,7 +4656,8 @@
    "nameTr": "ok",
    "nameEn": "arrow",
    "category": "numbers",
-   "subgroup": "arrow"
+   "subgroup": "arrow",
+   "free": true
   },
   {
    "code": "1f300",
@@ -4677,8 +4682,7 @@
    "nameTr": "burun",
    "nameEn": "nose",
    "category": "body",
-   "subgroup": "body-parts",
-   "free": true
+   "subgroup": "body-parts"
   },
   {
    "code": "1f444",
@@ -4748,7 +4752,8 @@
    "nameTr": "ayak izleri",
    "nameEn": "footprints",
    "category": "body",
-   "subgroup": "person-symbol"
+   "subgroup": "person-symbol",
+   "free": true
   },
   {
    "code": "1fac1",
@@ -4756,7 +4761,8 @@
    "nameTr": "akciğerler",
    "nameEn": "lungs",
    "category": "body",
-   "subgroup": "body-parts"
+   "subgroup": "body-parts",
+   "skip": "lungs: jagged inner lines, 12 of 20 regions tiny, and an internal organ means little to a 3-year-old (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f6d6",
@@ -4801,7 +4807,7 @@
    "nameEn": "castle",
    "category": "places",
    "subgroup": "place-building",
-   "free": true
+   "skip": "Japanese castle: Places would show two castles; the older castle page (things_1f3f0) is lent to Places instead (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f3ea",
@@ -4809,8 +4815,7 @@
    "nameTr": "market",
    "nameEn": "shop",
    "category": "places",
-   "subgroup": "place-building",
-   "free": true
+   "subgroup": "place-building"
   },
   {
    "code": "1f689",
@@ -4819,7 +4824,7 @@
    "nameEn": "train station",
    "category": "places",
    "subgroup": "transport-ground",
-   "free": true
+   "skip": "train station: the picture is a train seen from the front, so a child says train; it repeats the subway, train and tram pages (review of 11 Dec 2026, second batch)"
   },
   {
    "code": "1f3e2",
@@ -4836,7 +4841,8 @@
    "nameTr": "müze",
    "nameEn": "museum",
    "category": "places",
-   "subgroup": "place-building"
+   "subgroup": "place-building",
+   "free": true
   },
   {
    "code": "1f3e4",
@@ -4844,7 +4850,8 @@
    "nameTr": "postane",
    "nameEn": "post office",
    "category": "places",
-   "subgroup": "place-building"
+   "subgroup": "place-building",
+   "free": true
   },
   {
    "code": "1f3e8",
@@ -4892,7 +4899,8 @@
    "nameTr": "stadyum",
    "nameEn": "stadium",
    "category": "places",
-   "subgroup": "place-building"
+   "subgroup": "place-building",
+   "free": true
   }
  ]
 }
