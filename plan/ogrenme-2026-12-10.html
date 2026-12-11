@@ -61,7 +61,7 @@ summary { cursor: pointer; font-weight: 600; }
 </header>
 
 <div class="callout">
-<p id="sonuc"><strong>Sonuç.</strong> SONUC_YER</p>
+<p id="sonuc"><strong>Sonuç.</strong> Kelime özelliği üç adım olgunlaştı: kelimeler aralıklı tekrarla geri geliyor, çocuk Kelimelerim'de kulak düğmesiyle bir kelimeyi duyup resmini buluyor, ebeveyn kapının arkasında çocuğuyla birlikte söyleyeceği kelimeleri görüyor. Sahibin isteğiyle sayfa sayısı 336'dan 565'e, ayrı İngilizce kelime 318'den 544'e çıktı (1,71 kat). İki kat için 92 kelime eksik: Fluent setinde kurallara uyan konu kalmadı; sahip kalanın aynı düz tarzda yeni çizimle ayrı bir işte yapılmasını seçti. Sayaç, puan, kilit ve internet gerektiren özellik eklenmedi. PR: <a href="https://github.com/muazcoban/cobi-paint-mobile/pull/22">muazcoban/cobi-paint-mobile#22</a> (birleştirilmedi).</p>
 </div>
 
 <h2>1. Yöntem</h2>
@@ -134,8 +134,20 @@ summary { cursor: pointer; font-weight: 600; }
 <li><strong>Dinle ve bul.</strong> Kelimelerim'de kulak düğmesi bir kelime söyler ve resmini ekrana kaydırır. Minik'te resim hemen halkalanır. Büyük'te halka ikinci basışa kadar bekler, bu sırada düğme seçili görünür. Yanlış resme tepki, puan, tur ve süre yok. (efab40f ve inceleme düzeltmeleri)</li>
 <li><strong>Birlikte söyleyin.</strong> Ebeveyn alanında, kapının arkasında: çocuğun kelimeleri, her satırda dinle düğmesi, "Bugün söylemek için" başlığı altında en çok beş kelime. Sayı, tarih, grafik, dışa aktarma yok. (399bf37 ve inceleme düzeltmeleri)</li>
 <li><strong>Kayıtlı kelime klipleri.</strong> <code>process_clips.py</code> yalnız İngilizce <code>word_*</code> kliplerini işler; ses testi kısmi klipleri kabul eder, yetim klipte düşer; paketlenmiş klip cihaz sesinden önce çalar. (bbeab27, ea1b95a)</li>
+<li><strong>Sayfa ve kelime sayısı.</strong> 336 → 565 sayfa, 318 → 544 ayrı İngilizce kelime. Yeni kartlar eskilerin arkasında: Ev (İngilizce arayüzde At Home, 🛋️, 61 sayfa), Sayılar ve şekiller (🔢, 17), Vücut (👂, 10), Yerler (🏙️, 14; ödünç gelen ev, okul ve şato sayfalarıyla 17). Her kartta 8 ücretsiz sayfa; yeni kartlarda tek dokunuşta biten ücretsiz sayfa yok. Eski sayfa PNG'leri bayt bayt aynı. (42f820b, f9c540a, 4d1da7f ve son düzeltme)</li>
 <li><strong>Gizlilik metni.</strong> Kelime kaydının ne tuttuğu, cihaz yedeğine girebileceği ve uygulama silinince silindiği yazıldı. (591da29, 8e7620a)</li>
 </ul></div>
+
+<h2>5a. Kelime sayısını ikiye katlama</h2>
+<p>Sahip, uygulama öğretici bir yöne döndüğü için kelime ve resim sayısının en az iki katına çıkmasını istedi. Hedef 636 ayrı kelime ve 672 sayfaydı.</p>
+<div class="tbl"><table><thead><tr><th>Adım</th><th>Sayfa</th><th>Ayrı kelime</th><th>Not</th></tr></thead><tbody>
+<tr><td>Başlangıç (master)</td><td>336</td><td>318</td><td></td></tr>
+<tr><td>Birinci parti (42f820b)</td><td>467</td><td>449</td><td>Fluent'in iyi adayları; yeni Ev kartı. İnceleme onayladı, 6 önerisi uygulandı.</td></tr>
+<tr><td>İkinci parti (f9c540a)</td><td>574</td><td>552</td><td>Sahibin seçtiği zayıf adaylar ve dört sınırda grup: vücut ve sayılar, binalar ve şekiller, aletler ve spor, insan dışı yüzler. 293 aday tek tek bakıldı, 110'u alındı.</td></tr>
+<tr><td>İnceleme düzeltmesi (4d1da7f)</td><td>566</td><td>545</td><td>8 zayıf sayfa çıktı: ip, koç, manda, gün batımı, sis, akciğerler, tren istasyonu, Japon kalesi. Ücretsiz setlerden tek dokunuşluk sayfalar alındı.</td></tr>
+<tr><td>İkinci tur incelemesi</td><td>565</td><td>544</td><td>Gece sayfası çıktı: binaları Şehir sayfasıyla aynı, yalnız gökyüzü farklı. Yeni kartların ücretsiz sayfaları için "en az iki parmak boyu bölge" testi eklendi.</td></tr>
+</tbody></table></div>
+<p>Kalan Fluent konuları el hareketleri, bayraklar, silahlar, tıbbi malzeme, kozmetik ve soyut simgeler. Hepsi alınsa yaklaşık 35 kelime eder, hedefe 92 gerekiyor. Sahip eksik kelimelerin aynı düz tarzda yeni çizimle, ayrı bir işte yapılmasını seçti.</p>
 
 <h2>6. Kural esnemesinin gerekçesi</h2>
 <div class="gerekce">
@@ -168,10 +180,19 @@ summary { cursor: pointer; font-weight: 600; }
 </ul>
 
 <h2>8. Test, inceleme ve simülatör</h2>
-<p id="test">TEST_YER</p>
+<p id="test"><strong>Testler.</strong> <code>flutter test</code>: 420 testin hepsi geçti. <code>flutter analyze</code>: sorun yok. <code>process_clips.py --check</code> ve <code>build_guide.py --check</code> geçti.<br>
+<strong>Bağımsız incelemeler.</strong> Kodu yazmayan ajanlar inceledi. Öğrenme ekranları birinci turda çocuk deneyimi ve HIG (3 engelleyici), ebeveyn ekranı (onay, 5 öneri) ve kod doğruluğu (1 engelleyici: halkalı kart Türkçede küçülüyordu) incelemesinden geçti; hepsi düzeltildi. İkinci turda iki ekran da onay aldı, önerileri uygulandı. Sayfalarda birinci parti onay aldı; ikinci parti "değişiklik gerekli" aldı (5 engelleyici sayfa, 3 öneri, ücretsiz setler), düzeltmeler 4d1da7f'de; ikinci tur bir yakın kopya daha buldu (Gece ve Şehir); Gece çıktı, iki öneri ve küçük notlar uygulandı. Sayfalarda üçüncü tur aşağıda.<br>
+<strong>iOS simülatörü</strong> (iPhone 16, iOS 18.5, 4d1da7f derlemesi): ana ekranda dört yeni kart; Vücut kartında "nose" sayfası boyanınca şerit küçük harfle "nose" gösterdi; kelime Kelimelerim'e düştü; kulak düğmesi resmi halkaladı. Önceki derlemede ebeveyn kapısı → Birlikte söyleyin listesi, dinle düğmeleri ve aralıklı tekrar sırası denendi. Ana oturum da Türkçe arayüzde ayrıca denedi; hata bulmadı, üç metin önerisi uygulandı.<br>
+<strong>Android emülatörü</strong> (API 34, eb13c1d): "whale" şeridi kendiliğinden ve düğmeyle söylendi, kulak düğmesi "snail" kelimesini halkaladı, ebeveyn listesinde dinle düğmeleri çalıştı. Google TTS günlükleri her söyleyişi gösterdi (çevrimdışı <code>en-us-x-tpf-local</code> sesi). Çökme ve taşma yok.</p>
 
 <h2>9. Doğrulanmayanlar</h2>
-<p id="dogrulanmayan">DOGRULANMAYAN_YER</p>
+<p id="dogrulanmayan"><ul>
+<li>İki kat için eksik 92 kelime (yeni çizimle ayrı iş).</li>
+<li>Gerçek ses kulakla duyulmadı; iki cihazda da günlükler konuşma motorunun çalıştığını gösteriyor.</li>
+<li>VoiceOver ve TalkBack elle denenmedi; iPad'de ve gerçek bir çocukla denenmedi.</li>
+<li>Mağaza metinleri ve ekran görüntüsü yazıları hâlâ 336 sayfa ve 10 kategori diyor (<code>store_listing.md</code>, <code>tool/store/caption_screenshots.py</code>); mağaza işi bu turun dışında.</li>
+<li>Bu PR'dan önce de var olan kusurlar: Gizlilik ve Tam sürüm ekranlarında yatayda yan güvenli alan yok; cihaz sesi Ebeveyn ses ayarını dinlemiyor; birkaç eski sayfada ince halka bölgeleri.</li>
+</ul></p>
 </div>
 </body>
 </html>
