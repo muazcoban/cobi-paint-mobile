@@ -180,19 +180,19 @@ summary { cursor: pointer; font-weight: 600; }
 </ul>
 
 <h2>8. Test, inceleme ve simülatör</h2>
-<p id="test"><strong>Testler.</strong> <code>flutter test</code>: 420 testin hepsi geçti. <code>flutter analyze</code>: sorun yok. <code>process_clips.py --check</code> ve <code>build_guide.py --check</code> geçti.<br>
-<strong>Bağımsız incelemeler.</strong> Kodu yazmayan ajanlar inceledi. Öğrenme ekranları birinci turda çocuk deneyimi ve HIG (3 engelleyici), ebeveyn ekranı (onay, 5 öneri) ve kod doğruluğu (1 engelleyici: halkalı kart Türkçede küçülüyordu) incelemesinden geçti; hepsi düzeltildi. İkinci turda iki ekran da onay aldı, önerileri uygulandı. Sayfalarda birinci parti onay aldı; ikinci parti "değişiklik gerekli" aldı (5 engelleyici sayfa, 3 öneri, ücretsiz setler), düzeltmeler 4d1da7f'de; ikinci tur bir yakın kopya daha buldu (Gece ve Şehir); Gece çıktı, iki öneri ve küçük notlar uygulandı. Sayfalarda üçüncü tur aşağıda.<br>
+<p id="test"><strong>Testler.</strong> <code>flutter test</code>: 421 testin hepsi geçti. <code>flutter analyze</code>: sorun yok. <code>process_clips.py --check</code> ve <code>build_guide.py --check</code> geçti.<br>
+<strong>Bağımsız incelemeler.</strong> Kodu yazmayan ajanlar inceledi. Öğrenme ekranları birinci turda çocuk deneyimi ve HIG (3 engelleyici), ebeveyn ekranı (onay, 5 öneri) ve kod doğruluğu (1 engelleyici: halkalı kart Türkçede küçülüyordu) incelemesinden geçti; hepsi düzeltildi. İkinci turda iki ekran da onay aldı, önerileri uygulandı. Sayfalarda birinci parti onay aldı; ikinci parti "değişiklik gerekli" aldı (5 engelleyici sayfa, 3 öneri, ücretsiz setler), düzeltmeler 4d1da7f'de; ikinci tur bir yakın kopya daha buldu (Gece ve Şehir); Gece çıktı, iki öneri ve küçük notlar uygulandı. Üçüncü tur onay verdi: 565 sayfada ikinci bir yakın kopya yok, yeni test tek dokunuşluk sayfayı yakalıyor (on denemede on).<br>
 <strong>iOS simülatörü</strong> (iPhone 16, iOS 18.5, 4d1da7f derlemesi): ana ekranda dört yeni kart; Vücut kartında "nose" sayfası boyanınca şerit küçük harfle "nose" gösterdi; kelime Kelimelerim'e düştü; kulak düğmesi resmi halkaladı. Önceki derlemede ebeveyn kapısı → Birlikte söyleyin listesi, dinle düğmeleri ve aralıklı tekrar sırası denendi. Ana oturum da Türkçe arayüzde ayrıca denedi; hata bulmadı, üç metin önerisi uygulandı.<br>
 <strong>Android emülatörü</strong> (API 34, eb13c1d): "whale" şeridi kendiliğinden ve düğmeyle söylendi, kulak düğmesi "snail" kelimesini halkaladı, ebeveyn listesinde dinle düğmeleri çalıştı. Google TTS günlükleri her söyleyişi gösterdi (çevrimdışı <code>en-us-x-tpf-local</code> sesi). Çökme ve taşma yok.</p>
 
 <h2>9. Doğrulanmayanlar</h2>
-<p id="dogrulanmayan"><ul>
+<div id="dogrulanmayan"><ul>
 <li>İki kat için eksik 92 kelime (yeni çizimle ayrı iş).</li>
 <li>Gerçek ses kulakla duyulmadı; iki cihazda da günlükler konuşma motorunun çalıştığını gösteriyor.</li>
 <li>VoiceOver ve TalkBack elle denenmedi; iPad'de ve gerçek bir çocukla denenmedi.</li>
 <li>Mağaza metinleri ve ekran görüntüsü yazıları hâlâ 336 sayfa ve 10 kategori diyor (<code>store_listing.md</code>, <code>tool/store/caption_screenshots.py</code>); mağaza işi bu turun dışında.</li>
 <li>Bu PR'dan önce de var olan kusurlar: Gizlilik ve Tam sürüm ekranlarında yatayda yan güvenli alan yok; cihaz sesi Ebeveyn ses ayarını dinlemiyor; birkaç eski sayfada ince halka bölgeleri.</li>
-</ul></p>
+</ul></div>
 </div>
 </body>
 </html>

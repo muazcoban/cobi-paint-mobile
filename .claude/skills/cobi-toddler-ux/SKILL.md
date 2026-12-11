@@ -304,8 +304,9 @@ to drink) came back from the batch 1 drops on that ground; ram (88-94% the sheep
 (72-74% the bull's) stayed out although their words were new. Three pages share a word the catalog has
 because the outline is clearly different (sun and moon with a face, desk bell). A second review dropped
 the night page from batch 1 (`nature_1f303`): its skyline is the city page's, only the sky differs.
-Letters on a building's sign (the shop's 24 H, the hotel's H) and digits on the number keycaps are part
-of the picture's shape, not words to read, so those pages stay; the shop is not free.
+Letters on a building's sign (the shop's 24 H, the hotel's H), digits on the number keycaps and the 8 on
+the pool ball are part of the picture's shape, not words to read, so those pages stay; the shop is not
+free. The pool ball is an open question for the owner: the 5 Nov plan had dropped it as a gambling hint.
 Three cards came after At Home: Numbers & Shapes 🔢 (`numbers`: 0-10 on keycaps, circle, square, triangle,
 rhombus, arrow, spiral; borrows the heart and the star), Body 👂 (`body`: ear, nose, mouth, tooth, eyes,
 foot; 10 pages, the exception to the 16-page bar above) and Places 🏙️ (`places`: hut, bridge, hospital,
@@ -315,9 +316,8 @@ like door, key and toothbrush in At Home, and the nose in Body gave its free pla
 the page test holds every free page of the four new cards to at least two finger-sized areas. Places
 has only two level-1 pages (buildings have many windows), so its 8 free pages are the easiest ones
 without text in the picture (the shop's sign says 24 H): hut, fountain, tower, hospital, building,
-museum, post office, stadium. Sports equipment stayed in Things with
-the older balls: a Sports card would have had 7 pages of its own. Fluent UI Emoji has no more subjects that
-pass these rules: the rest are people, hand gestures, flags, money, weapons or abstract symbols, so 636
+museum, post office, stadium. Sports equipment stayed in Things with the older balls: a Sports card
+would have had 7 pages of its own. Fluent UI Emoji has no more subjects that pass these rules: the rest are people, hand gestures, flags, money, weapons or abstract symbols, so 636
 words needs a second art source.
 
 For hand-drawn art, run the check before adding a page:
