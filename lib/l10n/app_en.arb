@@ -17,6 +17,22 @@
   "@celebrations": {
     "description": "Home screen card: winter, new year and other celebration pages"
   },
+  "house": "At Home",
+  "@house": {
+    "description": "Home screen card: things at home (bed, door, spoon, toothbrush, a hammer). The card's English name is At Home; not the Home button, which is the key home"
+  },
+  "numbers": "Numbers & Shapes",
+  "@numbers": {
+    "description": "Home screen card: the numbers zero to ten and shapes (circle, square, triangle)"
+  },
+  "body": "Body",
+  "@body": {
+    "description": "Home screen card: parts of the body (ear, nose, mouth, tooth, foot)"
+  },
+  "places": "Places",
+  "@places": {
+    "description": "Home screen card: buildings and places in a town (hut, bridge, hospital, shop)"
+  },
   "pageLevel": "Page difficulty",
   "pageLevelDesc": "Harder pages move to the front as your child colours. Levels never lock a page.",
   "levelAuto": "Automatic",
@@ -119,7 +135,7 @@
   "autoCompleteDesc": "When nearly all of an area is coloured with the marker in one colour, the small white corners left fill with that colour. Turn it off for fine motor practice.",
   "soundVolume": "Volume",
   "theme": "Theme",
-  "privacyPolicyText": "Cobi Paint collects no personal data.\n\n• There are no accounts, ads, analytics or internet connections.\n• The pictures your child colours are stored only on this device and are never sent to a server.\n• A picture leaves the device only when you pass the grown-up check and choose to share it through the system share sheet, to an app you pick.\n• On Android, printing and saving to the gallery are behind the grown-up check too: printing goes through the system print dialog, saving stays in this device's gallery.\n• You can delete a saved picture by pressing and holding it in My Artworks and passing the grown-up check. Deleting the app deletes all pictures.\n\nQuestions: cobipaint@gmail.com",
+  "privacyPolicyText": "Cobi Paint collects no personal data.\n\n• There are no accounts, ads, analytics or internet connections.\n• The pictures your child colours are stored only on this device and are never sent to a server. So are the English words of the finished pictures and, for each, the day it was last heard and how many times it has come back, which let a word come back a few days later. If your device backs up apps, the system may put all this in your own backup; we never receive it.\n• A picture leaves the device only when you pass the grown-up check and choose to share it through the system share sheet, to an app you pick.\n• On Android, printing and saving to the gallery are behind the grown-up check too: printing goes through the system print dialog, saving stays in this device's gallery.\n• You can delete a saved picture by pressing and holding it in My Artworks and passing the grown-up check. Deleting the app deletes all pictures and words.\n\nQuestions: cobipaint@gmail.com",
   "privacyPolicyPurchase": "The Full Version is a one-time purchase, not a subscription. Apple or Google takes the payment; the app never sees payment details and collects no data.",
   "guidedAccessTitle": "Keep your child in the app",
   "guidedAccessText": "On iPhone and iPad use Guided Access: turn on Settings > Accessibility > Guided Access, then triple-click the side button (or the Home button on devices that have one) while the app is open. On Android use Settings > Security > App pinning.",
@@ -130,6 +146,17 @@
   "myWords": "My Words",
   "listenAgain": "Listen again",
   "wordCard": "English word card",
-  "wordCardDesc": "When a picture is finished, its English name appears in big letters. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.",
-  "wordInEnglish": "In English: {word}"
+  "wordCardDesc": "When a picture is finished, its English name appears in large print. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.",
+  "wordInEnglish": "In English: {word}",
+  "hearAWord": "Hear a word",
+  "hearAWordWaiting": "Press again to see its picture.",
+  "sayTogether": "Say them together",
+  "sayTogetherDesc": "The English names of the pictures your child has finished",
+  "sayTogetherIntro": "These are the English names of the pictures your child has finished. Pick a word and say it together. Then point at the picture and ask: “What is this?”",
+  "sayTogetherDue": "Good to say today",
+  "sayTogetherOthers": "Other words",
+  "sayTogetherNoVoice": "No English voice is installed on this device; read the words aloud yourself.",
+  "sayTogetherSoundOff": "Sound Effects are off; read the words aloud yourself.",
+  "sayTogetherNamesOff": "Spoken names are off; read the words aloud yourself.",
+  "listen": "Listen"
 }

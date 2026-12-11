@@ -51,6 +51,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get celebrations => 'Celebrations';
 
   @override
+  String get house => 'At Home';
+
+  @override
+  String get numbers => 'Numbers & Shapes';
+
+  @override
+  String get body => 'Body';
+
+  @override
+  String get places => 'Places';
+
+  @override
   String get pageLevel => 'Page difficulty';
 
   @override
@@ -331,7 +343,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyText =>
-      'Cobi Paint collects no personal data.\n\n• There are no accounts, ads, analytics or internet connections.\n• The pictures your child colours are stored only on this device and are never sent to a server.\n• A picture leaves the device only when you pass the grown-up check and choose to share it through the system share sheet, to an app you pick.\n• On Android, printing and saving to the gallery are behind the grown-up check too: printing goes through the system print dialog, saving stays in this device\'s gallery.\n• You can delete a saved picture by pressing and holding it in My Artworks and passing the grown-up check. Deleting the app deletes all pictures.\n\nQuestions: cobipaint@gmail.com';
+      'Cobi Paint collects no personal data.\n\n• There are no accounts, ads, analytics or internet connections.\n• The pictures your child colours are stored only on this device and are never sent to a server. So are the English words of the finished pictures and, for each, the day it was last heard and how many times it has come back, which let a word come back a few days later. If your device backs up apps, the system may put all this in your own backup; we never receive it.\n• A picture leaves the device only when you pass the grown-up check and choose to share it through the system share sheet, to an app you pick.\n• On Android, printing and saving to the gallery are behind the grown-up check too: printing goes through the system print dialog, saving stays in this device\'s gallery.\n• You can delete a saved picture by pressing and holding it in My Artworks and passing the grown-up check. Deleting the app deletes all pictures and words.\n\nQuestions: cobipaint@gmail.com';
 
   @override
   String get privacyPolicyPurchase =>
@@ -368,10 +380,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordCardDesc =>
-      'When a picture is finished, its English name appears in big letters. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.';
+      'When a picture is finished, its English name appears in large print. If the device has an English voice installed, the word is read aloud without the internet. The words stay in My Words.';
 
   @override
   String wordInEnglish(String word) {
     return 'In English: $word';
   }
+
+  @override
+  String get hearAWord => 'Hear a word';
+
+  @override
+  String get hearAWordWaiting => 'Press again to see its picture.';
+
+  @override
+  String get sayTogether => 'Say them together';
+
+  @override
+  String get sayTogetherDesc =>
+      'The English names of the pictures your child has finished';
+
+  @override
+  String get sayTogetherIntro =>
+      'These are the English names of the pictures your child has finished. Pick a word and say it together. Then point at the picture and ask: “What is this?”';
+
+  @override
+  String get sayTogetherDue => 'Good to say today';
+
+  @override
+  String get sayTogetherOthers => 'Other words';
+
+  @override
+  String get sayTogetherNoVoice =>
+      'No English voice is installed on this device; read the words aloud yourself.';
+
+  @override
+  String get sayTogetherSoundOff =>
+      'Sound Effects are off; read the words aloud yourself.';
+
+  @override
+  String get sayTogetherNamesOff =>
+      'Spoken names are off; read the words aloud yourself.';
+
+  @override
+  String get listen => 'Listen';
 }

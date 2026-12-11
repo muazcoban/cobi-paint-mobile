@@ -93,7 +93,7 @@ void main() {
     expect(data.attributedLabel.string, 'elephant');
     expect(data.attributedLabel.attributes.single, isA<LocaleStringAttribute>());
     expect((data.attributedLabel.attributes.single as LocaleStringAttribute).locale, const Locale('en', 'US'));
-    expect(data.value, 'Fil');
+    expect(data.value, 'fil');
     expect(data.hint, 'Tekrar dinle');
     expect(data.hasAction(SemanticsAction.tap), isTrue);
 

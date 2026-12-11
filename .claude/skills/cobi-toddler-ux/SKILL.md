@@ -135,8 +135,10 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   it overrides "no written word", "recorded human voice only" and "nothing counted at the finish"
   for this one feature): 1.1 s after the confetti of a finished bundled page, a white strip on the
   bottom edge of the picture (88 pt phone, 128 pt tablet, `lib/widgets/word_card.dart`) shows the
-  page's English word big (`nameEn`, title case as in the owner's "Elephant") and, in a Turkish app,
-  the Turkish name under it. The device's offline English voice says it once (`WordVoice`: a
+  page's English word big and, in a Turkish app, the Turkish name under it, both in lower case as
+  early reading books print them ("elephant" over "fil"; `WordCard.wordOf`, proper nouns such as
+  T-Rex and Earth keep their capital; second round of 10 Dec 2026, was title case from the owner's
+  "Elephant"). The device's offline English voice says it once (`WordVoice`: a
   bundled `word_<word>` clip first, then `SpeechService` on the `cobi.paint/speech` channel, iOS
   AVSpeechSynthesizer, Android TextToSpeech with installed offline voices only; no voice: the word
   only). The whole strip says it again; no close button, no timer; the first touch anywhere else
@@ -147,11 +149,33 @@ Apple's Human Interface Guidelines (read the current pages; HIG changes every WW
   never with the device voice at the same time. The word joins My Words
   (`learned_words`, page ids, newest first; an update starts it from finished artworks): a white
   card after the last category, only once a word exists, one tile per English word on the child's
-  own picture, a tap says it. No total, no empty slot, no "words left", no badge, no quiz, no
-  locked-page word. A Parents switch (`wordCard`, on by default) turns off both. Page names are
+  own picture, a tap says it. No total, no empty slot, no "words left", no badge, no quiz (the one
+  bounded exception is Büyük's listen and find, below), no locked-page word. A Parents switch (`wordCard`, on by default) turns off both. Page names are
   short everyday words, checked one by one (`plan/olgunlasma-2026-12-10.html`, test in
   `test/builtin_images_test.dart`). Store text says the child "sees and hears the English name",
-  never "teaches English".
+  never "teaches English". Google's Teacher Approved program takes neither language-learning apps nor
+  apps designed to be used with an adult: no "learn English" positioning, no "english" store keyword,
+  and the store text does not sell the parents' list as "use it together with your child".
+- Learning, second round (10 Dec 2026; the plan with sources is `plan/ogrenme-2026-12-10.html`):
+  - Spaced repetition: each word keeps, on the device only, the day it was last heard on time and
+    its step (`word_reviews`, `lib/models/word_review.dart`); it is due 1, 3, 7, 14, then every 30
+    days later, and an early hearing changes nothing. The child never sees it: no count, calendar,
+    streak or "words left". It only orders the ear button's pick and the parents' list.
+  - Listen and find (My Words): the child starts it with the ear button (top right, 82 pt, shown
+    only when a word can be heard); nothing plays on opening. The button says one word, a due one
+    first, never the same twice in a row, and scrolls its picture into view; a press within 800 ms
+    of the last one does nothing. Minik never asks a word without showing its picture: the picture
+    is ringed at once (naming, errorless). Büyük: the ring waits for a second press of the ear, so
+    the child can look first (retrieval); meanwhile the ear button shows a selected state, so the
+    press is visible with the Silent switch on. That wait is the only place the council's "no
+    quiz" rule bends (the Scene decision vetoed the question itself, "Which one is flower?"): it is
+    not a council vote, it holds for this feature only, the reason is section 6 of the plan, and it
+    waits for the owner's answer in the PR (if no, Büyük rings at once like Minik, one line in
+    `_listen`). Every picture says only its own word; the asked one grows once (with Reduce Motion
+    the ring shows briefly instead). A picture that is not the asked one gets nothing but its own
+    word: no extra sound, text or mark, no score, no round, no timer, no next question by itself.
+  - Say Together (Parents, behind the gate): the words to say with the child, due ones first, a
+    play button each, one suggestion for the parent. No number, date, chart, export or "learned".
 - Bucket patterns (council P9, 8 Nov 2026, 5/5 with conditions): the bucket cycles like the brush,
   the first tap only picks it. Minik toggles plain ↔ dots (the mirror pattern); Büyük cycles plain →
   dots → stripes → rainbow (`_tapFill`, `_patternFor` falls back to plain when the mode drops to
@@ -223,13 +247,20 @@ Levels come from the page check (same rule in `PageCheck.level` and `level_for`)
 4 finger-sized areas and 10 regions, 3 = 8+ finger areas or 16+ regions, else 2. Pages are never
 locked; a category lists the child's current level first (`lib/data/page_order.dart`).
 
-Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov): an entry that cannot ship keeps
-`"skip": "<reason>"` and `test/builtin_images_test.dart` keeps the catalog and the bundle identical.
-A page id is `<category>_<code>` and saved artworks store it with the asset path, so a shipped page
-never changes category. A new category goes last on the home screen (children find cards by
-place), gets exactly 8 free pages, mostly level 1, and a spoken-name row in `tool/voice/README.md`.
+Catalog rules (5 Nov 2026; ten categories, 336 pages on 8 Nov; eleven categories, 467 pages on 11 Dec; fourteen
+categories, 565 pages and 544 words after the second batch and its two reviews the same day): an entry that
+cannot ship keeps `"skip": "<reason>"` and `test/builtin_images_test.dart` keeps the catalog and the bundle
+identical. A page id is `<category>_<code>` and saved artworks store it with the asset path, so a shipped
+page never changes category. A new category goes last on the home screen (children find cards by
+place), needs about 16 pages on its card (its own and lent ones), gets exactly 8 free pages, mostly
+level 1, and a spoken-name row in `tool/voice/README.md`. School and Sports did not become cards
+because they were under this 16-page bar. Body is the one exception, with 10 pages: body words (ear,
+nose, mouth, eyes, foot) are core vocabulary for 2-5 year olds, and the page test checks Body at its
+real size.
 Passing the page check is not enough: look at the new pages and drop the ones a 3-year-old would not
-recognise (abstract tiles, text inside the art, near-duplicates of a page already in the app).
+recognise (abstract tiles, text inside the art, near-duplicates of a page already in the app). A page
+may share a subject with another page only when the outline is clearly different; a near-copy is
+dropped even when its word is new.
 On 6 Nov the owner had 13 subjects this rule had dropped added anyway (Milky Way, desert, mountain
 lake, snowy mountain, umbrella in the rain, leaves in the wind, Ferris wheel, roller coaster,
 joystick, game controller, necktie, lab coat, horn); they ship, do not remove them.
@@ -243,6 +274,51 @@ generated): the lent page keeps its id, its folder and its own category, so save
 and it is free or not where it lives; the 8-free rule counts only the category's own pages.
 `getImagesForCategory` lists the own pages first, then the lent ones. The three subjects dropped on 8 Nov
 (sparkler, confetti ball, disco ball) keep their `skip` reasons.
+
+At Home (11 Dec 2026): the eleventh card, id `house`, 🛋️ (Ev / At Home), last after Celebrations: things
+in a house (bed, door, spoon, toothbrush, toilet, tools). The id is `house` because `home` is already the
+Home button's l10n key and VoiceOver label, and every draft language names a category under its id. The
+English name is At Home and the icon a sofa, so neither repeats the Home button's house; the house page
+(`things_1f3e0`) is lent to the card. School things (book, pencil, ruler, scissors) went to Things, because a
+School card would have had fewer than 16 pages. That round added 131 pages and 131 new words (318 to 449),
+each reviewed one by one: the word a parent says to a 3-year-old (alarm clock became clock, ox became bull,
+brick became wall), no word the catalog already has, no near-duplicate of a page in the app. A later review
+dropped lime (reads as the lemon), kebab (unreadable, and a kebab is not a döner) and fan (25 dense regions,
+ambiguous word), renamed juice box to juice and shopping bag to shopping bags, and swapped the one-tap free
+pages door, key and toothbrush for television, box and plate. A few pages keep dashed inner detail lines
+(light bulb filament, cheese holes), like the older fries and medal pages; their outer outlines are closed
+and they pass the page check. `fluent_urls` also finds a skin-tone subject's default art
+(`Default/Flat/..._flat_default.svg`); a skin-tone folder is a person or a body part, and only body parts
+are allowed.
+
+Second batch (11 Dec 2026): the owner wanted the words at least doubled (318 to 636) and allowed the weaker
+Fluent subjects (score 2) plus body parts, numbers, shapes, tools, sports equipment, buildings and a few
+non-human faces (robot, alien, ghost, pumpkin, sun and moon faces). Not allowed: hand gestures, animal
+faces, weapon-like things (karate, boxing glove, target), frightening animals, medical objects (the hospital
+stays as a building), underwear and cosmetics, alcohol, pork. 293 rows were reviewed one by one, 110 pages
+and 106 words kept. An independent review the same day dropped eight of them (rope, ram, buffalo, sunset,
+fog, lungs, train station, Japanese castle; each keeps its reason in `skip`), which leaves 102 pages and 99
+words. The rule both reviews used, the same as the catalog's: a page may share a subject with another page
+only when the outline is clearly different. Envelope (next to letter), subway (next to train) and cup (next
+to drink) came back from the batch 1 drops on that ground; ram (88-94% the sheep's outline) and buffalo
+(72-74% the bull's) stayed out although their words were new. Three pages share a word the catalog has
+because the outline is clearly different (sun and moon with a face, desk bell). A second review dropped
+the night page from batch 1 (`nature_1f303`): its skyline is the city page's, only the sky differs.
+Letters on a building's sign (the shop's 24 H, the hotel's H), digits on the number keycaps and the 8 on
+the pool ball are part of the picture's shape, not words to read, so those pages stay; the shop is not
+free. The pool ball is an open question for the owner: the 5 Nov plan had dropped it as a gambling hint.
+Three cards came after At Home: Numbers & Shapes 🔢 (`numbers`: 0-10 on keycaps, circle, square, triangle,
+rhombus, arrow, spiral; borrows the heart and the star), Body 👂 (`body`: ear, nose, mouth, tooth, eyes,
+foot; 10 pages, the exception to the 16-page bar above) and Places 🏙️ (`places`: hut, bridge, hospital,
+museum, shop; borrows the house, the school and the castle). The free numbers pages are 0-5, ten and the
+arrow: circle, square and triangle are one-tap pages (one finger-sized area), so they left the free set
+like door, key and toothbrush in At Home, and the nose in Body gave its free place to the footprints;
+the page test holds every free page of the four new cards to at least two finger-sized areas. Places
+has only two level-1 pages (buildings have many windows), so its 8 free pages are the easiest ones
+without text in the picture (the shop's sign says 24 H): hut, fountain, tower, hospital, building,
+museum, post office, stadium. Sports equipment stayed in Things with the older balls: a Sports card
+would have had 7 pages of its own. Fluent UI Emoji has no more subjects that pass these rules: the rest are people, hand gestures, flags, money, weapons or abstract symbols, so 636
+words needs a second art source.
 
 For hand-drawn art, run the check before adding a page:
 

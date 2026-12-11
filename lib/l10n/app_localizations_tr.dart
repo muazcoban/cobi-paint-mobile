@@ -51,6 +51,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get celebrations => 'Kutlamalar';
 
   @override
+  String get house => 'Ev';
+
+  @override
+  String get numbers => 'Sayılar ve şekiller';
+
+  @override
+  String get body => 'Vücut';
+
+  @override
+  String get places => 'Yerler';
+
+  @override
   String get pageLevel => 'Sayfa zorluğu';
 
   @override
@@ -332,7 +344,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyPolicyText =>
-      'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri siler.\n\nSorularınız için: cobipaint@gmail.com';
+      'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri, her kelimenin en son duyulduğu gün ve kaç kez geri geldiği de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir. Cihazınız uygulamaları yedekliyorsa sistem bunları sizin kendi yedeğinize ekleyebilir; bize hiçbir zaman gelmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri ve kelimeleri siler.\n\nSorularınız için: cobipaint@gmail.com';
 
   @override
   String get privacyPolicyPurchase =>
@@ -369,10 +381,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wordCardDesc =>
-      'Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.';
+      'Bir resim bitince adı İngilizce olarak iri harflerle, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.';
 
   @override
   String wordInEnglish(String word) {
     return 'İngilizcesi: $word';
   }
+
+  @override
+  String get hearAWord => 'Bir kelime dinle';
+
+  @override
+  String get hearAWordWaiting => 'Resmini görmek için yine basın.';
+
+  @override
+  String get sayTogether => 'Birlikte tekrar';
+
+  @override
+  String get sayTogetherDesc =>
+      'Çocuğunuzun bitirdiği resimlerin İngilizce adları';
+
+  @override
+  String get sayTogetherIntro =>
+      'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is this?”';
+
+  @override
+  String get sayTogetherDue => 'Bugün söylemek için';
+
+  @override
+  String get sayTogetherOthers => 'Diğer kelimeler';
+
+  @override
+  String get sayTogetherNoVoice =>
+      'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.';
+
+  @override
+  String get sayTogetherSoundOff =>
+      'Ses Efektleri kapalı; kelimeleri siz okuyun.';
+
+  @override
+  String get sayTogetherNamesOff =>
+      'Sesli adlar kapalı; kelimeleri siz okuyun.';
+
+  @override
+  String get listen => 'Dinle';
 }

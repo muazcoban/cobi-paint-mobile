@@ -50,6 +50,22 @@
   "@celebrations": {
     "description": "Home screen card: winter, new year and other celebration pages"
   },
+  "house": "Ev",
+  "@house": {
+    "description": "Home screen card: things at home (bed, door, spoon, toothbrush, a hammer). The card's English name is At Home; not the Home button, which is the key home"
+  },
+  "numbers": "Sayılar ve şekiller",
+  "@numbers": {
+    "description": "Home screen card: the numbers zero to ten and shapes (circle, square, triangle)"
+  },
+  "body": "Vücut",
+  "@body": {
+    "description": "Home screen card: parts of the body (ear, nose, mouth, tooth, foot)"
+  },
+  "places": "Yerler",
+  "@places": {
+    "description": "Home screen card: buildings and places in a town (hut, bridge, hospital, shop)"
+  },
   "@clothes": {
     "description": "Clothes category: things a child wears, hats, shoes and bags included"
   },
@@ -274,7 +290,7 @@
   "autoCompleteDesc": "Keçeli kalemle bir alanın neredeyse tamamı tek renkle boyanınca kalan küçük beyaz köşeler aynı renkle dolar. İnce motor alıştırması için kapatabilirsiniz.",
   "soundVolume": "Ses seviyesi",
   "theme": "Tema",
-  "privacyPolicyText": "Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri siler.\n\nSorularınız için: cobipaint@gmail.com",
+  "privacyPolicyText": "Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri, her kelimenin en son duyulduğu gün ve kaç kez geri geldiği de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir. Cihazınız uygulamaları yedekliyorsa sistem bunları sizin kendi yedeğinize ekleyebilir; bize hiçbir zaman gelmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri ve kelimeleri siler.\n\nSorularınız için: cobipaint@gmail.com",
   "privacyPolicyPurchase": "Tam Sürüm tek seferlik bir satın almadır, abonelik değildir. Ödemeyi Apple ya da Google alır; uygulama ödeme bilgisini görmez ve hiçbir veri toplamaz.",
   "guidedAccessTitle": "Çocuk uygulamada kalsın",
   "guidedAccessText": "iPhone ve iPad'de Rehberli Erişim'i kullanabilirsiniz: Ayarlar > Erişilebilirlik > Rehberli Erişim'i açın, sonra uygulama açıkken yan düğmeye (Ana Ekran düğmeli cihazlarda Ana Ekran düğmesine) üç kez basın. Android'de Ayarlar > Güvenlik > Uygulama sabitleme'yi kullanın.",
@@ -293,7 +309,29 @@
   "listenAgain": "Tekrar dinle",
   "@listenAgain": {"description": "Screen reader hint of the word strip: a tap says the English word again"},
   "wordCard": "İngilizce kelime kartı",
-  "wordCardDesc": "Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim'de durur.",
+  "wordCardDesc": "Bir resim bitince adı İngilizce olarak iri harflerle, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim'de durur.",
   "wordInEnglish": "İngilizcesi: {word}",
-  "@wordInEnglish": {"description": "Screen reader announcement when the word card appears", "placeholders": {"word": {"type": "String", "example": "Elephant"}}}
+  "@wordInEnglish": {"description": "Screen reader announcement when the word card appears", "placeholders": {"word": {"type": "String", "example": "elephant"}}},
+  "hearAWord": "Bir kelime dinle",
+  "@hearAWord": {"description": "Screen reader label of the ear button in My Words: says one of the words, the child looks for its picture"},
+  "hearAWordWaiting": "Resmini görmek için yine basın.",
+  "@hearAWordWaiting": {"description": "Screen reader hint of the ear button in My Words while a word waits to be found (Big age mode, after the first press): a second press rings the word's picture"},
+  "sayTogether": "Birlikte tekrar",
+  "@sayTogether": {"description": "Parents area: title of the list of English words of the pictures the child finished, to say together"},
+  "sayTogetherDesc": "Çocuğunuzun bitirdiği resimlerin İngilizce adları",
+  "@sayTogetherDesc": {"description": "Parents area: subtitle of the Say Together row"},
+  "sayTogetherIntro": "Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is this?”",
+  "@sayTogetherIntro": {"description": "Say Together: the paragraph above the list, a suggestion for the parent"},
+  "sayTogetherDue": "Bugün söylemek için",
+  "@sayTogetherDue": {"description": "Say Together: heading over the words due to come back today (no number)"},
+  "sayTogetherOthers": "Diğer kelimeler",
+  "@sayTogetherOthers": {"description": "Say Together: heading over the other words"},
+  "sayTogetherNoVoice": "Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.",
+  "@sayTogetherNoVoice": {"description": "Say Together: shown instead of the play buttons when no word can be heard"},
+  "sayTogetherSoundOff": "Ses Efektleri kapalı; kelimeleri siz okuyun.",
+  "@sayTogetherSoundOff": {"description": "Say Together: shown instead of the play buttons when the app's Sound Effects are switched off"},
+  "sayTogetherNamesOff": "Sesli adlar kapalı; kelimeleri siz okuyun.",
+  "@sayTogetherNamesOff": {"description": "Say Together: shown instead of the play buttons when the Spoken names switch is off"},
+  "listen": "Dinle",
+  "@listen": {"description": "Screen reader label of a play button that says one English word"}
 }

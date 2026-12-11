@@ -39,6 +39,10 @@ kalır. Ağ isteyen ses hiç kullanılmaz.
 | category_music | Müzik | Music |
 | category_clothes | Giysiler | Clothes |
 | category_celebrations | Kutlamalar | Celebrations |
+| category_house | Ev | At Home |
+| category_numbers | Sayılar ve şekiller | Numbers & Shapes |
+| category_body | Vücut | Body |
+| category_places | Yerler | Places |
 | color_0 | Kırmızı | Red |
 | color_1 | Turuncu | Orange |
 | color_2 | Sarı | Yellow |
@@ -77,9 +81,13 @@ Renk sırası `lib/screens/coloring_screen.dart` içindeki `littlePalette` ve `b
 
 Kelime şeridinin İngilizce kelimeleri ikinci aşamadır: yalnız İngilizce (`assets/voice/en/`),
 anahtar `word_<kelime>` (küçük harf, boşluk ve tire `_`; ör. `word_ice_cream`, `word_t_rex`), metin
-`tool/pages/catalog.json` içindeki `nameEn`. 336 sayfada 322 ayrı kelime var; aynı kelimeyi kullanan
-sayfalar ve Manzara modu (`word_tree`) aynı klibi paylaşır. Kayıt gelene kadar cihazın çevrimdışı
-sesi okur; bu yüzden ikinci aşama acil değildir. Önce telaffuzu belirsiz kelimeler kaydedilir.
+`lib/data/builtin_images.dart` içindeki `nameEn` (üretici onu `tool/pages/catalog.json`'dan yazar).
+565 sayfada 544 ayrı kelime var; aynı kelimeyi kullanan sayfalar ve Manzara modu (`word_tree`) aynı
+klibi paylaşır. Kayıt gelene kadar cihazın çevrimdışı sesi okur; bu yüzden ikinci aşama acil değildir.
+Önce telaffuzu belirsiz kelimeler kaydedilir. Kelime klipleri kısmi olabilir: `process_clips.py`
+yalnız `raw/en/word_*` dosyalarını alır, `--check` hangi kelimelerin kaydı olduğunu sayar ve hiçbir
+sayfaya uymayan (sayfası yeniden adlandırılmış) klipte durur. Yukarıdaki listeden hiç klip yoksa
+`--check` bunu hata saymaz; liste başladıysa eksik her klip hatadır.
 
 ## Manzara kelimeleri (kurul P7, yalnız Manzara modu)
 

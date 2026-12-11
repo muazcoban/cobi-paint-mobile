@@ -6,6 +6,7 @@ import 'package:cobi_paint_mobile/engine/document/page_progress.dart';
 import 'package:cobi_paint_mobile/engine/region/label_map.dart';
 import 'package:cobi_paint_mobile/main.dart';
 import 'package:cobi_paint_mobile/models/coloring_image.dart';
+import 'package:cobi_paint_mobile/models/user_settings.dart';
 import 'package:cobi_paint_mobile/providers/app_provider.dart';
 import 'package:cobi_paint_mobile/screens/coloring_screen.dart';
 import 'package:cobi_paint_mobile/screens/my_words_screen.dart';
@@ -13,6 +14,7 @@ import 'package:cobi_paint_mobile/services/sound_service.dart';
 import 'package:cobi_paint_mobile/services/speech_service.dart';
 import 'package:cobi_paint_mobile/services/storage_service.dart';
 import 'package:cobi_paint_mobile/widgets/kid_button.dart';
+import 'package:cobi_paint_mobile/widgets/one_line_label.dart';
 import 'package:cobi_paint_mobile/widgets/paint_canvas.dart';
 import 'package:cobi_paint_mobile/widgets/word_card.dart';
 import 'package:flutter/material.dart';
@@ -147,7 +149,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(WordCard), findsOneWidget);
-    expect(find.text(shown.nameEn), findsOneWidget);
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
     expect(find.text(shown.name), findsNothing, reason: 'an English app shows the word only');
     expect(find.byIcon(Icons.volume_up_rounded), findsNothing, reason: 'no voice on this device: the word only');
     expect(app.learnedWords.map((p) => p.id), [shown.id]);
@@ -174,15 +176,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text(shown.nameEn), findsOneWidget);
-    if (shown.name != shown.nameEn) expect(find.text(shown.name), findsOneWidget);
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
+    final translation = WordCard.translationOf(shown, 'tr');
+    if (translation != null) expect(find.text(translation), findsOneWidget);
     expect(spoken.map((c) => (c.arguments as Map)['text']), [shown.nameEn], reason: 'said once when it comes');
     expect((spoken.single.arguments as Map)['language'], 'en-US');
 
     expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
     await tester.tap(find.byIcon(Icons.volume_up_rounded));
     await tester.pump(const Duration(milliseconds: 200));
-    await tester.tap(find.text(shown.nameEn));
+    await tester.tap(find.text(WordCard.wordOf(shown)));
     await tester.pump(const Duration(milliseconds: 200));
     expect(spoken, hasLength(3), reason: 'the whole strip says it again: the speaker and the word');
     expect(find.byType(WordCard), findsOneWidget, reason: 'listening again keeps the card');
@@ -253,14 +256,14 @@ void main() {
     await tester.scrollUntilVisible(find.text('My Words'), 300);
     await tester.pumpAndSettle();
     final words = tester.getRect(find.text('My Words'));
-    final celebrations = tester.getRect(find.text('Celebrations'));
-    expect(words.top >= celebrations.top, isTrue, reason: 'My Words never moves a category card');
+    final lastCategory = tester.getRect(find.text('Places'));
+    expect(words.top >= lastCategory.top, isTrue, reason: 'My Words never moves a category card');
     await tester.tap(find.text('My Words'));
     await tester.pumpAndSettle();
 
     expect(find.byType(MyWordsScreen), findsOneWidget);
-    expect(find.text(shown.nameEn), findsOneWidget);
-    await tester.tap(find.text(shown.nameEn));
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
+    await tester.tap(find.text(WordCard.wordOf(shown)));
     await tester.pumpAndSettle();
     expect(spoken.map((c) => (c.arguments as Map)['text']), [shown.nameEn]);
 
@@ -305,6 +308,86 @@ void main() {
     }
   });
 
+  // Listen and find on the narrowest phone, 320 x 568 pt (iPhone SE, first
+  // generation): the ring, the ear badge and the waiting ear button must not
+  // push a word out of its card or cover a letter.
+  for (final locale in const ['en', 'tr']) {
+    for (final mode in AgeMode.values) {
+      for (final scale in const [1.0, 3.12]) {
+        testWidgets('My Words with the ring at 320 pt, $locale, ${mode.name}, text x$scale: every word whole',
+            (tester) async {
+          final words = builtInImages.where((p) => p.hasWord).toList()
+            ..sort((a, b) => b.nameEn.length.compareTo(a.nameEn.length));
+          SharedPreferences.setMockInitialValues({
+            'learned_words': [for (final p in words.take(6)) p.id],
+            if (locale == 'tr') 'selected_locale': 'tr',
+          });
+          withVoice();
+          tester.view.devicePixelRatio = 2.0;
+          tester.view.physicalSize = const Size(640, 1136);
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(tester.view.reset);
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          final title = locale == 'tr' ? 'Kelimelerim' : 'My Words';
+          final animals = locale == 'tr' ? 'Hayvanlar' : 'Animals';
+          final app = provider();
+          await tester.pumpWidget(CobiPaintApp(app: app));
+          await settle(tester, () => app.isInitialized, reason: 'the provider read its folders');
+          await app.setAgeMode(mode);
+          await settle(tester, () => find.text(title).evaluate().isNotEmpty || find.text(animals).evaluate().isNotEmpty,
+              reason: 'the home screen');
+          await tester.pumpAndSettle();
+          await tester.scrollUntilVisible(find.text(title), 300);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(title));
+          await tester.pumpAndSettle();
+          await settle(tester, () => find.byKey(MyWordsScreen.listenKey).evaluate().isNotEmpty, reason: 'the ear button');
+          await tester.pumpAndSettle();
+
+          final badge = find.descendant(of: find.byType(GridView), matching: find.byIcon(Icons.hearing_rounded));
+          final tile = find.ancestor(of: badge, matching: find.byType(PressableCard));
+          final labels = find.descendant(
+            of: find.descendant(of: tile, matching: find.byType(OneLineLabel)),
+            matching: find.byType(RichText),
+          );
+          var rings = 0;
+          for (var press = 1; press <= 4; press++) {
+            await tester.tap(find.byKey(MyWordsScreen.listenKey));
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull, reason: 'press $press');
+            for (final element in find.byType(RichText).evaluate()) {
+              final paragraph = element.renderObject! as RenderParagraph;
+              expect(paragraph.didExceedMaxLines, isFalse,
+                  reason: 'press $press: "${paragraph.text.toPlainText()}" is cut off');
+            }
+            if (badge.evaluate().isNotEmpty) {
+              rings++;
+              final card = tester.getRect(tile);
+              final ear = tester.getRect(badge);
+              expect(labels, findsAtLeast(1));
+              for (var i = 0; i < labels.evaluate().length; i++) {
+                final text = tester.getRect(labels.at(i));
+                final name = (labels.evaluate().elementAt(i).widget as RichText).text.toPlainText();
+                expect(
+                  text.left >= card.left - 0.5 &&
+                      text.right <= card.right + 0.5 &&
+                      text.top >= card.top - 0.5 &&
+                      text.bottom <= card.bottom + 0.5,
+                  isTrue,
+                  reason: 'press $press: "$name" $text inside its ringed card $card',
+                );
+                expect(text.overlaps(ear), isFalse, reason: 'press $press: the ear badge covers no letter of "$name"');
+              }
+            }
+            // A child's next press comes after the ear button's pause.
+            await tester.pump(const Duration(milliseconds: 800));
+          }
+          expect(rings, mode == AgeMode.little ? 4 : 2, reason: 'little rings at once, big on every second press');
+        });
+      }
+    }
+  }
+
   testWidgets('with VoiceOver on the device voice stays quiet and VoiceOver\'s undo closes the card', (tester) async {
     withVoice();
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
@@ -337,9 +420,9 @@ void main() {
     await finishPage(tester);
     await tester.pump(const Duration(milliseconds: 1500));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text(shown.nameEn), findsOneWidget);
+    expect(find.text(WordCard.wordOf(shown)), findsOneWidget);
     expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
-    await tester.tap(find.text(shown.nameEn));
+    await tester.tap(find.text(WordCard.wordOf(shown)));
     await tester.pump(const Duration(milliseconds: 200));
     expect(spoken, isEmpty);
   });
@@ -367,10 +450,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      tester.getSemantics(find.text(first.nameEn)),
+      tester.getSemantics(find.text(WordCard.wordOf(first))),
       containsSemantics(label: first.nameEn, isButton: false, hasTapAction: false),
     );
-    await tester.tap(find.text(first.nameEn));
+    await tester.tap(find.text(WordCard.wordOf(first)));
     await tester.pumpAndSettle();
     expect(asked, isNot(contains('speak')));
 

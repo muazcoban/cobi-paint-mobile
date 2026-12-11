@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/saved_artwork.dart';
 import '../models/user_settings.dart';
 import '../models/coloring_image.dart';
+import '../models/word_review.dart';
 
 /// Relative paths written by [StorageService.writeArtworkFiles].
 class ArtworkFiles {
@@ -27,6 +28,7 @@ class StorageService {
   static const String _firstLaunchKey = 'first_launch_at';
   static const String _ratingAskedKey = 'rating_asked_at';
   static const String _learnedWordsKey = 'learned_words';
+  static const String _wordReviewsKey = 'word_reviews';
 
   final Future<Directory> Function() _documentsDirectory;
   late SharedPreferences _prefs;
@@ -93,6 +95,28 @@ class StorageService {
   }
 
   Future<void> saveLearnedWords(List<String> pageIds) => _prefs.setStringList(_learnedWordsKey, pageIds);
+
+  /// When each word comes back, by the English word in lower case
+  /// ([WordReview]). An entry that cannot be read is left out, so that word
+  /// is simply due; a value that cannot be read at all reads as empty.
+  Map<String, WordReview> getWordReviews() {
+    try {
+      final raw = _prefs.getString(_wordReviewsKey);
+      if (raw == null) return {};
+      final json = jsonDecode(raw);
+      if (json is! Map) return {};
+      return {
+        for (final entry in json.entries)
+          if (WordReview.fromJson(entry.value) case final review?) '${entry.key}': review,
+      };
+    } catch (e) {
+      debugPrint('Word reviews unreadable: $e');
+      return {};
+    }
+  }
+
+  Future<void> saveWordReviews(Map<String, WordReview> reviews) =>
+      _prefs.setString(_wordReviewsKey, jsonEncode({for (final e in reviews.entries) e.key: e.value.toJson()}));
 
   DateTime? _readTime(String key) {
     final raw = _prefs.getString(key);

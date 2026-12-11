@@ -39,10 +39,30 @@ class WordCard extends StatefulWidget {
   /// Dynamic Type sizes instead of growing the strip over the picture.
   static double heightFor(Size screen) => screen.shortestSide >= 600 ? 128 : 88;
 
+  /// The English word as the strip, My Words and Say Together write it: in
+  /// lower case, as early reading books print it ("elephant"; a reader of
+  /// Turkish takes the capital I of "Ice" for an undotted one), proper nouns
+  /// as tool/pages/catalog.json writes them (T-Rex, Earth). Display only:
+  /// the voice, the clip key and VoiceOver keep [ColoringImage.nameEn].
+  static String wordOf(ColoringImage page) => _lowerFirst(page.nameEn, _keepEn, turkish: false);
+
   /// The line under the English word: the app's own name for it, or none
   /// when the app is in English or the two are spelt the same (Koala).
   static String? translationOf(ColoringImage page, String languageCode) =>
-      languageCode.startsWith('en') || page.name == page.nameEn ? null : page.name;
+      languageCode.startsWith('en') || page.name == page.nameEn ? null : _lowerFirst(page.name, _keepTr, turkish: true);
+
+  /// The names catalog.json keeps capitalised; a test holds both sets to it.
+  static const _keepEn = {'T-Rex', 'Christmas tree', 'Ferris wheel', 'Earth', 'Milky Way', 'T-shirt'};
+  static const _keepTr = {'T-Rex', 'Hindistan cevizi', 'Dünya', 'Samanyolu', 'İngiliz anahtarı'};
+
+  /// Dart's toLowerCase ignores the device's locale, so an English I stays
+  /// i; the Turkish line maps its own two capitals (İnek -> inek, I -> ı).
+  static String _lowerFirst(String name, Set<String> keep, {required bool turkish}) {
+    if (name.isEmpty || keep.contains(name)) return name;
+    final first = name[0];
+    final lower = turkish ? (const {'İ': 'i', 'I': 'ı'}[first] ?? first.toLowerCase()) : first.toLowerCase();
+    return lower + name.substring(1);
+  }
 
   /// The English word for a screen reader: an English voice reads it
   /// whatever the app's language is.
@@ -62,6 +82,7 @@ class _WordCardState extends State<WordCard> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final word = widget.page.nameEn;
+    final shown = WordCard.wordOf(widget.page);
     final translation = WordCard.translationOf(widget.page, widget.languageCode);
     final calm = reduceMotion(context);
     final tablet = MediaQuery.sizeOf(context).shortestSide >= 600;
@@ -104,7 +125,7 @@ class _WordCardState extends State<WordCard> {
                       Flexible(
                         flex: 3,
                         child: OneLineLabel(
-                          word,
+                          shown,
                           style: TextStyle(
                             fontSize: tablet ? 56 : 34,
                             fontWeight: FontWeight.w900,

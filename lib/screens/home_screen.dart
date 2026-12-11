@@ -435,6 +435,14 @@ String categoryName(AppLocalizations l10n, Category category) {
       return l10n.clothes;
     case 'celebrations':
       return l10n.celebrations;
+    case 'house':
+      return l10n.house;
+    case 'numbers':
+      return l10n.numbers;
+    case 'body':
+      return l10n.body;
+    case 'places':
+      return l10n.places;
     case 'import':
       return l10n.importedPages;
     default:

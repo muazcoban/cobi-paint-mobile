@@ -182,6 +182,30 @@ abstract class AppLocalizations {
   /// **'Kutlamalar'**
   String get celebrations;
 
+  /// Home screen card: things at home (bed, door, spoon, toothbrush, a hammer). The card's English name is At Home; not the Home button, which is the key home
+  ///
+  /// In tr, this message translates to:
+  /// **'Ev'**
+  String get house;
+
+  /// Home screen card: the numbers zero to ten and shapes (circle, square, triangle)
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayılar ve şekiller'**
+  String get numbers;
+
+  /// Home screen card: parts of the body (ear, nose, mouth, tooth, foot)
+  ///
+  /// In tr, this message translates to:
+  /// **'Vücut'**
+  String get body;
+
+  /// Home screen card: buildings and places in a town (hut, bridge, hospital, shop)
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerler'**
+  String get places;
+
   /// No description provided for @pageLevel.
   ///
   /// In tr, this message translates to:
@@ -725,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicyText.
   ///
   /// In tr, this message translates to:
-  /// **'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri siler.\n\nSorularınız için: cobipaint@gmail.com'**
+  /// **'Cobi Paint hiçbir kişisel veri toplamaz.\n\n• Hesap, reklam, analiz aracı ve internet bağlantısı yoktur.\n• Çocuğunuzun boyadığı resimler yalnız bu cihazda saklanır ve hiçbir sunucuya gönderilmez. Bitirilen resimlerin İngilizce kelimeleri, her kelimenin en son duyulduğu gün ve kaç kez geri geldiği de öyle; bir kelime bunlarla birkaç gün sonra yeniden gelir. Cihazınız uygulamaları yedekliyorsa sistem bunları sizin kendi yedeğinize ekleyebilir; bize hiçbir zaman gelmez.\n• Bir resim yalnız siz ebeveyn kontrolünü geçip paylaşmayı seçtiğinizde, sistemin paylaşım menüsüyle ve sizin seçtiğiniz uygulamaya gönderilir.\n• Android\'de yazdırma ve galeriye kaydetme de ebeveyn kontrolünün arkasındadır: yazdırma sistemin yazdırma penceresinden geçer, kayıt yalnız bu cihazın galerisine yapılır.\n• Kayıtlı bir resmi Eserlerim\'de basılı tutup ebeveyn kontrolünü geçerek silebilirsiniz. Uygulamayı silmek bütün resimleri ve kelimeleri siler.\n\nSorularınız için: cobipaint@gmail.com'**
   String get privacyPolicyText;
 
   /// No description provided for @privacyPolicyPurchase.
@@ -791,7 +815,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordCardDesc.
   ///
   /// In tr, this message translates to:
-  /// **'Bir resim bitince adı İngilizce olarak büyük yazıyla, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.'**
+  /// **'Bir resim bitince adı İngilizce olarak iri harflerle, altında Türkçesiyle görünür. Cihazda yüklü bir İngilizce ses varsa kelime internet olmadan okunur. Kelimeler Kelimelerim\'de durur.'**
   String get wordCardDesc;
 
   /// Screen reader announcement when the word card appears
@@ -799,6 +823,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İngilizcesi: {word}'**
   String wordInEnglish(String word);
+
+  /// Screen reader label of the ear button in My Words: says one of the words, the child looks for its picture
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir kelime dinle'**
+  String get hearAWord;
+
+  /// Screen reader hint of the ear button in My Words while a word waits to be found (Big age mode, after the first press): a second press rings the word's picture
+  ///
+  /// In tr, this message translates to:
+  /// **'Resmini görmek için yine basın.'**
+  String get hearAWordWaiting;
+
+  /// Parents area: title of the list of English words of the pictures the child finished, to say together
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte tekrar'**
+  String get sayTogether;
+
+  /// Parents area: subtitle of the Say Together row
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğunuzun bitirdiği resimlerin İngilizce adları'**
+  String get sayTogetherDesc;
+
+  /// Say Together: the paragraph above the list, a suggestion for the parent
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunlar çocuğunuzun bitirdiği resimlerin İngilizce adları. Bir kelime seçin ve birlikte söyleyin. Sonra resmi gösterip sorun: “What is this?”'**
+  String get sayTogetherIntro;
+
+  /// Say Together: heading over the words due to come back today (no number)
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün söylemek için'**
+  String get sayTogetherDue;
+
+  /// Say Together: heading over the other words
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer kelimeler'**
+  String get sayTogetherOthers;
+
+  /// Say Together: shown instead of the play buttons when no word can be heard
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazda yüklü bir İngilizce ses yok; kelimeleri siz okuyun.'**
+  String get sayTogetherNoVoice;
+
+  /// Say Together: shown instead of the play buttons when the app's Sound Effects are switched off
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses Efektleri kapalı; kelimeleri siz okuyun.'**
+  String get sayTogetherSoundOff;
+
+  /// Say Together: shown instead of the play buttons when the Spoken names switch is off
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli adlar kapalı; kelimeleri siz okuyun.'**
+  String get sayTogetherNamesOff;
+
+  /// Screen reader label of a play button that says one English word
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinle'**
+  String get listen;
 }
 
 class _AppLocalizationsDelegate

@@ -142,7 +142,17 @@ void main() {
     // Two columns: (375 - 2 x 16 padding - 16 spacing) / 2 wide; the grid is the same for every card.
     expect(size.width, closeTo(163.5, 0.01));
 
-    for (final (name, id) in [('Space', 'space'), ('Music', 'music'), ('Clothes', 'clothes'), ('Celebrations', 'celebrations')]) {
+    // The newer cards; each opens a category with at least its 8 free pages.
+    for (final (name, id, pages) in [
+      ('Space', 'space', 12),
+      ('Music', 'music', 12),
+      ('Clothes', 'clothes', 12),
+      ('Celebrations', 'celebrations', 12),
+      ('At Home', 'house', 12),
+      ('Numbers & Shapes', 'numbers', 12),
+      ('Body', 'body', 8),
+      ('Places', 'places', 12),
+    ]) {
       await tester.scrollUntilVisible(find.text(name), 120, scrollable: find.byType(Scrollable).first);
       await tester.pumpAndSettle();
       expect(tester.getSize(card(name)), size, reason: '$name has the same tap target as the first card');
@@ -150,7 +160,7 @@ void main() {
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
       expect(find.descendant(of: find.byType(CategoryScreen), matching: find.text(name)), findsOneWidget);
-      expect(app.getImagesForCategory(id).length, greaterThanOrEqualTo(12), reason: name);
+      expect(app.getImagesForCategory(id).length, greaterThanOrEqualTo(pages), reason: name);
       expect(find.byType(PressableCard).hitTestable(), findsWidgets, reason: '$name shows its pages');
 
       await tester.tap(find.bySemanticsLabel('Home'));
