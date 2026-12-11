@@ -183,7 +183,7 @@ Komutlar depo kökünden çalışır. ffmpeg yoksa `brew install ffmpeg`.
 
 ## 9. İkinci aşama: kelime şeridinin İngilizce kelimeleri
 
-Yalnız İngilizce, 545 ayrı kelime, anahtar `word_<kelime>` (ör. `word_ice_cream`), metin
+Yalnız İngilizce, 544 ayrı kelime, anahtar `word_<kelime>` (ör. `word_ice_cream`), metin
 `tool/pages/catalog.json` içindeki `nameEn`. Kayıt gelene kadar cihazın çevrimdışı İngilizce sesi okur,
 bu yüzden acil değildir. Önce cihaz sesinin yanlış okuyabileceği kelimeler kaydedilir (Desert,
 Piñata, T-Rex, Yo-yo). O aşamada bu rehbere ayrı bir tablo eklenir ve aynı betik işler.

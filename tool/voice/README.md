@@ -82,7 +82,7 @@ Renk sırası `lib/screens/coloring_screen.dart` içindeki `littlePalette` ve `b
 Kelime şeridinin İngilizce kelimeleri ikinci aşamadır: yalnız İngilizce (`assets/voice/en/`),
 anahtar `word_<kelime>` (küçük harf, boşluk ve tire `_`; ör. `word_ice_cream`, `word_t_rex`), metin
 `lib/data/builtin_images.dart` içindeki `nameEn` (üretici onu `tool/pages/catalog.json`'dan yazar).
-566 sayfada 545 ayrı kelime var; aynı kelimeyi kullanan sayfalar ve Manzara modu (`word_tree`) aynı
+565 sayfada 544 ayrı kelime var; aynı kelimeyi kullanan sayfalar ve Manzara modu (`word_tree`) aynı
 klibi paylaşır. Kayıt gelene kadar cihazın çevrimdışı sesi okur; bu yüzden ikinci aşama acil değildir.
 Önce telaffuzu belirsiz kelimeler kaydedilir. Kelime klipleri kısmi olabilir: `process_clips.py`
 yalnız `raw/en/word_*` dosyalarını alır, `--check` hangi kelimelerin kaydı olduğunu sayar ve hiçbir

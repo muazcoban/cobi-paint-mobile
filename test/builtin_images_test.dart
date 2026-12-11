@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cobi_paint_mobile/data/builtin_images.dart';
+import 'package:cobi_paint_mobile/engine/region/page_check.dart';
+import 'package:cobi_paint_mobile/engine/region/region_builder.dart';
 import 'package:cobi_paint_mobile/l10n/app_localizations.dart';
 import 'package:cobi_paint_mobile/models/category.dart';
 import 'package:cobi_paint_mobile/screens/home_screen.dart' show categoryName;
@@ -95,6 +97,9 @@ void main() {
       final byId = {for (final page in builtInImages) page.id: page};
       expect(byId['things_1f3e0']!.alsoIn, containsAll(['house', 'places']));
       expect(byId['things_1f3eb']!.alsoIn, contains('places'));
+      // The older castle is Places' castle; the Japanese castle was dropped
+      // so the card does not show two.
+      expect(byId['things_1f3f0']!.alsoIn, contains('places'));
       expect(byId['celebrations_2764']!.alsoIn, contains('numbers'));
       expect(byId['nature_2b50']!.alsoIn, contains('numbers'));
     });
@@ -130,7 +135,7 @@ void main() {
       // are core vocabulary for 2-5 year olds (an exception in the
       // cobi-toddler-ux skill). Places is the other exception: only two of
       // its pages are level 1 (buildings have many windows), so its free
-      // set is the eight easiest place pages instead.
+      // set is the eight easiest place pages without text in the picture.
       for (final (id, size) in [
         ('space', 12), ('music', 12), ('clothes', 12), ('celebrations', 12), ('house', 12), ('numbers', 12), ('body', 10),
       ]) {
@@ -138,6 +143,22 @@ void main() {
         expect(pages.length, greaterThanOrEqualTo(size), reason: id);
         final freeLevel1 = pages.where((page) => page.free && page.level == 1);
         expect(freeLevel1.length, greaterThan(4), reason: id);
+      }
+    });
+
+    test('no free page of the new cards finishes in one tap', () {
+      // A free page is a child's first page in a card: one tap that fills
+      // the whole picture teaches nothing about coloring (door, key and
+      // toothbrush left At Home's free set for this).
+      for (final page in builtInImages.where((page) =>
+          page.free && const {'house', 'numbers', 'body', 'places'}.contains(page.category))) {
+        final png = img.decodePng(File(page.imagePath).readAsBytesSync())!.convert(numChannels: 4);
+        final rgba = png.getBytes(order: img.ChannelOrder.rgba);
+        final check = PageCheck.of(
+          RegionBuilder.build(rgba, png.width, png.height),
+          RegionBuilder.lineMask(rgba, png.width, png.height),
+        );
+        expect(check.fingerRegions, greaterThanOrEqualTo(2), reason: page.id);
       }
     });
 

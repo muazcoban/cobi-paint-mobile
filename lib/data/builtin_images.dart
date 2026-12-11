@@ -276,7 +276,6 @@ const List<ColoringImage> builtInImages = [
   ColoringImage(id: 'nature_1f3d4', name: 'Karlı dağ', nameEn: 'Snowy mountain', category: 'nature', imagePath: 'assets/pages/nature/1f3d4.png', level: 1, alsoIn: ['celebrations']),
   ColoringImage(id: 'nature_1f3dc', name: 'Çöl', nameEn: 'Desert', category: 'nature', imagePath: 'assets/pages/nature/1f3dc.png', level: 3),
   ColoringImage(id: 'nature_1f3de', name: 'Göl', nameEn: 'Lake', category: 'nature', imagePath: 'assets/pages/nature/1f3de.png', level: 2),
-  ColoringImage(id: 'nature_1f303', name: 'Gece', nameEn: 'Night', category: 'nature', imagePath: 'assets/pages/nature/1f303.png', level: 3),
   ColoringImage(id: 'things_1f380', name: 'Kurdele', nameEn: 'Ribbon', category: 'things', imagePath: 'assets/pages/things/1f380.png', level: 2, free: true, alsoIn: ['celebrations']),
   ColoringImage(id: 'things_1f381', name: 'Hediye', nameEn: 'Gift', category: 'things', imagePath: 'assets/pages/things/1f381.png', level: 2, free: true, alsoIn: ['celebrations']),
   ColoringImage(id: 'things_1f384', name: 'Yılbaşı ağacı', nameEn: 'Christmas tree', category: 'things', imagePath: 'assets/pages/things/1f384.png', level: 1, free: true, alsoIn: ['celebrations']),
