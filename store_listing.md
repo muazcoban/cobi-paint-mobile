@@ -185,6 +185,25 @@ saving let your child color without asking for help.
 
 ---
 
+## What's New (2.5.0)
+
+İki mağazada aynı metin. Android'de satın alma bu sürümde de yok (Play satıcı hesabı açılmadı), metin satın
+almadan söz etmez. Play'de 2.3.0'dan sonraki ilk güncelleme budur.
+
+### Turkish
+- Bir sayfayı bitirince resmin İngilizce adı çıkıyor ve cihazın kendi sesiyle, internetsiz okunuyor.
+- Öğrenilen kelimeler Kelimelerim'de toplanıyor. Kulak düğmesi bir kelimeyi söylüyor, çocuk resmini buluyor.
+- Ebeveyn alanına "Birlikte tekrar" listesi eklendi.
+- Sayfa sayısı 336'dan 565'e çıktı. Yeni kartlar: Ev, Sayılar ve şekiller, Vücut, Yerler.
+
+### English
+- When a page is finished, Cobi shows its English name and reads it aloud with the device's own offline voice.
+- Learned words collect in My Words. The ear button says a word for your child to find.
+- The Parents area has a new "Say them together" list.
+- Pages grow from 336 to 565, with new At Home, Numbers & Shapes, Body and Places cards.
+
+---
+
 ## What's New (2.4.0)
 
 Mevcut kullanıcıya kaybettiği bir şey olmadığını açıkça söyler; 2.4.0'dan önce kullanılan cihazlarda bütün
